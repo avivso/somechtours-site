@@ -510,7 +510,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
           <div class="msg us" data-s="2"><div class="lp"><span class="lpi"><img src="/brand/hiker-180.png" alt=""></span><span><b>סוכן הטיול · תשלום מאובטח</b><small>pay.somechtours.com</small></span></div><span class="l"><span class="lnk">pay.somechtours.com/<wbr>a7Kq2</span></span><span class="l">ברגע שהתשלום והפרטים אצלי, אני סוגר את ההזמנה ושולח לך את הכרטיס לכאן 🙏</span></div>
           <div class="msg us tail" data-s="3">מעולה, הכרטיס אצלי, שולח לך בקרוב הכל מסודר</div>
         </div></div>
-        <form class="wa-in" id="ask2" onsubmit="return stAsk(this)"><textarea tabindex="-1" name="q" id="q2" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="לאן ומתי?" placeholder="לאן ומתי?"></textarea><button tabindex="-1" type="submit" aria-label="שלחו בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M3.4 20.6c-.5.2-1-.2-.9-.8l1.5-6.1c.1-.4.4-.7.8-.7l8.700-1-8.700-1c-.4 0-.7-.3-.8-.7L2.500 4.200c-.1-.6.400-1 .900-.8l17.800 7.800c.6.300.600 1.300 0 1.600L3.400 20.600z"/></svg></button><small class="wa-hint">כתבו כאן לאן ומתי, ולחצו על החץ. השיחה תיפתח אצלכם בוואטסאפ</small></form>
+        <form class="wa-in" id="ask2" onsubmit="return stAsk(this)"><textarea tabindex="-1" name="q" id="q2" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="לאן ומתי?" placeholder="לאן ומתי?"></textarea><button tabindex="-1" type="submit" aria-label="שלחו בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M3.4 20.6c-.5.2-1-.2-.9-.8l1.5-6.1c.1-.4.4-.7.8-.7l8.700-1-8.700-1c-.4 0-.7-.3-.8-.7L2.500 4.200c-.1-.6.400-1 .900-.8l17.800 7.800c.6.300.600 1.300 0 1.600L3.400 20.600z"/></svg></button><small class="wa-hint">כתבו כאן לאן ומתי ולחצו על החץ. בוואטסאפ נשאר רק ללחוץ שליחה</small></form>
       </div>
     </div>
     <footer id="zfoot">
@@ -761,15 +761,25 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
 })();
 </script>
 <script>
-// THE BOX (Aviv, 2026-10-15: the ad sends people here). One place ("בנגקוק") gets the question around it; anything longer
-// (a route, a sentence) goes as they wrote it (Aviv, 2026-10-30). An empty box sends the site's general opening line
-// (Aviv, 2026-11-14), the same one the inner pages' buttons send. Opened through stOpenWa so the lead is counted for the ads.
+// THE BOX (Aviv, 2026-10-15: the ad sends people here). What they wrote is reworded into a natural first WhatsApp line by
+// the bot's server (Aviv 25.11: "a casual, hey, can i check x"; admin.somechtours.com/site/opening, Groq, every fact kept).
+// WhatsApp's window opens inside the tap (no popup blocker objects) and gets the line when it comes; after 1.8 s, or if the
+// server fails, the old rule goes: a place alone gets the request around it, anything else as written (Aviv, 2026-10-30;
+// "זה מטורף!" -> "זה מטורף! אשמח להזמין כרטיס", 15.11); an empty box sends the site's general opening line (2026-11-14).
+// The lead is counted once, as stOpenWa counts it.
 function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
-  // What they wrote goes as they wrote it. If it does not already ask for a ticket or name a way to travel, our line is added
-  // after it, so the chat opens on a request whatever they typed ("זה מטורף!" -> "זה מטורף! אשמח להזמין כרטיס"; Aviv, 15.11).
   var asks=/כרטיס|להזמין|הזמנה|טיסה|טיסות|לטוס|אוטובוס|רכבת|מעבורת|ואן|הסעה|flight|bus|train|ferry|ticket/i.test(d);
-  var t=!d?"היי! הגעתי מהאתר ואשמח לבדוק כרטיס":asks?d:d+(/[.!?…]$/.test(d)?" ":", ")+"אשמח להזמין כרטיס";
-  var url="https://wa.me/972559171333?text="+encodeURIComponent(t);
-  if(window.stOpenWa)stOpenWa(url,"home-box");else location.href=url;return false;}
+  var old=!d?"היי! הגעתי מהאתר ואשמח לבדוק כרטיס":asks?d:d+(/[.!?…]$/.test(d)?" ":", ")+"אשמח להזמין כרטיס";
+  var w=null;try{w=window.open("about:blank","_blank")}catch(e){}
+  var sent=false;
+  function go(t){if(sent)return;sent=true;var url="https://wa.me/972559171333?text="+encodeURIComponent(t);
+    if(window.stLead)stLead("home-box");
+    if(w&&!w.closed){try{w.opener=null;w.location.replace(url)}catch(e){location.href=url}}else location.href=url;}
+  if(!d){go(old);return false;}
+  var timer=setTimeout(function(){go(old)},1800);
+  try{fetch("https://admin.somechtours.com/site/opening",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:d})})
+    .then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(timer);go(j&&typeof j.text==="string"&&j.text?j.text:old)})
+    .catch(function(){clearTimeout(timer);go(old)});}catch(e){clearTimeout(timer);go(old)}
+  return false;}
 </script>
 </body></html>
