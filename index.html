@@ -414,8 +414,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
 .wa-in .wa-plus{flex:none;width:26px;height:26px;position:relative}.wa-in .wa-plus:before,.wa-in .wa-plus:after{content:"";position:absolute;left:50%;top:50%;background:#54656F;border-radius:1px}.wa-in .wa-plus:before{width:18px;height:2px;margin:-1px 0 0 -9px}.wa-in .wa-plus:after{width:2px;height:18px;margin:-9px 0 0 -1px}
 @media (min-width:821px){.wa-in textarea{font-size:15px}}
 .wa-in .wa-hint{flex:0 0 100%;order:-1;text-align:center;font-size:12px;font-weight:600;color:#0E7A41;line-height:1.2}
-.wa-hint .hint-send{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#25D366;vertical-align:-4px;margin:0 1px}
-.wa-in .wa-hint .hint-send svg{width:10px;height:10px;padding:0;background:none;border-radius:0;fill:#fff;transform:scaleX(-1) translateX(.5px)}
+.wa-hint .hint-send{display:inline-block;vertical-align:-2px;margin:0 2px;line-height:0}
+.wa-in .wa-hint .hint-send svg{width:12px;height:12px;padding:0;background:none;border-radius:0;fill:#25D366;transform:scaleX(-1)}
 .stage footer{position:absolute;left:0;right:0;bottom:18px;z-index:6;background:transparent!important;color:var(--soft);opacity:0;pointer-events:none;padding:0 clamp(16px,5vw,64px);font-size:13px;gap:10px 20px}
 .stage footer .fbrand img{background:none;padding:0;border-radius:0}
 @media (min-width:821px){.stage footer{align-items:center}.stage footer .fbrand{flex-direction:row-reverse}}.stage footer a{color:var(--ink)}.stage footer nav a:hover{color:var(--deep)}.stage footer .fbrand{color:var(--soft)}.stage footer nav{gap:8px 16px}
@@ -460,8 +460,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
    keeps its size. */
 .phone .wa-in{position:relative;z-index:3;height:94.78125px;padding:12px 14px 0!important;flex-wrap:nowrap;align-items:flex-start!important;gap:8px!important;background:#F6F6F6}
 .phone .wa-in textarea,.phone .wa-in button{margin:0}
-.phone .wa-in .wa-hint{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:44px;overflow:hidden;padding:6px 16px 5px;line-height:1.35;background:#F6F6F6;color:rgba(14,122,65,0);transition:color .4s ease}
-.phone.live .wa-in .wa-hint{color:#0E7A41}
+.phone .wa-in .wa-hint{position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:44px;overflow:hidden;padding:6px 16px 5px;line-height:1.35;font-weight:400;font-size:11.5px;background:#F6F6F6;color:rgba(14,122,65,0);transition:color .4s ease}
+.phone.live .wa-in .wa-hint{color:#667781}
 .phone .wa-in .wa-hint .hint-send{opacity:0;transition:opacity .4s ease}.phone.live .wa-in .wa-hint .hint-send{opacity:1}
 /* the hint's band is there from the first step (Aviv 19.11): the chat sits above it all along, so nothing moves when the line fades in */
 .phone .wa-body{padding-bottom:calc(.6em + 44px)}
