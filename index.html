@@ -496,7 +496,7 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
 
 @media (max-width:820px){html{background:var(--cwall)!important;-webkit-text-size-adjust:100%}
 body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFont,"SF Hebrew","SF Pro Text",system-ui,"Rubik",Arial,sans-serif;color:var(--cink);background:transparent;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-  body>:not(.cx):not(script){display:none!important}}
+  body>:not(.cx):not(script):not(#mbtn):not(#menu){display:none!important}}
 @media (min-width:821px){.cx{display:none!important}}
 .cx a{color:inherit}
 
@@ -505,7 +505,7 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-wall:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 40%,rgba(239,234,226,0) 40%,rgba(239,234,226,.55) 100%)}
 
 /* the chat's header, pinned on top */
-.c-top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:11px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+.c-top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:11px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px 64px;
   background:rgba(247,247,247,.82);backdrop-filter:saturate(1.7) blur(16px);-webkit-backdrop-filter:saturate(1.7) blur(16px);box-shadow:0 .5px 0 rgba(0,0,0,.12)}
 .c-top .c-av{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.18);padding:2px;flex:none}
 .c-top .c-id{display:flex;flex-direction:column;min-width:0}
@@ -571,10 +571,15 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-cue.c-off{opacity:0;pointer-events:none}
 
 /* the end: their own message box rises at the bottom, like WhatsApp's */
-.c-box{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;align-items:flex-end;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+.c-box{position:sticky;bottom:0;z-index:30;display:flex;gap:8px;align-items:flex-end;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
   background:rgba(247,247,247,.86);backdrop-filter:saturate(1.7) blur(16px);-webkit-backdrop-filter:saturate(1.7) blur(16px);box-shadow:0 -.5px 0 rgba(0,0,0,.12);
   transform:translateY(110%);transition:transform .6s var(--cspring)}
 .c-box.c-up{transform:none}
+.c-tap{position:absolute;right:30px;bottom:calc(100% + 6px);display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:14px;background:#fff;color:#0E7A41;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 2px 10px rgba(17,27,33,.13);pointer-events:none;opacity:0;transition:opacity .4s .4s}
+.c-tap:after{content:"";position:absolute;right:22px;top:100%;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.c-tap svg{width:12px;height:12px}
+.c-box.c-up .c-tap{opacity:1;animation:tapbob 1.8s ease-in-out infinite}
+.c-box.c-typed .c-tap,.c-box:focus-within .c-tap{opacity:0;animation:none}
 .c-box .c-in{flex:1;max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
 .c-box textarea{flex:1;resize:none;border:0;outline:0;border-radius:22px;padding:11px 16px;font:inherit;font-size:17px;line-height:1.3;max-height:120px;background:#fff;color:var(--cink);box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
 .c-box button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--cgreen);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(37,211,102,.35);transition:transform .2s var(--csoft)}
@@ -585,7 +590,7 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-box.c-typed .c-hint{opacity:0}
 
 /* the end of the page: who we are and the site's pages */
-.c-foot{margin-top:4vh;padding:22px 4px calc(96px + env(safe-area-inset-bottom));border-top:1px solid rgba(11,20,26,.08);text-align:center;color:var(--cmute);font-size:12.5px;line-height:1.6}
+.c-foot{position:relative;z-index:31;padding:16px 16px calc(18px + env(safe-area-inset-bottom));background:rgba(247,247,247,.92);text-align:center;color:var(--cmute);font-size:12.5px;line-height:1.6}
 .c-foot .fbrand{display:inline-flex;align-items:center;gap:7px;color:var(--csub);font-size:12.5px;margin-bottom:8px}
 .c-foot .fbrand img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
 .c-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
@@ -916,7 +921,7 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   <img class="c-av" src="/brand/hiker-180.png" alt="סוכן הטיול">
   <div class="c-id"><b>סוכן הטיול <svg viewBox="0 0 40 40" aria-label="עסק מאומת"><g transform="translate(2.2 2.2) scale(.89)"><path fill="#1D9BF0" stroke="#1D9BF0" stroke-width="3.4" stroke-linejoin="round" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="M27.413 14.319l2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></g></svg></b>
   <small id="cst">מחובר/ת</small></div>
-  <a class="c-go" id="cgo" aria-label="לכתוב לנו בוואטסאפ" href="https://wa.me/972559171333?text=%D7%94%D7%99%D7%99!%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%9B%D7%A8%D7%98%D7%99%D7%A1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 10.4 21 7.6v8.8l-5.5-2.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.2c.5 0 .9.3 1 .8l.8 3.4c.1.4-.1.9-.4 1.1l-1.7 1.2a12.5 12.5 0 0 0 5.5 5.5l1.2-1.7c.3-.4.7-.5 1.1-.4l3.4.8c.5.1.8.5.8 1v2.2c0 1.1-.9 2-2 2C10.8 19.4 4.6 13.2 4.6 5.5c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
+  
 </header>
 
 <main class="c-main">
@@ -950,20 +955,22 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     <div class="c-say">עכשיו תורכם.<small>כתבו לאן ומתי, ואני על זה</small></div>
   </section>
 
-  <footer class="c-foot" id="cfoot">
-<span class="fbrand"><img src="/brand/hiker-180.png" alt="סוכן הטיול">סוכן הטיול · שירות של סומך טורס</span>
-  <nav><a href="/about/">מה זה סוכן הטיול?</a><a href="/faq/">שאלות ותשובות</a><a href="/flights/">טיסות</a><a href="/routes/">מדריכי מסלולים</a><a href="/terms/">תנאי השירות</a><a href="/privacy/">מדיניות הפרטיות</a><a href="/passenger-rights/">זכויות נוסעים בטיסה</a><a href="/cancel/">ביטול עסקה</a><a href="/cookies/">עוגיות</a></nav>
-  </footer>
+
 </main>
 
 <div class="c-cue" id="ccue"><span>גללו</span><svg viewBox="0 0 12 12"><path d="M6 1.5v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <form class="c-box" id="cbox" onsubmit="return stAsk(this)">
+  <span class="c-tap" aria-hidden="true">לחצו פה<svg viewBox="0 0 12 12"><path d="M6 1.5v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <div class="c-in">
     <textarea name="q" id="cq" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="לאן ומתי?" placeholder="לאן ומתי?"></textarea>
     <button type="submit" aria-label="שלחו בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.85 12.9a1 1 0 0 0 0-1.8L3.4 3.6a.99.99 0 0 0-1.39 1.07L3.6 11 13 12l-9.4 1-1.59 6.33a.99.99 0 0 0 1.39 1.07Z"/></svg></button>
   </div>
 </form>
+<footer class="c-foot" id="cfoot">
+<span class="fbrand">סוכן הטיול · שירות של סומך טורס</span>
+  <nav><a href="/about/">מה זה סוכן הטיול?</a><a href="/faq/">שאלות ותשובות</a><a href="/flights/">טיסות</a><a href="/routes/">מדריכי מסלולים</a><a href="/terms/">תנאי השירות</a><a href="/privacy/">מדיניות הפרטיות</a><a href="/passenger-rights/">זכויות נוסעים בטיסה</a><a href="/cancel/">ביטול עסקה</a><a href="/cookies/">עוגיות</a></nav>
+  </footer>
 
 </div>
 <script>
@@ -1017,8 +1024,9 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();stAsk(box)}});
   var vv=window.visualViewport;
   if(vv){var place=function(){var gap=innerHeight-vv.height-vv.offsetTop;box.style.bottom=(gap>0?gap:0)+'px'};vv.addEventListener('resize',place);vv.addEventListener('scroll',place)}
-  // the header's button counts as a lead like the box
-  document.getElementById('cgo').addEventListener('click',function(){if(window.stLead)stLead('home-top')});
+  // the two dots open the site's menu (its own script runs on computers only); a link in it closes it
+  var mb=document.getElementById('mbtn');if(mb)mb.addEventListener('click',function(){document.body.classList.toggle('menu')});
+  document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu')})});
 })();
 </script>
 </body></html>
