@@ -266,7 +266,7 @@ h2 .g{background:linear-gradient(90deg,var(--deep),var(--green));-webkit-backgro
 /* 4. round menu button + full-screen dark menu */
 .mbtn{position:fixed;top:18px;left:clamp(16px,3vw,36px);z-index:70;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;
   background:rgba(255,255,255,.75);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.08);display:grid;place-items:center}
-.mbtn i{display:flex;gap:5px;direction:ltr}/* the dots meet in the middle on open: left to right, or the RTL page sends them apart (Aviv 29.11) */.mbtn i b{width:5px;height:5px;border-radius:50%;background:var(--ink);transition:transform .4s}
+.mbtn i{display:flex;gap:5px}/* on open the two dots move apart to the sides (Aviv 29.11: he prefers them going to the sides over merging) */.mbtn i b{width:5px;height:5px;border-radius:50%;background:var(--ink);transition:transform .4s}
 body.menu .mbtn{background:#fff}
 body.menu .mbtn i b:first-child{transform:translateX(5px)}body.menu .mbtn i b:last-child{transform:translateX(-5px)}
 /* phones (Aviv 28.11): tucked a little smaller into the corner, clear of the phone's top edge when it fills the screen */
