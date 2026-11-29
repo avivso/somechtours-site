@@ -271,9 +271,9 @@ body.menu .mbtn{background:#fff}
 body.menu .mbtn i b:first-child{transform:translateX(5px)}body.menu .mbtn i b:last-child{transform:translateX(-5px)}
 /* phones (Aviv 28.11): tucked a little smaller into the corner, clear of the phone's top edge when it fills the screen */
 @media (max-width:820px){.mbtn{top:10px;left:10px;width:44px;height:44px}}
-#menu{position:fixed;inset:0;z-index:65;background:var(--night);color:#fff;clip-path:circle(0 at 54px 44px);visibility:hidden;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s .9s;
+#menu{position:fixed;inset:0;z-index:65;background:var(--night);color:#fff;clip-path:circle(0 at var(--mx,54px) var(--my,44px));visibility:hidden;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s .9s;
   display:flex;flex-direction:column;justify-content:center;padding:0 clamp(24px,8vw,120px)}
-body.menu #menu{clip-path:circle(150% at 54px 44px);visibility:visible;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s}
+body.menu #menu{clip-path:circle(150% at var(--mx,54px) var(--my,44px));visibility:visible;transition:clip-path .9s cubic-bezier(.76,0,.24,1),visibility 0s}
 #menu nav{display:flex;flex-direction:column;gap:6px}
 #menu nav a{font-size:clamp(36px,6vw,92px);font-weight:900;letter-spacing:-.04em;line-height:1.08;text-decoration:none;color:#fff;width:max-content}
 #menu nav a:hover{color:var(--green)}
@@ -604,6 +604,7 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 </head><body>
 <div id="pre"><img src="/brand/hiker-180.png" alt="סוכן הטיול"><div class="n" id="pn">000</div><div class="bar2" id="pb"></div></div>
 <button class="mbtn" id="mbtn" aria-label="תפריט"><i><b></b><b></b></i></button>
+<script>/* the menu's black opens from the exact middle of the dots button, on every screen size (Aviv 29.11) */(function(){var b=document.getElementById("mbtn"),m=document.getElementById("menu");function at(){var r=b.getBoundingClientRect(),el=m||document.getElementById("menu");if(!el)return;el.style.setProperty("--mx",(r.left+r.width/2)+"px");el.style.setProperty("--my",(r.top+r.height/2)+"px")}b.addEventListener("pointerdown",at,true);b.addEventListener("click",at,true);addEventListener("resize",at);addEventListener("load",at);at()})();</script>
 <div id="menu"><nav>
   <a href="/about/"><span class="roll"><span data-t="מה זה סוכן הטיול?">מה זה סוכן הטיול?</span></span></a>
   <a href="/faq/"><span class="roll"><span data-t="שאלות ותשובות">שאלות ותשובות</span></span></a>
