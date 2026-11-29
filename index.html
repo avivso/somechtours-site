@@ -513,13 +513,14 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-top b svg{width:14px;height:14px}
 .c-top small{font-size:12.5px;color:var(--cmute);height:16px;transition:color .25s}
 .c-top small.c-on{color:var(--cdeep)}
-.c-top .c-go{margin-inline-start:auto;display:flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;color:#fff;background:var(--cdeep);padding:9px 14px;border-radius:20px;box-shadow:0 2px 10px rgba(7,94,84,.25);transition:transform .2s var(--csoft),box-shadow .2s}
-.c-top .c-go:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(7,94,84,.32)}
-.c-top .c-go svg{width:17px;height:17px;fill:#fff}
+.c-top .c-go{margin-inline-start:auto;display:flex;align-items:center;gap:14px;text-decoration:none;color:#111B21;background:#fff;padding:8px 14px;border-radius:20px;box-shadow:0 .5px 2px rgba(0,0,0,.12),0 0 0 .3px rgba(0,0,0,.06);transition:transform .2s var(--csoft)}
+.c-top .c-go:active{transform:scale(.96)}
+.c-top .c-go svg{width:22px;height:22px}
 
 /* the conversation, one column down the page */
 .c-main{overflow-x:clip;max-width:640px;margin:0 auto;padding:calc(84px + env(safe-area-inset-top)) 18px 0}
 .c-act{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:5vh 0}
+.c-act.c-last{min-height:60vh}
 .c-act.c-first{min-height:calc(100vh - 84px)}
 
 /* each act's line: big, floating on the wall, word by word */
@@ -584,12 +585,12 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-box.c-typed .c-hint{opacity:0}
 
 /* the end of the page: who we are and the site's pages */
-.c-foot{padding:10vh 0 calc(130px + env(safe-area-inset-bottom));text-align:center;color:var(--csub);font-size:13.5px}
-.c-foot .c-fbrand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cink);margin-bottom:14px}
-.c-foot .c-fbrand img{width:26px;height:26px;border-radius:50%;background:#fff;padding:1px}
-.c-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.c-foot nav a{text-decoration:none;background:rgba(255,255,255,.75);padding:6px 12px;border-radius:14px;box-shadow:0 .5px 1px rgba(11,20,26,.1);transition:background .2s}
-.c-foot nav a:hover{background:#fff}
+.c-foot{margin-top:4vh;padding:22px 4px calc(96px + env(safe-area-inset-bottom));border-top:1px solid rgba(11,20,26,.08);text-align:center;color:var(--cmute);font-size:12.5px;line-height:1.6}
+.c-foot .fbrand{display:inline-flex;align-items:center;gap:7px;color:var(--csub);font-size:12.5px;margin-bottom:8px}
+.c-foot .fbrand img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
+.c-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
+.c-foot nav a{text-decoration:none;color:var(--cmute);padding:3px 9px}
+.c-foot nav a:hover{color:var(--csub)}
 
 @media (min-width:900px){.c-msg{font-size:18px}.c-main{padding-top:110px}}
 @media (prefers-reduced-motion:reduce){.c-say .c-wd,.c-say small,.c-pop{opacity:1!important;transform:none!important;filter:none!important;transition:none}.c-typing{display:none}.c-wall{transform:none!important}.c-cue svg{animation:none}}
@@ -915,7 +916,7 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   <img class="c-av" src="/brand/hiker-180.png" alt="סוכן הטיול">
   <div class="c-id"><b>סוכן הטיול <svg viewBox="0 0 40 40" aria-label="עסק מאומת"><g transform="translate(2.2 2.2) scale(.89)"><path fill="#1D9BF0" stroke="#1D9BF0" stroke-width="3.4" stroke-linejoin="round" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="M27.413 14.319l2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></g></svg></b>
   <small id="cst">מחובר/ת</small></div>
-  <a class="c-go" id="cgo" href="https://wa.me/972559171333?text=%D7%94%D7%99%D7%99!%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%9B%D7%A8%D7%98%D7%99%D7%A1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"/></svg>לכתוב לנו</a>
+  <a class="c-go" id="cgo" aria-label="לכתוב לנו בוואטסאפ" href="https://wa.me/972559171333?text=%D7%94%D7%99%D7%99!%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%9B%D7%A8%D7%98%D7%99%D7%A1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 10.4 21 7.6v8.8l-5.5-2.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.2c.5 0 .9.3 1 .8l.8 3.4c.1.4-.1.9-.4 1.1l-1.7 1.2a12.5 12.5 0 0 0 5.5 5.5l1.2-1.7c.3-.4.7-.5 1.1-.4l3.4.8c.5.1.8.5.8 1v2.2c0 1.1-.9 2-2 2C10.8 19.4 4.6 13.2 4.6 5.5c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></a>
 </header>
 
 <main class="c-main">
@@ -945,20 +946,19 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     <div class="c-msg c-us c-tail c-pop">מעולה, הכרטיס אצלי, שולח לך בקרוב הכל מסודר<span class="c-t">10:58</span></div>
   </section>
 
-  <section class="c-act" id="cend">
+  <section class="c-act c-last" id="cend">
     <div class="c-say">עכשיו תורכם.<small>כתבו לאן ומתי, ואני על זה</small></div>
   </section>
 
   <footer class="c-foot" id="cfoot">
 <span class="fbrand"><img src="/brand/hiker-180.png" alt="סוכן הטיול">סוכן הטיול · שירות של סומך טורס</span>
-  <nav><a href="/about/"><span class="roll"><span data-t="מה זה סוכן הטיול?">מה זה סוכן הטיול?</span></span></a><a href="/faq/"><span class="roll"><span data-t="שאלות ותשובות">שאלות ותשובות</span></span></a><a href="/flights/"><span class="roll"><span data-t="טיסות">טיסות</span></span></a><a href="/routes/"><span class="roll"><span data-t="מדריכי מסלולים">מדריכי מסלולים</span></span></a><a href="/terms/"><span class="roll"><span data-t="תנאי השירות">תנאי השירות</span></span></a><a href="/privacy/"><span class="roll"><span data-t="מדיניות הפרטיות">מדיניות הפרטיות</span></span></a><a href="/passenger-rights/"><span class="roll"><span data-t="זכויות נוסעים בטיסה">זכויות נוסעים בטיסה</span></span></a><a href="/cancel/"><span class="roll"><span data-t="ביטול עסקה">ביטול עסקה</span></span></a><a href="/cookies/"><span class="roll"><span data-t="עוגיות">עוגיות</span></span></a></nav>
+  <nav><a href="/about/">מה זה סוכן הטיול?</a><a href="/faq/">שאלות ותשובות</a><a href="/flights/">טיסות</a><a href="/routes/">מדריכי מסלולים</a><a href="/terms/">תנאי השירות</a><a href="/privacy/">מדיניות הפרטיות</a><a href="/passenger-rights/">זכויות נוסעים בטיסה</a><a href="/cancel/">ביטול עסקה</a><a href="/cookies/">עוגיות</a></nav>
   </footer>
 </main>
 
 <div class="c-cue" id="ccue"><span>גללו</span><svg viewBox="0 0 12 12"><path d="M6 1.5v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 
 <form class="c-box" id="cbox" onsubmit="return stAsk(this)">
-  <span class="c-hint">כתבו כאן לאן ומתי, ושלחו</span>
   <div class="c-in">
     <textarea name="q" id="cq" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="לאן ומתי?" placeholder="לאן ומתי?"></textarea>
     <button type="submit" aria-label="שלחו בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.85 12.9a1 1 0 0 0 0-1.8L3.4 3.6a.99.99 0 0 0-1.39 1.07L3.6 11 13 12l-9.4 1-1.59 6.33a.99.99 0 0 0 1.39 1.07Z"/></svg></button>
