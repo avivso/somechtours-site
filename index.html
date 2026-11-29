@@ -590,11 +590,11 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-box.c-typed .c-hint{opacity:0}
 
 /* the end of the page: who we are and the site's pages */
-.c-foot{position:relative;z-index:31;padding:16px 16px calc(18px + env(safe-area-inset-bottom));background:rgba(247,247,247,.92);text-align:center;color:var(--cmute);font-size:12.5px;line-height:1.6}
-.c-foot .fbrand{display:inline-flex;align-items:center;gap:7px;color:var(--csub);font-size:12.5px;margin-top:10px}
+.c-foot{position:relative;z-index:31;padding:16px 16px calc(18px + env(safe-area-inset-bottom));background:rgba(247,247,247,.92);text-align:center;color:var(--cmute);font-size:14px;line-height:1.6}
+.c-foot .fbrand{display:inline-flex;align-items:center;gap:7px;color:var(--csub);font-size:13.5px;margin-top:10px}
 .c-foot .fbrand img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
 .c-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
-.c-foot nav a{text-decoration:none;color:var(--cmute);padding:3px 9px}
+.c-foot nav a{text-decoration:none;color:var(--cmute);padding:7px 10px;font-size:14px}
 .c-foot nav a:hover{color:var(--csub)}
 
 @media (min-width:900px){.c-msg{font-size:18px}.c-main{padding-top:110px}}
@@ -989,15 +989,21 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
 
   // one act at a time: when its line reaches the screen, its messages follow in order, ours after "מקליד/ה…"
   function typingOn(on){st.textContent=on?'מקליד/ה…':'מחובר/ת';st.classList.toggle('c-on',on)}
-  function play(act){
+  // each act keeps its timers, so scrolling back up can take it back (Aviv 29.11: "if someone scrolls up, the messages
+  // should disappear, just like the pc version")
+  function later(act,fn,ms){(act._t=act._t||[]).push(setTimeout(fn,ms))}
+  function unplay(act){(act._t||[]).forEach(clearTimeout);act._t=[];act._on=false;
+    act.querySelectorAll('.c-shown,.c-gone,.c-read').forEach(function(el){el.classList.remove('c-shown','c-gone','c-read')});
+    var say=act.querySelector('.c-say');if(say)say.classList.remove('c-shown');typingOn(false)}
+  function play(act){if(act._on)return;act._on=true;
     var say=act.querySelector('.c-say');if(say)say.classList.add('c-shown');
     var items=[].slice.call(act.querySelectorAll('.c-pop')),t=say?520:120;
     items.forEach(function(el){
       if(el.classList.contains('c-typing')){
-        setTimeout(function(){el.classList.add('c-shown');typingOn(true)},t);t+=1050;
-        setTimeout(function(){el.classList.add('c-gone');typingOn(false)},t);t+=40;
+        later(act,function(){el.classList.add('c-shown');typingOn(true)},t);t+=1050;
+        later(act,function(){el.classList.add('c-gone');typingOn(false)},t);t+=40;
       }else{
-        (function(at){setTimeout(function(){el.classList.add('c-shown');
+        (function(at){later(act,function(){el.classList.add('c-shown');
           var r=el.getAttribute('data-reads');if(r){var m=document.getElementById(r);if(m)m.classList.add('c-read')}},at)})(t);
         t+=el.classList.contains('c-day')?260:620;
       }
@@ -1005,7 +1011,8 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   }
   var acts=[].slice.call(document.querySelectorAll('.c-act'));
   if(reduce){acts.forEach(play)}else{
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);play(e.target)}})},{threshold:.28});
+    // in view: it plays; gone below the screen (they scrolled back up past it): it clears, and plays again on the way down
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.27)play(e.target);else if(!e.isIntersecting&&e.boundingClientRect.top>0)unplay(e.target)})},{threshold:[0,.28]});
     acts.forEach(function(a){io.observe(a)});
   }
 
