@@ -483,6 +483,117 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
   .hint:after{content:"";display:block;width:9px;height:9px;margin:9px auto 0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);animation:hbob 1.6s ease-in-out infinite}}
 @keyframes hbob{50%{transform:translateY(5px) rotate(45deg)}}
 </style>
+<style>
+/* THE WHOLE PAGE IS THE CHAT (Aviv 29.11: "take the background of the WhatsApp chat and have that as the background of the
+   entire site and just have the messages floating ... like you're inside the chat watching it"; then "make it, elegant and
+   dynamic"). Replaces the 3D phone hero. The wall is fixed and drifts slower than the page; each act opens with its line,
+   word by word; the messages spring in from their own side, ours after "מקליד/ה…"; their messages get read ticks when we
+   answer. The message box rises only at the end (19.11: no box before the end, no auto-focus, no jumps). */
+@font-face{font-family:"Rubik";src:url(/brand/fonts/rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Rubik";src:url(/brand/fonts/rubik-latin.woff2) format("woff2");font-weight:300 900}
+:root{--cwall:#EFEAE2;--cink:#0B141A;--csub:#3B4A54;--cme:#D9FDD3;--cus:#FFFFFF;--cgreen:#25D366;--cdeep:#075E54;--cmute:#667781;--ctick:#53BDEB;
+  --cspring:cubic-bezier(.2,1.15,.35,1);--csoft:cubic-bezier(.2,.8,.2,1)}
+
+@media (max-width:820px){html{background:var(--cwall)!important;-webkit-text-size-adjust:100%}
+body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFont,"SF Hebrew","SF Pro Text",system-ui,"Rubik",Arial,sans-serif;color:var(--cink);background:transparent;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  body>:not(.cx):not(script){display:none!important}}
+@media (min-width:821px){.cx{display:none!important}}
+.cx a{color:inherit}
+
+/* the wall: a fixed layer, a little taller than the screen, drifting at a fifth of the scroll */
+.c-wall{position:fixed;left:0;right:0;top:-12vh;height:calc(124vh + 460px);z-index:-2;background:var(--cwall) url(/brand/wa-wall.webp) 0 0/460px auto repeat;will-change:transform}
+.c-wall:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 40%,rgba(239,234,226,0) 40%,rgba(239,234,226,.55) 100%)}
+
+/* the chat's header, pinned on top */
+.c-top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;align-items:center;gap:11px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;
+  background:rgba(247,247,247,.82);backdrop-filter:saturate(1.7) blur(16px);-webkit-backdrop-filter:saturate(1.7) blur(16px);box-shadow:0 .5px 0 rgba(0,0,0,.12)}
+.c-top .c-av{width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.18);padding:2px;flex:none}
+.c-top .c-id{display:flex;flex-direction:column;min-width:0}
+.c-top b{display:flex;align-items:center;gap:5px;font-size:17px;font-weight:600;line-height:1.2}
+.c-top b svg{width:14px;height:14px}
+.c-top small{font-size:12.5px;color:var(--cmute);height:16px;transition:color .25s}
+.c-top small.c-on{color:var(--cdeep)}
+.c-top .c-go{margin-inline-start:auto;display:flex;align-items:center;gap:6px;text-decoration:none;font-size:14px;font-weight:600;color:#fff;background:var(--cdeep);padding:9px 14px;border-radius:20px;box-shadow:0 2px 10px rgba(7,94,84,.25);transition:transform .2s var(--csoft),box-shadow .2s}
+.c-top .c-go:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(7,94,84,.32)}
+.c-top .c-go svg{width:17px;height:17px;fill:#fff}
+
+/* the conversation, one column down the page */
+.c-main{overflow-x:clip;max-width:640px;margin:0 auto;padding:calc(84px + env(safe-area-inset-top)) 18px 0}
+.c-act{min-height:78vh;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:5vh 0}
+.c-act.c-first{min-height:calc(100vh - 84px)}
+
+/* each act's line: big, floating on the wall, word by word */
+.c-say{align-self:center;text-align:center;margin:0 0 5vh;font-family:"Rubik",system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.04;
+  font-size:clamp(42px,9.5vw,92px);color:var(--cink);text-wrap:balance}
+.c-say .c-wd{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(6px);transition:opacity .7s var(--csoft),transform .7s var(--csoft),filter .7s var(--csoft)}
+.c-say.c-shown .c-wd{opacity:1;transform:none;filter:none}
+.c-say small{display:block;margin-top:.5em;font-size:.26em;font-weight:500;letter-spacing:0;color:var(--csub);opacity:0;transition:opacity .8s .5s}
+.c-say.c-shown small{opacity:1}
+.c-day{align-self:center;background:#fff;color:#4A4A4A;font-size:13px;padding:6px 14px;border-radius:9px;box-shadow:0 .5px .5px rgba(11,20,26,.12);margin-bottom:4px}
+
+/* the bubbles, as WhatsApp draws them in Hebrew: theirs green on the left, ours white on the right */
+.c-msg{position:relative;max-width:min(86%,460px);padding:9px 12px 8px;border-radius:12px;font-size:17px;line-height:1.34;box-shadow:0 1px 1.5px rgba(11,20,26,.13)}
+.c-msg.c-me{align-self:flex-end;background:var(--cme)}
+.c-msg.c-us{align-self:flex-start;background:var(--cus)}
+.c-msg.c-tail.c-me{border-top-left-radius:3px}.c-msg.c-tail.c-us{border-top-right-radius:3px}
+.c-msg.c-tail:before{content:"";position:absolute;top:0;width:9px;height:12px;background:no-repeat 0 0/100% 100%}
+.c-msg.c-tail.c-me:before{left:-8px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'><path fill='%23D9FDD3' d='M8 0H1.5C.4 0-.1 1.3.7 2L8 9z'/></svg>")}
+.c-msg.c-tail.c-us:before{right:-8px;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'><path fill='%23FFFFFF' d='M0 0h6.5c1.1 0 1.6 1.3.8 2L0 9z'/></svg>")}
+.c-msg .c-t{float:left;display:inline-flex;align-items:center;gap:3px;margin:7px 10px 0 0;font-size:11.5px;color:var(--cmute);line-height:1}
+.c-msg.c-me .c-t{color:#5f8a5a}
+.c-msg .c-t svg{width:16px;height:11px;fill:#8DA399;transition:fill .5s}
+.c-msg.c-read .c-t svg{fill:var(--ctick)}
+.c-msg .c-l{display:block}.c-msg .c-sp{height:.55em}
+.c-msg b{font-weight:600}
+.c-nw{white-space:nowrap}
+.c-lp{display:flex;gap:10px;align-items:center;background:#F0F2F5;border-radius:8px;padding:8px;margin-bottom:6px}
+.c-lp img{width:40px;height:40px;border-radius:8px;background:#fff}
+.c-lp b{display:block;font-size:14px}.c-lp small{color:var(--cmute);font-size:12.5px}
+.c-lnk{color:#027EB5;direction:ltr;unicode-bidi:isolate}
+.c-typing{align-self:flex-start;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 1.5px rgba(11,20,26,.13);display:flex;gap:4px}
+.c-typing span{width:7px;height:7px;border-radius:50%;background:#9AA5AC;animation:dot 1.2s infinite ease-in-out}
+.c-typing span:nth-child(2){animation-delay:.15s}.c-typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-4px);opacity:1}}
+
+/* the motion: a bubble springs in from its own side; a hidden one takes no space until its turn */
+.c-pop{opacity:0;transition:opacity .45s var(--csoft),transform .65s var(--cspring)}
+.c-msg.c-me.c-pop{transform:translate(-26px,22px) scale(.92);transform-origin:left top}
+.c-msg.c-us.c-pop,.c-typing.c-pop{transform:translate(26px,22px) scale(.92);transform-origin:right top}
+.c-day.c-pop{transform:translateY(10px)}
+.cx .c-pop.c-shown{opacity:1;transform:none}
+.c-typing.c-gone{display:none}
+
+/* the scroll cue on the first screen */
+.c-cue{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--csub);transition:opacity .4s}
+.c-cue svg{width:18px;height:18px;animation:bob 1.6s infinite ease-in-out}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.c-cue.c-off{opacity:0;pointer-events:none}
+
+/* the end: their own message box rises at the bottom, like WhatsApp's */
+.c-box{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:8px;align-items:flex-end;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(247,247,247,.86);backdrop-filter:saturate(1.7) blur(16px);-webkit-backdrop-filter:saturate(1.7) blur(16px);box-shadow:0 -.5px 0 rgba(0,0,0,.12);
+  transform:translateY(110%);transition:transform .6s var(--cspring)}
+.c-box.c-up{transform:none}
+.c-box .c-in{flex:1;max-width:760px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+.c-box textarea{flex:1;resize:none;border:0;outline:0;border-radius:22px;padding:11px 16px;font:inherit;font-size:17px;line-height:1.3;max-height:120px;background:#fff;color:var(--cink);box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.c-box button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--cgreen);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(37,211,102,.35);transition:transform .2s var(--csoft)}
+.c-box button:active{transform:scale(.94)}
+.c-box button svg{width:24px;height:24px;fill:currentColor;transform:scaleX(-1)}
+.c-box .c-hint{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:12px;background:var(--cink);color:#fff;font-size:13.5px;padding:7px 14px;border-radius:15px;white-space:nowrap;opacity:0;transition:opacity .4s .3s;pointer-events:none}
+.c-box.c-up .c-hint{opacity:.92}
+.c-box.c-typed .c-hint{opacity:0}
+
+/* the end of the page: who we are and the site's pages */
+.c-foot{padding:10vh 0 calc(130px + env(safe-area-inset-bottom));text-align:center;color:var(--csub);font-size:13.5px}
+.c-foot .c-fbrand{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--cink);margin-bottom:14px}
+.c-foot .c-fbrand img{width:26px;height:26px;border-radius:50%;background:#fff;padding:1px}
+.c-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.c-foot nav a{text-decoration:none;background:rgba(255,255,255,.75);padding:6px 12px;border-radius:14px;box-shadow:0 .5px 1px rgba(11,20,26,.1);transition:background .2s}
+.c-foot nav a:hover{background:#fff}
+
+@media (min-width:900px){.c-msg{font-size:18px}.c-main{padding-top:110px}}
+@media (prefers-reduced-motion:reduce){.c-say .c-wd,.c-say small,.c-pop{opacity:1!important;transform:none!important;filter:none!important;transition:none}.c-typing{display:none}.c-wall{transform:none!important}.c-cue svg{animation:none}}
+</style>
 <script defer src="/brand/track.js?v=5"></script>
 </head><body>
 <div id="pre"><img src="/brand/hiker-180.png" alt="סוכן הטיול"><div class="n" id="pn">000</div><div class="bar2" id="pb"></div></div>
@@ -542,6 +653,8 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
 <script src="/brand/lenis.min.js"></script>
 <script>
 (function(){
+  // COMPUTERS ONLY since 29.11: phones get the chat page (.cx) with its own script.
+  if(!matchMedia("(min-width:821px)").matches)return;
   if(window.Lenis&&!matchMedia('(prefers-reduced-motion:reduce)').matches){var lenis=new Lenis({duration:1.25,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))},smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
   var hero=document.getElementById('hero'),stage=document.querySelector('.stage'),dev=document.getElementById('device'),pg=document.getElementById('pg'),cn=document.getElementById('cn'),
       hint=document.getElementById('hint'),bar=document.getElementById('bar'),typing=document.getElementById('typing'),
@@ -794,5 +907,118 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     .then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(timer);go(j&&typeof j.text==="string"&&j.text?j.text:old)})
     .catch(function(){clearTimeout(timer);go(old)});}catch(e){clearTimeout(timer);go(old)}
   return false;}
+</script>
+<div class="cx">
+<div class="c-wall" id="cwall" aria-hidden="true"></div>
+
+<header class="c-top">
+  <img class="c-av" src="/brand/hiker-180.png" alt="סוכן הטיול">
+  <div class="c-id"><b>סוכן הטיול <svg viewBox="0 0 40 40" aria-label="עסק מאומת"><g transform="translate(2.2 2.2) scale(.89)"><path fill="#1D9BF0" stroke="#1D9BF0" stroke-width="3.4" stroke-linejoin="round" d="M19.998 3.094 14.638 0l-2.972 5.15H5.432v6.354L0 14.64 3.094 20 0 25.359l5.432 3.137v5.905h5.975L14.638 40l5.36-3.094L25.358 40l3.232-5.6h6.162v-6.01L40 25.359 36.905 20 40 14.641l-5.248-3.03v-6.46h-6.419L25.358 0l-5.36 3.094Z"/><path fill="#fff" d="M27.413 14.319l2.254 2.287-11.43 11.5-6.835-6.93 2.244-2.258 4.587 4.581 9.18-9.18Z"/></g></svg></b>
+  <small id="cst">מחובר/ת</small></div>
+  <a class="c-go" id="cgo" href="https://wa.me/972559171333?text=%D7%94%D7%99%D7%99!%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%9B%D7%A8%D7%98%D7%99%D7%A1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Z"/></svg>לכתוב לנו</a>
+</header>
+
+<main class="c-main">
+  <section class="c-act c-first">
+    <div class="c-say" role="heading" aria-level="2" data-nosnippet>רק תגידו לאן</div>
+    <div class="c-day c-pop">היום</div>
+    <div class="c-msg c-me c-tail c-pop" id="cm1">היי, אנחנו זוג. רוצים לטוס לאתונה מרביעי 9.12 עד ראשון בבוקר, עם מזוודה. מה יש?<span class="c-t">10:42 <svg viewBox="0 0 16 11"><path d="M11.07.65a.6.6 0 0 1 .03.85L5.72 7.3a.6.6 0 0 1-.87.01L2.4 4.85a.6.6 0 1 1 .85-.85l2 2.01L10.22.68a.6.6 0 0 1 .85-.03Zm4 0a.6.6 0 0 1 .03.85L9.72 7.3a.6.6 0 0 1-.87.01l-.6-.6a.6.6 0 1 1 .85-.85l.17.17L14.22.68a.6.6 0 0 1 .85-.03Z"/></svg></span></div>
+  </section>
+
+  <section class="c-act">
+    <div class="c-say">ונמצא עבורכם את הכרטיס הכי משתלם.<small>כולל הכבודה</small></div>
+    <div class="c-typing c-pop"><span></span><span></span><span></span></div>
+    <div class="c-msg c-us c-tail c-pop" data-reads="cm1">בודק לך 🙏<span class="c-t">10:42</span></div>
+    <div class="c-msg c-us c-pop"><span class="c-l">מצאתי לך טיסה ישירה עם ישראייר</span><span class="c-l c-sp"></span><span class="c-l"><b>הלוך, רביעי 9.12</b>&nbsp; <span class="c-nw">06:10 ← 08:15</span></span><span class="c-l"><b>חזור, ראשון 13.12</b>&nbsp; <span class="c-nw">09:40 ← 11:35</span></span><span class="c-l c-sp"></span><span class="c-l">מזוודה וטרולי לכל אחד</span><span class="c-l">מחיר: ₪1,480 לאדם</span><span class="c-l c-sp"></span><span class="c-l">מה דעתך?</span><span class="c-t">10:49</span></div>
+  </section>
+
+  <section class="c-act">
+    <div class="c-say">משלמים בקישור.<small>מאובטח, בשקלים</small></div>
+    <div class="c-msg c-me c-tail c-pop" id="cm2">נשמע טוב, אפשר להזמין?<span class="c-t">10:51 <svg viewBox="0 0 16 11"><path d="M11.07.65a.6.6 0 0 1 .03.85L5.72 7.3a.6.6 0 0 1-.87.01L2.4 4.85a.6.6 0 1 1 .85-.85l2 2.01L10.22.68a.6.6 0 0 1 .85-.03Zm4 0a.6.6 0 0 1 .03.85L9.72 7.3a.6.6 0 0 1-.87.01l-.6-.6a.6.6 0 1 1 .85-.85l.17.17L14.22.68a.6.6 0 0 1 .85-.03Z"/></svg></span></div>
+    <div class="c-typing c-pop"><span></span><span></span><span></span></div>
+    <div class="c-msg c-us c-tail c-pop" data-reads="cm2"><div class="c-lp"><img src="/brand/hiker-180.png" alt=""><span><b>סוכן הטיול · תשלום מאובטח</b><small>pay.somechtours.com</small></span></div><span class="c-l"><span class="c-lnk">pay.somechtours.com/a7Kq2</span></span><span class="c-l">ברגע שהתשלום והפרטים אצלי, אני סוגר את ההזמנה ושולח לך את הכרטיס לכאן 🙏</span><span class="c-t">10:51</span></div>
+  </section>
+
+  <section class="c-act">
+    <div class="c-say">והכרטיס אצלכם.<small>ישר לוואטסאפ</small></div>
+    <div class="c-typing c-pop"><span></span><span></span><span></span></div>
+    <div class="c-msg c-us c-tail c-pop">מעולה, הכרטיס אצלי, שולח לך בקרוב הכל מסודר<span class="c-t">10:58</span></div>
+  </section>
+
+  <section class="c-act" id="cend">
+    <div class="c-say">עכשיו תורכם.<small>כתבו לאן ומתי, ואני על זה</small></div>
+  </section>
+
+  <footer class="c-foot" id="cfoot">
+<span class="fbrand"><img src="/brand/hiker-180.png" alt="סוכן הטיול">סוכן הטיול · שירות של סומך טורס</span>
+  <nav><a href="/about/"><span class="roll"><span data-t="מה זה סוכן הטיול?">מה זה סוכן הטיול?</span></span></a><a href="/faq/"><span class="roll"><span data-t="שאלות ותשובות">שאלות ותשובות</span></span></a><a href="/flights/"><span class="roll"><span data-t="טיסות">טיסות</span></span></a><a href="/routes/"><span class="roll"><span data-t="מדריכי מסלולים">מדריכי מסלולים</span></span></a><a href="/terms/"><span class="roll"><span data-t="תנאי השירות">תנאי השירות</span></span></a><a href="/privacy/"><span class="roll"><span data-t="מדיניות הפרטיות">מדיניות הפרטיות</span></span></a><a href="/passenger-rights/"><span class="roll"><span data-t="זכויות נוסעים בטיסה">זכויות נוסעים בטיסה</span></span></a><a href="/cancel/"><span class="roll"><span data-t="ביטול עסקה">ביטול עסקה</span></span></a><a href="/cookies/"><span class="roll"><span data-t="עוגיות">עוגיות</span></span></a></nav>
+  </footer>
+</main>
+
+<div class="c-cue" id="ccue"><span>גללו</span><svg viewBox="0 0 12 12"><path d="M6 1.5v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+
+<form class="c-box" id="cbox" onsubmit="return stAsk(this)">
+  <span class="c-hint">כתבו כאן לאן ומתי, ושלחו</span>
+  <div class="c-in">
+    <textarea name="q" id="cq" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="לאן ומתי?" placeholder="לאן ומתי?"></textarea>
+    <button type="submit" aria-label="שלחו בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.85 12.9a1 1 0 0 0 0-1.8L3.4 3.6a.99.99 0 0 0-1.39 1.07L3.6 11 13 12l-9.4 1-1.59 6.33a.99.99 0 0 0 1.39 1.07Z"/></svg></button>
+  </div>
+</form>
+
+</div>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var lenis=null;if(!matchMedia('(max-width:820px)').matches)return;if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))},smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}
+  var st=document.getElementById('cst'),box=document.getElementById('cbox'),cue=document.getElementById('ccue'),wall=document.getElementById('cwall'),end=document.getElementById('cend');
+
+  // the lines, split into words (each word fades up in turn)
+  document.querySelectorAll('.c-say').forEach(function(s){
+    var small=s.querySelector('small');if(small)s.removeChild(small);
+    var words=s.textContent.trim().split(/\s+/);s.textContent='';
+    words.forEach(function(w,i){var sp=document.createElement('span');sp.className='c-wd';sp.textContent=w;sp.style.transitionDelay=(i*70)+'ms';s.appendChild(sp);if(i<words.length-1)s.appendChild(document.createTextNode(' '))});
+    if(small)s.appendChild(small);
+  });
+
+  // one act at a time: when its line reaches the screen, its messages follow in order, ours after "מקליד/ה…"
+  function typingOn(on){st.textContent=on?'מקליד/ה…':'מחובר/ת';st.classList.toggle('c-on',on)}
+  function play(act){
+    var say=act.querySelector('.c-say');if(say)say.classList.add('c-shown');
+    var items=[].slice.call(act.querySelectorAll('.c-pop')),t=say?520:120;
+    items.forEach(function(el){
+      if(el.classList.contains('c-typing')){
+        setTimeout(function(){el.classList.add('c-shown');typingOn(true)},t);t+=1050;
+        setTimeout(function(){el.classList.add('c-gone');typingOn(false)},t);t+=40;
+      }else{
+        (function(at){setTimeout(function(){el.classList.add('c-shown');
+          var r=el.getAttribute('data-reads');if(r){var m=document.getElementById(r);if(m)m.classList.add('c-read')}},at)})(t);
+        t+=el.classList.contains('c-day')?260:620;
+      }
+    });
+  }
+  var acts=[].slice.call(document.querySelectorAll('.c-act'));
+  if(reduce){acts.forEach(play)}else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);play(e.target)}})},{threshold:.28});
+    acts.forEach(function(a){io.observe(a)});
+  }
+
+  // the wall drifts at a fifth of the scroll; the cue leaves after the first move; the box rises at the end
+  var ticking=false;
+  function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
+    var y=window.scrollY||0;if(!reduce)wall.style.transform='translate3d(0,'+(-(y*.2)%460)+'px,0)';
+    cue.classList.toggle('c-off',y>40);
+    var r=end.getBoundingClientRect();box.classList.toggle('c-up',r.top<innerHeight*.75);
+  })}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // the box: grows with the text; Enter sends; on a phone it stays above the keyboard
+  var q=document.getElementById('cq');
+  q.addEventListener('input',function(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,120)+'px';box.classList.toggle('c-typed',!!q.value)});
+  q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();stAsk(box)}});
+  var vv=window.visualViewport;
+  if(vv){var place=function(){var gap=innerHeight-vv.height-vv.offsetTop;box.style.bottom=(gap>0?gap:0)+'px'};vv.addEventListener('resize',place);vv.addEventListener('scroll',place)}
+  // the header's button counts as a lead like the box
+  document.getElementById('cgo').addEventListener('click',function(){if(window.stLead)stLead('home-top')});
+})();
 </script>
 </body></html>
