@@ -575,8 +575,8 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
   background:rgba(247,247,247,.86);backdrop-filter:saturate(1.7) blur(16px);-webkit-backdrop-filter:saturate(1.7) blur(16px);box-shadow:0 -.5px 0 rgba(0,0,0,.12);
   transform:translateY(110%);transition:transform .6s var(--cspring)}
 .c-box.c-up{transform:none}
-.c-tap{position:absolute;right:30px;bottom:calc(100% + 6px);display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:14px;background:#fff;color:#0E7A41;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 2px 10px rgba(17,27,33,.13);pointer-events:none;opacity:0;transition:opacity .4s .4s}
-.c-tap:after{content:"";position:absolute;right:22px;top:100%;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.c-tap{position:absolute;left:12px;bottom:calc(100% + 6px);display:flex;align-items:center;gap:4px;padding:6px 11px;border-radius:14px;background:#fff;color:#0E7A41;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;box-shadow:0 2px 10px rgba(17,27,33,.13);pointer-events:none;opacity:0;transition:opacity .4s .4s}
+.c-tap:after{content:"";position:absolute;left:16px;top:100%;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
 .c-tap svg{width:12px;height:12px}
 .c-box.c-up .c-tap{opacity:1;animation:tapbob 1.8s ease-in-out infinite}
 .c-box.c-typed .c-tap,.c-box:focus-within .c-tap{opacity:0;animation:none}
@@ -591,7 +591,7 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 
 /* the end of the page: who we are and the site's pages */
 .c-foot{position:relative;z-index:31;padding:16px 16px calc(18px + env(safe-area-inset-bottom));background:rgba(247,247,247,.92);text-align:center;color:var(--cmute);font-size:12.5px;line-height:1.6}
-.c-foot .fbrand{display:inline-flex;align-items:center;gap:7px;color:var(--csub);font-size:12.5px;margin-bottom:8px}
+.c-foot .fbrand{display:inline-flex;align-items:center;gap:7px;color:var(--csub);font-size:12.5px;margin-top:10px}
 .c-foot .fbrand img{width:20px;height:20px;border-radius:50%;background:#fff;padding:1px}
 .c-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
 .c-foot nav a{text-decoration:none;color:var(--cmute);padding:3px 9px}
@@ -968,8 +968,8 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   </div>
 </form>
 <footer class="c-foot" id="cfoot">
-<span class="fbrand">סוכן הטיול · שירות של סומך טורס</span>
-  <nav><a href="/about/">מה זה סוכן הטיול?</a><a href="/faq/">שאלות ותשובות</a><a href="/flights/">טיסות</a><a href="/routes/">מדריכי מסלולים</a><a href="/terms/">תנאי השירות</a><a href="/privacy/">מדיניות הפרטיות</a><a href="/passenger-rights/">זכויות נוסעים בטיסה</a><a href="/cancel/">ביטול עסקה</a><a href="/cookies/">עוגיות</a></nav>
+<nav><a href="/about/">מה זה סוכן הטיול?</a><a href="/faq/">שאלות ותשובות</a><a href="/flights/">טיסות</a><a href="/routes/">מדריכי מסלולים</a><a href="/terms/">תנאי השירות</a><a href="/privacy/">מדיניות הפרטיות</a><a href="/passenger-rights/">זכויות נוסעים בטיסה</a><a href="/cancel/">ביטול עסקה</a><a href="/cookies/">עוגיות</a></nav>
+  <span class="fbrand">סוכן הטיול · שירות של סומך טורס</span>
   </footer>
 
 </div>
@@ -1022,6 +1022,17 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   var q=document.getElementById('cq');
   q.addEventListener('input',function(){q.style.height='auto';q.style.height=Math.min(q.scrollHeight,120)+'px';box.classList.toggle('c-typed',!!q.value)});
   q.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();stAsk(box)}});
+  // the empty box types example asks letter by letter, holds, erases, next (as the computer page's box does, Aviv 29.11);
+  // it rests while they are in the box or have typed, and while the page scrolls
+  (function(){if(reduce)return;var ex=['טיסה לבנגקוק בפברואר','אוטובוס מהאנוי לסאפה מחר','רכבת לילה מדלהי לג\'איפור','מעבורת לקופנגן מחר בבוקר'],k=0,tm=null,sc=0;
+    var P='לאן ומתי?';addEventListener('scroll',function(){sc=Date.now()},{passive:true});
+    function rnd(a,b){return a+Math.random()*(b-a)}
+    function busy(fn){if(q.value||document.activeElement===q){q.placeholder=P;tm=setTimeout(fn,400);return true}if(Date.now()-sc<250){tm=setTimeout(fn,200);return true}return false}
+    function demo(){clearTimeout(tm);var t=Array.from(ex[k]),n=0;
+      (function typeOn(){if(busy(typeOn))return;q.placeholder=t.slice(0,n).join('')+(n<t.length?'|':'');
+        if(n<t.length){n++;tm=setTimeout(typeOn,rnd(40,80))}else tm=setTimeout(function erase(){if(busy(erase))return;n--;q.placeholder=t.slice(0,n).join('')||'\u200f';
+          if(n>0)tm=setTimeout(erase,18);else{k=(k+1)%ex.length;tm=setTimeout(demo,400)}},1800)})()}
+    demo()})();
   var vv=window.visualViewport;
   if(vv){var place=function(){var gap=innerHeight-vv.height-vv.offsetTop;box.style.bottom=(gap>0?gap:0)+'px'};vv.addEventListener('resize',place);vv.addEventListener('scroll',place)}
   // the two dots open the site's menu (its own script runs on computers only); a link in it closes it
