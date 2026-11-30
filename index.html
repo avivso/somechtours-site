@@ -495,15 +495,18 @@ footer nav{display:flex;gap:18px;flex-wrap:wrap}footer a{text-decoration:none}
 .w.intro{font-size:clamp(44px,6.6vw,128px)}
 .w.intro small{display:block;margin-top:.9em;font-size:.2em;font-weight:500;letter-spacing:0;line-height:1.3;color:var(--soft)}
 .wa-body .day[data-s]{display:none}.wa-body .day[data-s].on{display:block;animation:pop .9s cubic-bezier(.16,1,.3,1) both}
-.phone .msg.file{width:82%;padding:.28em .28em .5em}
-.phone .file .pv{display:block;width:100%;height:auto;aspect-ratio:282/148;object-fit:cover;object-position:top;border-radius:.62em .62em 0 0;background:#fff}
-.phone .doc{display:flex;gap:.55em;align-items:flex-start;background:#F5F6F6;border-radius:0 0 .62em .62em;padding:.5em .62em .62em;direction:ltr;text-align:left;border-top:.5px solid #E4E4E4}
+.phone .msg.file{width:257px;padding:4px 4px 7px}   /* whole pixels all the way down: nothing here may land between two pixels, or it shifts as the phone changes size */
+.phone .file .pv{display:block;width:100%;height:130px;object-fit:cover;object-position:top;border-radius:.62em .62em 0 0;background:#fff} /* a whole number of pixels: a height worked out from the width came to 130.5 and flipped between 130 and 131 as the phone changed size, moving every line under it */
+.phone .doc{display:flex;gap:8px;align-items:flex-start;background:#F5F6F6;border-radius:0 0 .62em .62em;padding:7px 9px 9px;direction:ltr;text-align:left;box-shadow:inset 0 1px 0 #E9E9E9}   /* a drawn line, not a border: a border's thickness changes with the phone's size and moved the lines under it */
 .phone .doc.rtl{flex-direction:row-reverse;text-align:right}
-.phone .doc i{flex:none;box-sizing:border-box;width:3.16em;height:3.8em;margin-top:.2em;padding-bottom:.74em;border-radius:.5em;background:#E53935;color:#fff;font:700 .56em/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-style:normal;display:flex;align-items:flex-end;justify-content:center}
+.phone .doc i{flex:none;box-sizing:border-box;width:26px;height:31px;margin-top:2px;padding-bottom:6px;border-radius:4px;background:#E53935;color:#fff;font:700 8px/1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-style:normal;display:flex;align-items:flex-end;justify-content:center}
 .phone .doc span{flex:1;min-width:0}
-.phone .doc b{display:block;font-size:.94em;font-weight:400;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.phone .doc small{display:block;margin-top:.1em;color:#667781;font-size:.76em;line-height:1.25}
-.phone .file .l{padding:0 .45em}.phone .file .doc+.l{margin-top:.45em}
+/* the phone on a computer changes real size as the page scrolls, so its text is laid out again at every size: a line that
+   only just fits flips between one line and two (Aviv 30.11: "the line moves"). The new messages' lines are fixed (.nw),
+   and the file name is small enough to fit whole at every size, so no cut mark comes and goes. */
+.phone .doc b{display:block;font-size:12px;font-weight:400;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.phone .doc small{display:block;margin-top:1px;color:#667781;font-size:11px;line-height:14px}
+.phone .file .l{display:block;padding:0 6px;line-height:18px}.phone .file .l.sp{height:5px}.phone .file .doc+.l{margin-top:6px}
 }
 
 @font-face{font-family:"Rubik";src:url(/brand/fonts/rubik-hebrew.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
@@ -688,7 +691,7 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
           <div class="msg us" data-s="3">מעולה, הכרטיס אצלי, שולח לך בקרוב הכל מסודר</div>
           <div class="msg us tail file" data-s="3"><img class="pv" src="/brand/demo-ticket.jpg" alt="" width="900" height="453" decoding="async"><div class="doc"><i>PDF</i><span><b>Tel Aviv → Athens (round trip).pdf</b><small>1 page · PDF · 96 kB</small></span></div></div>
           <div class="day" data-s="4">יום שלישי</div>
-          <div class="msg us tail file" data-s="4"><img class="pv" src="/brand/demo-pass.jpg" alt="" width="900" height="453" decoding="async"><div class="doc rtl"><i>PDF</i><span><b dir="ltr">תל אביב ← אתונה.pdf</b><small>2 pages · PDF · 184 kB</small></span></div><span class="l">עשינו לכם צ׳ק-אין לטיסה ✅</span><span class="l"><b>יום ד׳ 9.12 · תל אביב ← אתונה</b></span><span class="l">המראה 06:10, עלייה למטוס 05:30</span><span class="l">מושבים 14A, 14B</span><span class="l sp"></span><span class="l">כרטיסי העלייה למטוס כאן, כדאי לשמור אותם בטלפון.</span></div>
+          <div class="msg us tail file" data-s="4"><img class="pv" src="/brand/demo-pass.jpg" alt="" width="900" height="453" decoding="async"><div class="doc rtl"><i>PDF</i><span><b dir="ltr">תל אביב ← אתונה.pdf</b><small>2 pages · PDF · 184 kB</small></span></div><span class="l nw">עשינו לכם צ׳ק-אין לטיסה ✅</span><span class="l nw"><b>יום ד׳ 9.12 · תל אביב ← אתונה</b></span><span class="l nw">המראה 06:10, עלייה למטוס 05:30</span><span class="l nw">מושבים 14A, 14B</span><span class="l sp"></span><span class="l nw">כרטיסי העלייה למטוס כאן,</span><span class="l nw">כדאי לשמור אותם בטלפון.</span></div>
         </div></div>
         <form class="wa-in" id="ask2" onsubmit="return stAsk(this)"><textarea tabindex="-1" name="q" id="q2" rows="1" maxlength="300" enterkeyhint="send" autocomplete="off" aria-label="לאן ומתי?" placeholder="לאן ומתי?"></textarea><span class="tap-here" aria-hidden="true">לחצו פה<svg viewBox="0 0 12 12"><path d="M6 1.5v8M2.5 6.5 6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><button tabindex="-1" type="submit" aria-label="שלחו בוואטסאפ"><svg class="wa-logo" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button></form>
       </div>
