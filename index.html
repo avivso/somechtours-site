@@ -623,10 +623,11 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .cx.c-pin .c-act+.c-act{margin-top:30px}
 .cx.c-pin .c-say{margin:0 0 18px}
 .cx.c-pin .c-box{position:absolute;left:0;right:0;bottom:0}
-/* the top bar and the message box at WhatsApp's own sizes (same screenshot): 40pt picture, 17pt name, 13pt line under it, no
-   hard edge; the box on #F6F6F6 with a hairline, a 34pt field and a 34pt round green button */
-.c-top{gap:10px;padding:calc(9px + env(safe-area-inset-top)) 16px 16px 64px;background:linear-gradient(to bottom,rgba(247,247,247,.97) 0,rgba(247,247,247,.94) 62%,rgba(247,247,247,0) 100%);box-shadow:none;
-  -webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+.cx.c-plain .c-act{min-height:0;padding:26px 0 0}.cx.c-plain .c-act.c-first{min-height:0;padding-top:9vh}.cx.c-plain .c-act.c-last{min-height:46vh;justify-content:flex-start;padding-top:34px}
+.cx.c-plain .c-say{margin:0 0 18px}.cx.c-plain .c-pop,.cx.c-plain .c-say .c-wd,.cx.c-plain .c-say small{transition:none}
+/* the top bar and the message box at WhatsApp's own sizes (same screenshot): 40pt picture, 17pt name, 13pt line under it, a
+   solid bar (Aviv 30.11: "the top should not be faded"); the box on #F6F6F6 with a hairline, a 34pt field and a 34pt round green button */
+.c-top{gap:10px;padding:calc(9px + env(safe-area-inset-top)) 16px 9px 64px;background:#F7F7F7;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 .5px 0 rgba(0,0,0,.16)}
 .c-top .c-av{width:40px;height:40px}
 .c-top small{font-size:13px;height:17px}
 .c-box{align-items:center;padding:9px 10px calc(9px + env(safe-area-inset-bottom)) 16px;background:#F6F6F6;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 -.5px 0 #E2E2E2}
@@ -635,6 +636,7 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-box .c-cam{flex:none;width:23px;height:21px;margin:0 15px;color:#111}
 .c-box textarea{border-radius:17px;padding:7px 12px 7px 40px;font-size:17px;line-height:20px;min-height:34px;box-shadow:inset 0 0 0 .5px #D6D6D6;
   background:#fff url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'><path d='M4.6 1.5h9.2l6.7 6.7v9.2a3.1 3.1 0 0 1-3.1 3.1H4.6a3.1 3.1 0 0 1-3.1-3.1V4.6a3.1 3.1 0 0 1 3.1-3.1z M20.5 9.2h-4.3a3.4 3.4 0 0 0-3.4 3.4v7.9' fill='none' stroke='%23111' stroke-width='1.7' stroke-linejoin='round'/></svg>") no-repeat 11px 50%/19px}
+.c-box:not(.c-typed) textarea{white-space:nowrap;overflow:hidden}
 .c-box button{width:34px;height:34px;background:#21C063;box-shadow:none}
 .c-box button svg{width:19px;height:19px}
 
@@ -1047,20 +1049,22 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     if(small)s.appendChild(small);
   });
 
-  // THE CHAT STAYS IN PLACE, THE SCROLL IS THE CLOCK (Aviv 30.11: "it should be a scroll, and the chat stays in place, just
-  // like you would scroll on the whatsapp app"; the first try, messages laid down the page and shown as they passed a
-  // line, he could not tell from before). The screen is the chat, pinned. Every 300px of scroll is one step: the next line
-  // or message comes in at the bottom and the earlier ones move up; scrolling back takes the last one away. "מקליד/ה…"
-  // shows on the second half of the step before one of our messages. Nothing runs on a timer.
+  // THREE WAYS TO MOVE THROUGH THE CHAT, WHILE AVIV PICKS ONE ON HIS OWN PHONE (30.11: the pinned chat "is not comfortable to
+  // read or to scroll"; the one before it he "did not see"). ?m=1 (the default): the page scrolls as a page, each line and
+  // message shows as it rises past a line near the bottom of the screen and leaves when it drops back under it. ?m=2: a
+  // chat that is simply there, nothing appears or leaves, close together as in the app. ?m=3: the screen is the chat,
+  // pinned; every 300px of scroll is one step. Nothing runs on a timer in any of them. The two not chosen get deleted.
   function typingOn(on){st.textContent=on?'מקליד/ה…':'מחובר/ת';st.classList.toggle('c-on',on)}
-  var run=document.getElementById('crun'),stage=document.getElementById('cstage'),col=document.querySelector('.c-main');
+  var run=document.getElementById('crun'),stage=document.getElementById('cstage'),col=document.querySelector('.c-main'),cx=document.querySelector('.cx');
   var parts=[].slice.call(col.querySelectorAll('.c-say,.c-pop'));
+  var mode=(/[?&]m=([123])/.exec(location.search)||[])[1]||'1';
   function show(el,on,wait){if(!!el._on===on)return;el._on=on;el.style.transitionDelay=on&&wait?wait+'ms':'';el.classList.toggle('c-shown',on);
     var r=el.getAttribute('data-reads');if(r){var m=document.getElementById(r);if(m)m.classList.toggle('c-read',on)}}
-  var go=function(){};
-  if(reduce)parts.forEach(function(el){if(!el.classList.contains('c-typing'))el.classList.add('c-shown')});
-  else{
-    document.querySelector('.cx').classList.add('c-pin');
+  var boxAtEnd=function(){var r=end.getBoundingClientRect();box.classList.toggle('c-up',r.top<innerHeight*.75)},go=boxAtEnd;
+  if(reduce||mode==='2'){if(mode==='2')cx.classList.add('c-plain');
+    parts.forEach(function(el){if(!el.classList.contains('c-typing'))show(el,true)})}
+  else if(mode==='3'){
+    cx.classList.add('c-pin');
     var steps=[],cur=null,STEP=300,at=-1,typ=null;
     parts.forEach(function(el){if(el.classList.contains('c-typing'))return;
       var pv=el.previousElementSibling;el._typ=pv&&pv.classList.contains('c-typing')?pv:null;
@@ -1080,6 +1084,18 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     var again=function(){size();at=-1;go()};
     size();addEventListener('resize',again);addEventListener('load',again);
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
+  }else{
+    var measure=function(){parts.forEach(function(el){var y=0,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}el._y=y;
+      if(el.classList.contains('c-typing'))el._for=el.nextElementSibling})};
+    var sync=function(){var y=window.scrollY||0,L=innerHeight*.86,fresh=0,said=false,typing=false;
+      parts.forEach(function(el){if(el._for)return;var top=el._y-y,on=el._on?top<L+34:top<L;
+        if(on&&!el._on){var say=el.classList.contains('c-say');show(el,true,say?0:(said?430:0)+fresh*150);if(say)said=true;else fresh++}else if(!on)show(el,false)});
+      parts.forEach(function(el){if(!el._for)return;var on=!el._for._on&&el._for._y-y<L+130;show(el,on);if(on)typing=true});
+      typingOn(typing)};
+    go=function(){boxAtEnd();sync()};
+    var redo=function(){measure();sync()};
+    measure();addEventListener('resize',redo);addEventListener('load',redo);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redo);
   }
 
   // the wall drifts at a fifth of the scroll; the cue leaves after the first move; the box rises at the end
@@ -1087,7 +1103,7 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
     var y=window.scrollY||0;if(!reduce)wall.style.transform='translate3d(0,'+(-(y*.2)%460)+'px,0)';
     cue.classList.toggle('c-off',y>40);
-    if(reduce){var r=end.getBoundingClientRect();box.classList.toggle('c-up',r.top<innerHeight*.75)}else go();
+    go();
   })}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
