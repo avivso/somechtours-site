@@ -558,6 +558,12 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-doc i{flex:none;width:34px;height:42px;border-radius:5px;background:#E5484D;color:#fff;font:700 10.5px/42px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-align:center;font-style:normal;letter-spacing:.03em}
 .c-doc b{display:block;font-size:14px;font-weight:600;line-height:1.25}.c-doc small{color:var(--cmute);font-size:12px}
 .c-msg .c-doc:last-of-type{margin-bottom:2px}
+/* ...with the top of its first page above the name, as WhatsApp shows it (Aviv 30.11: "in the whatsapp you can see a bit of
+   the image itself of the pdf"): the ticket's page is the bot's own ticket layout, drawn for this trip */
+.c-msg.c-file{width:min(80%,310px);padding:4px 4px 7px}
+.c-file .c-pv{display:block;width:100%;height:auto;aspect-ratio:900/453;object-fit:cover;object-position:top;border-radius:9px 9px 0 0;background:#fff}
+.c-file .c-doc{border-radius:0 0 9px 9px;min-width:0;border-top:.5px solid rgba(11,20,26,.1)}
+.c-file .c-l{padding:0 8px}.c-file .c-doc+.c-l{margin-top:6px}.c-file .c-t{margin-left:8px}
 .c-typing{align-self:flex-start;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 1px 1.5px rgba(11,20,26,.13);display:flex;gap:4px}
 .c-typing span{width:7px;height:7px;border-radius:50%;background:#9AA5AC;animation:dot 1.2s infinite ease-in-out}
 .c-typing span:nth-child(2){animation-delay:.15s}.c-typing span:nth-child(3){animation-delay:.3s}
@@ -963,14 +969,14 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     <div class="c-say">והכרטיס אצלכם.<small>אישור הזמנה ב-PDF, ישר לוואטסאפ</small></div>
     <div class="c-typing c-pop"><span></span><span></span><span></span></div>
     <div class="c-msg c-us c-tail c-pop">מעולה, הכרטיס אצלי, שולח לך בקרוב הכל מסודר<span class="c-t">10:58</span></div>
-    <div class="c-msg c-us c-pop"><div class="c-doc"><i>PDF</i><span><b>Tel Aviv → Athens (round trip).pdf</b><small>1 page · PDF · 96 kB</small></span></div><span class="c-t">11:06</span></div>
+    <div class="c-msg c-us c-pop c-file"><img class="c-pv" src="/brand/demo-ticket.jpg" alt="" width="900" height="453" decoding="async"><div class="c-doc"><i>PDF</i><span><b>Tel Aviv → Athens (round trip).pdf</b><small>1 page · PDF · 96 kB</small></span></div><span class="c-t">11:06</span></div>
   </section>
 
   <section class="c-act">
     <div class="c-say">צ'ק-אין עלינו.<small>כרטיסי העלייה למטוס מגיעים לכאן</small></div>
     <div class="c-day c-pop">יום שלישי</div>
     <div class="c-typing c-pop"><span></span><span></span><span></span></div>
-    <div class="c-msg c-us c-tail c-pop"><div class="c-doc"><i>PDF</i><span><b dir="rtl">תל אביב ← אתונה.pdf</b><small>2 pages · PDF · 184 kB</small></span></div><span class="c-l">עשינו לכם צ׳ק-אין לטיסה ✅</span><span class="c-l"><b>יום ד׳ 9.12 · תל אביב ← אתונה</b></span><span class="c-l">המראה 06:10, עלייה למטוס 05:30</span><span class="c-l">מושבים 14A, 14B</span><span class="c-l c-sp"></span><span class="c-l">כרטיסי העלייה למטוס כאן, כדאי לשמור אותם בטלפון.</span><span class="c-t">07:02</span></div>
+    <div class="c-msg c-us c-tail c-pop c-file"><img class="c-pv" src="/brand/demo-pass.jpg" alt="" width="900" height="453" decoding="async"><div class="c-doc"><i>PDF</i><span><b dir="rtl">תל אביב ← אתונה.pdf</b><small>2 pages · PDF · 184 kB</small></span></div><span class="c-l">עשינו לכם צ׳ק-אין לטיסה ✅</span><span class="c-l"><b>יום ד׳ 9.12 · תל אביב ← אתונה</b></span><span class="c-l">המראה 06:10, עלייה למטוס 05:30</span><span class="c-l">מושבים 14A, 14B</span><span class="c-l c-sp"></span><span class="c-l">כרטיסי העלייה למטוס כאן, כדאי לשמור אותם בטלפון.</span><span class="c-t">07:02</span></div>
   </section>
 
   <section class="c-act c-last" id="cend">
