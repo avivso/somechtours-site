@@ -612,19 +612,6 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 .c-foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0}
 .c-foot nav a{text-decoration:none;color:var(--cmute);padding:7px 10px;font-size:14px}
 .c-foot nav a:hover{color:var(--csub)}
-
-/* THE CHAT STAYS IN PLACE (Aviv 30.11: "it should be a scroll, and the chat stays in place, just like you would scroll on the
-   whatsapp app"): the screen is the chat, pinned; scrolling brings the next message in at the bottom and pushes the earlier
-   ones up, scrolling back takes the last one away. The script adds .c-pin; without it (reduced motion) the page reads top
-   to bottom as before. */
-.cx.c-pin .c-stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
-.cx.c-pin .c-main{position:absolute;left:0;right:0;top:0;padding:0 16px;will-change:transform;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
-.cx.c-pin .c-act,.cx.c-pin .c-act.c-first,.cx.c-pin .c-act.c-last{min-height:0;padding:0;justify-content:flex-start}
-.cx.c-pin .c-act+.c-act{margin-top:30px}
-.cx.c-pin .c-say{margin:0 0 18px}
-.cx.c-pin .c-box{position:absolute;left:0;right:0;bottom:0}
-.cx.c-plain .c-act{min-height:0;padding:26px 0 0}.cx.c-plain .c-act.c-first{min-height:0;padding-top:9vh}.cx.c-plain .c-act.c-last{min-height:46vh;justify-content:flex-start;padding-top:34px}
-.cx.c-plain .c-say{margin:0 0 18px}.cx.c-plain .c-pop,.cx.c-plain .c-say .c-wd,.cx.c-plain .c-say small{transition:none}
 /* the top bar and the message box at WhatsApp's own sizes (same screenshot): 40pt picture, 17pt name, 13pt line under it, a
    solid bar (Aviv 30.11: "the top should not be faded"); the box on #F6F6F6 with a hairline, a 34pt field and a 34pt round green button, and
    nothing else in it (Aviv 30.11: "dont make the site too stuffed": no plus, camera or sticker marks that do nothing) */
@@ -972,7 +959,6 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
   
 </header>
 
-<div class="c-run" id="crun"><div class="c-stage" id="cstage">
 <main class="c-main">
   <section class="c-act c-first">
     <div class="c-say" role="heading" aria-level="2" data-nosnippet>נמאס לכם כבר לחפש טיסות?<small>כתבו לסוכן שלנו בוואטסאפ וקבלו הצעת מחיר משתלמת.</small></div>
@@ -1024,7 +1010,6 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     <button type="submit" aria-label="שלחו בוואטסאפ"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21.85 12.9a1 1 0 0 0 0-1.8L3.4 3.6a.99.99 0 0 0-1.39 1.07L3.6 11 13 12l-9.4 1-1.59 6.33a.99.99 0 0 0 1.39 1.07Z"/></svg></button>
   </div>
 </form>
-</div></div>
 <footer class="c-foot" id="cfoot">
 <nav><a href="/about/">מה זה סוכן הטיול?</a><a href="/faq/">שאלות ותשובות</a><a href="/flights/">טיסות</a><a href="/routes/">מדריכי מסלולים</a><a href="/terms/">תנאי השירות</a><a href="/privacy/">מדיניות הפרטיות</a><a href="/passenger-rights/">זכויות נוסעים בטיסה</a><a href="/cancel/">ביטול עסקה</a><a href="/cookies/">עוגיות</a></nav>
   <span class="fbrand">סוכן הטיול · שירות של סומך טורס</span>
@@ -1045,61 +1030,33 @@ function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
     if(small)s.appendChild(small);
   });
 
-  // THREE WAYS TO MOVE THROUGH THE CHAT, WHILE AVIV PICKS ONE ON HIS OWN PHONE (30.11: the pinned chat "is not comfortable to
-  // read or to scroll"; the one before it he "did not see"). ?m=1 (the default): the page scrolls as a page, each line and
-  // message shows as it rises past a line near the bottom of the screen and leaves when it drops back under it. ?m=2: a
-  // chat that is simply there, nothing appears or leaves, close together as in the app. ?m=3: the screen is the chat,
-  // pinned; every 300px of scroll is one step. Nothing runs on a timer in any of them. The two not chosen get deleted.
+  // THE PAGE SCROLLS AS A PAGE, AND THE SCROLL IS THE CLOCK (Aviv 30.11: "i like the phone version"). Each line and each
+  // message shows when it rises past a line near the bottom of the screen and leaves when it drops back under it, so
+  // scrolling up takes the chat back in the same order it came. Nothing runs on a timer, nothing is smoothed, nothing
+  // changes size or place: "מקליד/ה…" sits on the spot of the answer it stands for and gives way to it. (Tried and dropped
+  // the same day: a chat pinned to the screen, "not comfortable to read or to scroll".)
   function typingOn(on){st.textContent=on?'מקליד/ה…':'מחובר/ת';st.classList.toggle('c-on',on)}
-  var run=document.getElementById('crun'),stage=document.getElementById('cstage'),col=document.querySelector('.c-main'),cx=document.querySelector('.cx');
-  var parts=[].slice.call(col.querySelectorAll('.c-say,.c-pop'));
-  var mode=(/[?&]m=([123])/.exec(location.search)||[])[1]||'1';
+  var parts=[].slice.call(document.querySelectorAll('.cx .c-say,.cx .c-pop'));
   function show(el,on,wait){if(!!el._on===on)return;el._on=on;el.style.transitionDelay=on&&wait?wait+'ms':'';el.classList.toggle('c-shown',on);
     var r=el.getAttribute('data-reads');if(r){var m=document.getElementById(r);if(m)m.classList.toggle('c-read',on)}}
-  var boxAtEnd=function(){var r=end.getBoundingClientRect();box.classList.toggle('c-up',r.top<innerHeight*.75)},go=boxAtEnd;
-  if(reduce||mode==='2'){if(mode==='2')cx.classList.add('c-plain');
-    parts.forEach(function(el){if(!el.classList.contains('c-typing'))show(el,true)})}
-  else if(mode==='3'){
-    cx.classList.add('c-pin');
-    var steps=[],cur=null,STEP=300,at=-1,typ=null;
-    parts.forEach(function(el){if(el.classList.contains('c-typing'))return;
-      var pv=el.previousElementSibling;el._typ=pv&&pv.classList.contains('c-typing')?pv:null;
-      if(el.classList.contains('c-day')&&cur){cur.push(el);return}cur=[el];steps.push(cur)});
-    while(steps.length>1&&steps[0].length<3)steps[0]=steps[0].concat(steps.splice(1,1)[0]);   // the first screen: the line, the day, the first message
-    var head=function(el){var y=0,n=el;while(n&&n!==col){y+=n.offsetTop;n=n.offsetParent}return y},foot=function(el){return head(el)+el.offsetHeight};
-    var size=function(){run.style.height=(stage.offsetHeight+(steps.length-1)*STEP+Math.round(STEP*.7))+'px'};
-    go=function(){
-      var y=Math.max(0,(window.scrollY||0)-run.offsetTop),k=Math.max(0,Math.min(steps.length-1,Math.floor(y/STEP))),f=(y-k*STEP)/STEP;
-      if(k!==at){var d=0;steps.forEach(function(sp,i){sp.forEach(function(el){if(i<=k){if(!el._on){show(el,true,d);d+=el.classList.contains('c-say')?380:170}}else show(el,false)})});at=k}
-      var nx=steps[k+1],t=nx&&nx[0]._typ&&f>.45?nx[0]._typ:null;
-      if(t!==typ){if(typ)show(typ,false);if(t)show(t,true);typ=t;typingOn(!!t)}
-      var last=k===steps.length-1;box.classList.toggle('c-up',last);
-      var H=stage.offsetHeight,sp=steps[k],b=typ?foot(typ):foot(sp[sp.length-1]),top=Math.max(104,H*.2)-head(steps[0][0]);
-      col.style.transform='translate3d(0,'+Math.round(Math.min(top,H-(last?box.offsetHeight:0)-30-b))+'px,0)';
-    };
-    var again=function(){size();at=-1;go()};
-    size();addEventListener('resize',again);addEventListener('load',again);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again);
-  }else{
-    var measure=function(){parts.forEach(function(el){var y=0,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}el._y=y;
-      if(el.classList.contains('c-typing'))el._for=el.nextElementSibling})};
-    var sync=function(){var y=window.scrollY||0,L=innerHeight*.86,fresh=0,said=false,typing=false;
-      parts.forEach(function(el){if(el._for)return;var top=el._y-y,on=el._on?top<L+34:top<L;
-        if(on&&!el._on){var say=el.classList.contains('c-say');show(el,true,say?0:(said?430:0)+fresh*150);if(say)said=true;else fresh++}else if(!on)show(el,false)});
-      parts.forEach(function(el){if(!el._for)return;var on=!el._for._on&&el._for._y-y<L+130;show(el,on);if(on)typing=true});
-      typingOn(typing)};
-    go=function(){boxAtEnd();sync()};
-    var redo=function(){measure();sync()};
-    measure();addEventListener('resize',redo);addEventListener('load',redo);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redo);
-  }
+  function measure(){parts.forEach(function(el){var y=0,n=el;while(n){y+=n.offsetTop;n=n.offsetParent}el._y=y;
+    if(el.classList.contains('c-typing'))el._for=el.nextElementSibling})}
+  function sync(){var y=window.scrollY||0,L=innerHeight*.86,fresh=0,said=false,typing=false;
+    parts.forEach(function(el){if(el._for)return;var top=el._y-y,on=el._on?top<L+34:top<L;
+      if(on&&!el._on){var say=el.classList.contains('c-say');show(el,true,say?0:(said?430:0)+fresh*150);if(say)said=true;else fresh++}else if(!on)show(el,false)});
+    parts.forEach(function(el){if(!el._for)return;var on=!el._for._on&&el._for._y-y<L+130;show(el,on);if(on)typing=true});
+    typingOn(typing)}
+  function redo(){measure();sync()}
+  if(reduce)parts.forEach(function(el){if(!el.classList.contains('c-typing'))show(el,true)});
+  else{measure();addEventListener('resize',redo);addEventListener('load',redo);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(redo)}
 
   // the wall drifts at a fifth of the scroll; the cue leaves after the first move; the box rises at the end
   var ticking=false;
   function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
     var y=window.scrollY||0;if(!reduce)wall.style.transform='translate3d(0,'+(-(y*.2)%460)+'px,0)';
     cue.classList.toggle('c-off',y>40);
-    go();
+    var r=end.getBoundingClientRect();box.classList.toggle('c-up',r.top<innerHeight*.75);
+    if(!reduce)sync();
   })}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
