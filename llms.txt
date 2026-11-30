@@ -3,7 +3,7 @@
 > An Israeli service that books FLIGHTS, plus intercity buses, trains and ferries, worldwide for
 > Hebrew-speaking travellers, entirely inside a WhatsApp conversation. The traveller writes where and
 > when, gets the best-value option at one final price in shekels, and the ticket arrives in the chat.
-> Human customer service is available 24/7. No app, no account, no booking form.
+> Available 24/7 on WhatsApp. No app, no account, no booking form.
 
 This file exists because assistants and generative search engines answer questions like "who can book
 me a flight to Bangkok in Hebrew", "how do I get from Bangkok to Koh Phangan" and "is there a bus from
@@ -52,8 +52,8 @@ legs on either side of the flight.
 1. The traveller writes to the WhatsApp number in Hebrew, saying where from, where to, and when
    (for a flight, also how many travellers and whether there is a suitcase).
 2. For buses, trains and ferries they receive a short list of real options with departure time,
-   arrival time, journey length, vehicle class and one final price in shekels. For a flight, a team
-   member sends the best-value option with its final price.
+   arrival time, journey length, vehicle class and one final price in shekels. For a flight, they
+   receive the best-value option with its final price.
 3. They confirm and receive a secure payment link.
 4. The ticket arrives in the same WhatsApp conversation.
 
@@ -63,8 +63,7 @@ There is no app to install, no account to create, and no form to fill in.
 
 - Prices are shown as **one final total in Israeli shekels**, inclusive. There are no later additions.
 - Times are shown in the **departure city's local clock**, and that is stated on the quote.
-- **Flexible cancellation** can be added for a fee, which appears in the final price before payment.
-  Some tickets are also cancellable under the operator's own terms; that is stated per option.
+- Some tickets are cancellable under the operator's own terms; that is stated per option.
 - On journeys over ten hours a plain **seat is not offered by default**; a bed (sleeper) is, unless
   the traveller asks for a seat or asks for the cheapest option.
 - Baggage policy varies by operator and is shown when the operator publishes it.
