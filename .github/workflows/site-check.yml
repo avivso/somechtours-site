@@ -1,19 +1,24 @@
-# THE SITE CHECK ON GITHUB (tests audit 2.12.2026: a push to main was live a minute later with nothing checking it).
+# THE SITE CHECK ON GITHUB, AND THE ONLY WAY THE SITE GOES LIVE (the owner, 2.12.2026: a push goes live only after
+# its check passed).
 #
-# Every push to main and every pull request runs check-site.mjs. A failure shows as a red mark on the commit and
-# GitHub emails whoever pushed.
+# Every push to main runs check-site.mjs and then, only when it passed, the "deploy" job builds the site exactly as
+# GitHub used to build it by itself (Jekyll with _config.yml, the whole repository as the source, CNAME included) and
+# publishes it. A failed check publishes nothing: the live site stays as it was, the commit gets a red mark and GitHub
+# emails whoever pushed. Pull requests are checked and never published.
 #
-# TODAY THIS DOES NOT STOP A BAD PUSH FROM GOING LIVE. The site is published by GitHub Pages "from a branch": GitHub
-# builds and publishes main by itself, whatever this check says. The red mark and the email come about a minute after.
+# Two settings on GitHub make this the gate (both set on 2.12.2026; before that GitHub Pages published main "from a
+# branch" by itself a minute after any push, whatever the check said):
+#   Pages "build type" = workflow        gh api repos/<owner>/<repo>/pages -q .build_type
+#   variable PAGES_DEPLOY_FROM_ACTIONS = true        gh variable list -R <owner>/<repo>
+# With the variable off (or missing) nothing is published at all, by anyone: never leave it off while the build type is
+# "workflow".
 #
-# TO MAKE THE CHECK A GATE (the owner's decision, two settings, no change to this file):
-#   1. gh variable set PAGES_DEPLOY_FROM_ACTIONS --body true -R <owner>/<repo>
-#   2. gh api -X PUT repos/<owner>/<repo>/pages -f build_type=workflow
-# From then on GitHub publishes nothing by itself: the "deploy" job below builds the site exactly as before (Jekyll with
-# _config.yml) and publishes it, and it runs only after the check passed. A failed check leaves the live site as it was.
-# The deploy job has never run for real: watch the first push after switching.
-# To go back: gh api -X PUT repos/<owner>/<repo>/pages -f build_type=legacy -f "source[branch]=main" -f "source[path]=/"
-#             gh variable set PAGES_DEPLOY_FROM_ACTIONS --body false -R <owner>/<repo>
+# TO GO BACK to GitHub publishing main by itself (the state before 2.12.2026: branch main, folder /), both lines:
+#   gh api -X PUT repos/<owner>/<repo>/pages -f build_type=legacy -f "source[branch]=main" -f "source[path]=/"
+#   gh variable set PAGES_DEPLOY_FROM_ACTIONS --body false -R <owner>/<repo>
+# The custom domain and HTTPS are Pages settings of their own and neither switch touches them.
+#
+# To publish main again without a new commit (say after a GitHub hiccup): gh workflow run site-check.yml --ref main
 name: Site check
 
 on:
