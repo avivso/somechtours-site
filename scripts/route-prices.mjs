@@ -24,13 +24,28 @@
 //     [--dates 4,12,25]    days from today to sample (default 4,12,25: three different weekdays across the month)
 //     [--force]            write every new reading, not only the ones that moved
 //     [--dry]              print, write nothing
+//     [--accept slug,slug] let these routes' big moves through (after a person looked, see BIG MOVES below)
+//     [--held-file path]   where big moves wait for a second reading (the weekly job keeps it outside the repository)
+//     [--summary path]     write what happened as JSON (the weekly job reads it)
 //
-// WHEN AN ENTRY IS REPLACED (so the pages change only when it matters): the new reading replaces the stored one when
+// WHEN AN ENTRY IS REPLACED (so the figure on a page changes only when it matters): the new reading replaces the stored
+// one when
 //   - the stored "from" is no longer true (the cheapest price now is above it), at once, whatever the size;
 //   - the price moved by more than 10% either way and the rounded figure changed;
 //   - a route gained or lost a price, or a kind of transport gained or lost one.
-// Otherwise the stored entry stays, with its own check date, and is still true. A route whose search failed keeps its
-// stored entry. The last line printed is "changed N": the weekly job rebuilds and pushes only when N > 0.
+// Otherwise the stored figures stay and are still true, and the entry's "checked" date and "window" become today's
+// (2.12.2026: the date used to stay at the day the figure was set, so a route with a steady price looked unread and
+// went stale after 25 days however often it was read). "checked" is the day the price was last VERIFIED: a reading
+// that day found a ticket at or under the "from". A route whose search failed keeps its stored entry and its old date.
+//
+// BIG MOVES (2.12.2026). A reading that would move a page's figure by more than 40% either way, or put any figure
+// outside ₪10 to ₪2,000, is more often a wrong reading than a real change. It is NOT written: the route keeps its
+// stored entry and date, the line says HELD, and the reading waits in the held file. When a later reading, at least 5
+// days after, lands within 15% of the waiting one, the move is real and is written ("seen twice"). --accept writes it
+// at once. A held route's date stays old, so the site check fails 25 days after its last good reading: look before then.
+//
+// The last lines printed: "calls ..; failed N (..)", "held N (..)", "changed N; confirmed M; lost L". The weekly job
+// (scripts/weekly-refresh.sh) rebuilds and pushes when a route was changed or confirmed and none failed.
 //
 // Calls: per route one search per sampled date plus one checkout price per kind of transport found (about 1.5), so a
 // full run of 117 routes is about 117 x 3 + 175 = 530 calls, one at a time, PACE_MS apart: about 15 minutes.
@@ -49,6 +64,10 @@ if (!MCP || !/^https:\/\//.test(MCP) || !(MARKUP > 0 && MARKUP < 1) || !(MIN_ILS
 }
 const DATES = (opt("--dates") ?? "4,12,25").split(",").map(Number).filter((n) => n > 0);
 const PACE_MS = Number(process.env.ROUTE_PRICE_PACE_MS ?? 1200);
+// A page's figure may not move by more than this share in one reading, and no figure may leave these bounds (the same
+// bounds check-site.mjs holds the price file to).
+const BIG_MOVE = 0.4, FROM_MIN = 10, FROM_MAX = 2000;
+const SEEN_TWICE_DAYS = 5, SEEN_TWICE_WITHIN = 0.15;
 const OUT = "build-data/route-prices.json";
 const PLACES = JSON.parse(readFileSync("scripts/route-places.json", "utf8"));
 delete PLACES._;
@@ -188,24 +207,68 @@ function needsUpdate(old, neu) {
   return "";
 }
 
+// A reading that must not be written as it is: why, or "". Only the page's own figure counts for the size of a move
+// (the kinds' own figures are not shown), every figure counts for the bounds.
+export function bigMove(old, neu) {
+  if (neu.none) return "";
+  const figures = [neu.from, ...Object.values(neu.modes ?? {}).map((m) => m.from)];
+  const out = figures.find((n) => !(Number.isInteger(n) && n >= FROM_MIN && n <= FROM_MAX));
+  if (out !== undefined) return `a figure of ₪${out} is outside ₪${FROM_MIN} to ₪${FROM_MAX}`;
+  if (!old || old.none || !(old.from > 0)) return "";
+  const share = (neu.from - old.from) / old.from;
+  return Math.abs(share) > BIG_MOVE ? `from ₪${old.from} to ₪${neu.from} (${share > 0 ? "+" : ""}${Math.round(share * 100)}%)` : "";
+}
+
 const only = opt("--only")?.split(",");
+const accept = new Set(opt("--accept")?.split(",") ?? []);
+const HELD_FILE = opt("--held-file");
+const waiting = HELD_FILE && existsSync(HELD_FILE) ? JSON.parse(readFileSync(HELD_FILE, "utf8")) : {};
 const slugs = Object.keys(PLACES).filter((s) => !only || only.includes(s));
 const store = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : { routes: {} };
 const { rate, at } = await liveRate();
 console.log(`rate THB->ILS ${rate} (${at}); dates +${DATES.join(",+")}; ${slugs.length} routes`);
-const changed = [];
-const failed = [];
+const today = isoDay(new Date());
+const daysSince = (day) => Math.round((Date.parse(today) - Date.parse(day)) / 86_400_000);
+const changed = [], confirmed = [], failed = [], held = [], lost = [];
 for (const slug of slugs) {
   const r = await readRoute(slug, rate);
   if (r.failed) { failed.push(slug); console.log(`  ${slug}: FAILED ${r.notes.join("; ")}`); continue; }
-  const why = flag("--force") ? "forced" : needsUpdate(store.routes[slug], r.entry);
+  const old = store.routes[slug];
+  const why = flag("--force") ? "forced" : needsUpdate(old, r.entry);
   const shown = r.entry.none ? "no fare" : `₪${r.entry.price} -> from ₪${r.entry.from} (${Object.entries(r.entry.modes).map(([k, m]) => `${k} ₪${m.price}`).join(", ")})`;
-  console.log(`  ${slug}: ${shown}${why ? `  [${why}]` : "  [kept]"}  ${r.notes.join("; ")}`);
-  if (why) { store.routes[slug] = r.entry; changed.push(slug); }
+  const big = why ? bigMove(old, r.entry) : "";
+  if (big && !accept.has(slug)) {
+    const w = waiting[slug];
+    const twice = w && w.from > 0 && r.entry.from > 0 && daysSince(w.checked) >= SEEN_TWICE_DAYS && Math.abs(r.entry.from - w.from) / w.from <= SEEN_TWICE_WITHIN
+      && r.entry.from >= FROM_MIN && r.entry.from <= FROM_MAX && !/outside/.test(big);
+    if (!twice) {
+      // The first sight of this move (or a different one): the reading waits, the stored entry and its date stay.
+      if (!w || !(w.from > 0) || Math.abs(r.entry.from - w.from) / w.from > SEEN_TWICE_WITHIN) waiting[slug] = { from: r.entry.from, price: r.entry.price, checked: today };
+      held.push({ slug, was: old?.from ?? null, now: r.entry.from, why: big });
+      console.log(`  ${slug}: ${shown}  [HELD: ${big}; the page keeps ₪${old?.from ?? "?"} of ${old?.checked ?? "?"}]  ${r.notes.join("; ")}`);
+      continue;
+    }
+    console.log(`  ${slug}: the move ${big} was seen on ${w.checked} too: written`);
+  }
+  delete waiting[slug];
+  console.log(`  ${slug}: ${shown}${why ? `  [${why}${big ? `; big move let through: ${big}` : ""}]` : "  [confirmed]"}  ${r.notes.join("; ")}`);
+  if (why) {
+    if (old && !old.none && r.entry.none) lost.push(slug);
+    changed.push({ slug, was: old ? (old.none ? null : old.from) : undefined, now: r.entry.none ? null : r.entry.from, why });
+    store.routes[slug] = r.entry;
+  } else {
+    // Read and still true: the figures stay as they are, the date says today.
+    confirmed.push(slug);
+    store.routes[slug] = { ...old, checked: r.entry.checked, window: r.entry.window };
+  }
 }
-store._ = "Route page starting prices, written by scripts/route-prices.mjs; build-routes.mjs reads them. from = the shekel figure the page shows (rounded up); price = the cheapest customer price found, one adult; checked = the day of the reading; window = the first and last date sampled.";
+store._ = "Route page starting prices, written by scripts/route-prices.mjs; build-routes.mjs reads them. from = the shekel figure the page shows (rounded up); price = the cheapest customer price found, one adult, on the day the figure was set; checked = the day a reading last found a ticket at or under from; window = the first and last date that reading sampled.";
 store.updatedAt = new Date().toISOString();
 store.routes = Object.fromEntries(Object.entries(store.routes).sort(([a], [b]) => a.localeCompare(b)));
-if (!flag("--dry") && changed.length) { mkdirSync("build-data", { recursive: true }); writeFileSync(OUT, JSON.stringify(store, null, 1) + "\n"); }
+const dry = flag("--dry");
+if (!dry && (changed.length || confirmed.length)) { mkdirSync("build-data", { recursive: true }); writeFileSync(OUT, JSON.stringify(store, null, 1) + "\n"); }
+if (!dry && HELD_FILE) writeFileSync(HELD_FILE, JSON.stringify(waiting, null, 1) + "\n");
+if (opt("--summary")) writeFileSync(opt("--summary"), JSON.stringify({ at: new Date().toISOString(), dry, routes: slugs.length, calls, failed, held, changed, confirmed: confirmed.length, lost }, null, 1) + "\n");
 console.log(`calls ${calls}; failed ${failed.length}${failed.length ? ` (${failed.join(", ")})` : ""}`);
-console.log(`changed ${flag("--dry") ? 0 : changed.length}`);
+console.log(`held ${held.length}${held.length ? ` (${held.map((h) => h.slug).join(", ")})` : ""}`);
+console.log(`changed ${dry ? 0 : changed.length}; confirmed ${dry ? 0 : confirmed.length}; lost ${lost.length}${dry ? `  (dry run: ${changed.length} would change, ${confirmed.length} would be confirmed)` : ""}`);
