@@ -74,13 +74,13 @@
    ]
   },
   "bangalore-goa": {
-   "from": 25,
-   "price": 24,
+   "from": 30,
+   "price": 26,
    "mode": "bus",
    "modes": {
     "bus": {
-     "price": 24,
-     "from": 25,
+     "price": 26,
+     "from": 30,
      "date": "2026-12-06"
     },
     "train": {
@@ -429,13 +429,13 @@
    ]
   },
   "buenos-aires-iguazu": {
-   "from": 400,
-   "price": 368,
+   "from": 300,
+   "price": 246,
    "mode": "bus",
    "modes": {
     "bus": {
-     "price": 368,
-     "from": 400,
+     "price": 246,
+     "from": 300,
      "date": "2026-12-06"
     }
    },
@@ -863,14 +863,19 @@
    ]
   },
   "delhi-udaipur": {
-   "from": 45,
-   "price": 39,
+   "from": 40,
+   "price": 38,
    "mode": "bus",
    "modes": {
     "bus": {
-     "price": 39,
-     "from": 45,
+     "price": 38,
+     "from": 40,
      "date": "2026-12-14"
+    },
+    "train": {
+     "price": 77,
+     "from": 80,
+     "date": "2026-12-27"
     }
    },
    "checked": "2026-12-02",
@@ -885,8 +890,8 @@
    "mode": "train",
    "modes": {
     "bus": {
-     "price": 42,
-     "from": 45,
+     "price": 37,
+     "from": 40,
      "date": "2026-12-06"
     },
     "train": {
@@ -1005,11 +1010,6 @@
      "price": 93,
      "from": 100,
      "date": "2026-12-06"
-    },
-    "train": {
-     "price": 106,
-     "from": 110,
-     "date": "2026-12-14"
     }
    },
    "checked": "2026-12-02",
@@ -1623,13 +1623,13 @@
    ]
   },
   "luang-prabang-vang-vieng": {
-   "from": 70,
-   "price": 63,
+   "from": 60,
+   "price": 49,
    "mode": "train",
    "modes": {
     "train": {
-     "price": 63,
-     "from": 70,
+     "price": 49,
+     "from": 60,
      "date": "2026-12-06"
     },
     "bus": {
@@ -2341,6 +2341,6 @@
    ]
   }
  },
- "_": "Route page starting prices, written by scripts/route-prices.mjs; build-routes.mjs reads them. from = the shekel figure the page shows (rounded up); price = the cheapest customer price found, one adult; checked = the day of the reading; window = the first and last date sampled.",
- "updatedAt": "2026-12-02T02:57:24.305Z"
+ "_": "Route page starting prices, written by scripts/route-prices.mjs; build-routes.mjs reads them. from = the shekel figure the page shows (rounded up); price = the cheapest customer price found, one adult, on the day the figure was set; checked = the day a reading last found a ticket at or under from; window = the first and last date that reading sampled.",
+ "updatedAt": "2026-12-02T21:33:29.488Z"
 }
