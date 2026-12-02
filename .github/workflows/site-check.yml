@@ -18,7 +18,9 @@
 #   gh variable set PAGES_DEPLOY_FROM_ACTIONS --body false -R <owner>/<repo>
 # The custom domain and HTTPS are Pages settings of their own and neither switch touches them.
 #
-# To publish main again without a new commit (say after a GitHub hiccup): gh workflow run site-check.yml --ref main
+# WHEN "Publish the site" IS RED BUT "Check the site" IS GREEN, the commit is fine and GitHub tripped: the live site is
+# still the version before. Publish again: gh run rerun <run id> --failed   (or, without a run id:
+# gh workflow run site-check.yml --ref main).
 name: Site check
 
 on:
@@ -60,7 +62,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_again.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
@@ -69,5 +71,16 @@ jobs:
           source: ./
           destination: ./_site
       - uses: actions/upload-pages-artifact@v3
+      # GitHub sometimes cannot find the package it was handed a second earlier (2.12.2026, the first weekly price push:
+      # "No artifacts named github-pages were found", and the very same step passed on a re-run a minute later). So a
+      # failed first try does not fail the job: after a pause there is one more try, and that one decides.
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Wait before the second try
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - id: deployment_again
+        name: Publish, second try
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

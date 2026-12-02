@@ -11,7 +11,7 @@
 # no business touching, or the push was refused. The live site then stays exactly as it was and the reason is one line
 # in the log. Prices are valid for 25 days, so one bad week harms nothing; three in a row make the site check fail.
 #
-# It costs no model money: fare searches and one exchange-rate lookup only, about 560 calls, one at a time, 15 minutes.
+# It costs no model money: fare searches and one exchange-rate lookup only, about 560 calls, one at a time, 15 to 40 minutes.
 #
 # WHERE IT LIVES. On the server, in its own folder (default ~/site-refresh, or $SITE_REFRESH_HOME):
 #   site/            the job's OWN copy of this repository. The job resets it to origin/main on every run, so nobody

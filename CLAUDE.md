@@ -17,7 +17,9 @@ settings make it so and the two commands that go back to the old way (GitHub pub
    only: GitHub still checks and still refuses to publish a failing commit.
 3. **After a push, see that it arrived:** `gh run watch` (or `gh run list -L 3`), then look at the live page. A red run
    means your change is NOT live and neither is anything pushed after it until the check passes again.
-4. To publish `main` again without a new commit: `gh workflow run site-check.yml --ref main`.
+4. A run whose "Check the site" is green and whose "Publish the site" is red means GitHub tripped, not your commit
+   (it happened on the first night, 2.12.2026; the job now tries twice by itself). The live site is still the version
+   before. Publish again with `gh run rerun <run id> --failed`, or `gh workflow run site-check.yml --ref main`.
 
 ## The weekly price refresh (installed 2.12.2026)
 
@@ -35,7 +37,7 @@ fare searches; this repository cannot). The script's head is the full descriptio
   figure and its old date until a second reading, at least 5 days later, lands within 15% of the first. To let one
   through by hand after looking: `SITE_REFRESH_ACCEPT=slug,slug ~/site-refresh/site/scripts/weekly-refresh.sh`.
 - **The date** on a page ("נבדק ב-") is the day the price was last verified, also when the figure did not change.
-- **Cost:** fare searches and one exchange-rate lookup. No model calls.
+- **Cost:** fare searches and one exchange-rate lookup (about 560 calls, 15 to 40 minutes). No model calls.
 - **Where to look:** on the server, `~/site-refresh/log/refresh.log` (one line per run, `OK` or `FAILED` with the
   reason), `~/site-refresh/log/run-<day>-<time>.log` (everything that run printed), `~/site-refresh/status.json` (the
   last run). A failed run, a push that did not go live, and a route unread for 14 days each put one line on the
