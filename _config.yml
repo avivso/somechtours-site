@@ -15,3 +15,7 @@ exclude:
   # ignored by git, see .gitignore; build-data/ is committed on purpose and holds only what the pages show.)
   - scripts
   - build-data
+  # The site check and the pre-push hook (2.12): tools, not pages.
+  - check-site.mjs
+  - tools
+  - CLAUDE.md
