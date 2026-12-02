@@ -52,17 +52,17 @@
    ]
   },
   "bali-lombok": {
-   "from": 30,
-   "price": 25,
+   "from": 70,
+   "price": 67,
    "mode": "ferry",
    "modes": {
     "ferry": {
-     "price": 25,
-     "from": 30,
+     "price": 67,
+     "from": 70,
      "date": "2026-12-06"
     },
     "bus": {
-     "price": 78,
+     "price": 80,
      "from": 90,
      "date": "2026-12-06"
     }
@@ -519,18 +519,18 @@
    ]
   },
   "colombo-galle": {
-   "from": 25,
-   "price": 21,
-   "mode": "train",
+   "from": 60,
+   "price": 50,
+   "mode": "bus",
    "modes": {
-    "train": {
-     "price": 21,
-     "from": 25,
+    "bus": {
+     "price": 50,
+     "from": 60,
      "date": "2026-12-06"
     },
-    "bus": {
-     "price": 49,
-     "from": 60,
+    "train": {
+     "price": 188,
+     "from": 200,
      "date": "2026-12-06"
     }
    },
@@ -568,15 +568,10 @@
    ]
   },
   "colombo-sigiriya": {
-   "from": 25,
-   "price": 23,
-   "mode": "train",
+   "from": 200,
+   "price": 185,
+   "mode": "van",
    "modes": {
-    "train": {
-     "price": 23,
-     "from": 25,
-     "date": "2026-12-06"
-    },
     "van": {
      "price": 185,
      "from": 200,
@@ -1010,6 +1005,11 @@
      "price": 93,
      "from": 100,
      "date": "2026-12-06"
+    },
+    "train": {
+     "price": 106,
+     "from": 110,
+     "date": "2026-12-14"
     }
    },
    "checked": "2026-12-02",
@@ -1142,13 +1142,18 @@
   },
   "ho-chi-minh-mui-ne": {
    "from": 40,
-   "price": 37,
+   "price": 36,
    "mode": "bus",
    "modes": {
     "bus": {
-     "price": 37,
+     "price": 36,
      "from": 40,
      "date": "2026-12-06"
+    },
+    "train": {
+     "price": 38,
+     "from": 40,
+     "date": "2026-12-14"
     }
    },
    "checked": "2026-12-02",
@@ -2342,5 +2347,5 @@
   }
  },
  "_": "Route page starting prices, written by scripts/route-prices.mjs; build-routes.mjs reads them. from = the shekel figure the page shows (rounded up); price = the cheapest customer price found, one adult, on the day the figure was set; checked = the day a reading last found a ticket at or under from; window = the first and last date that reading sampled.",
- "updatedAt": "2026-12-02T21:33:29.488Z"
+ "updatedAt": "2026-12-02T22:13:10.863Z"
 }
