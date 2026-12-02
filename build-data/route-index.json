@@ -3,361 +3,661 @@
   "slug": "bangkok-koh-phangan",
   "from": "בנגקוק",
   "to": "קופנגן",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 130,
+   "mode": "כרטיס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-chiang-mai",
   "from": "בנגקוק",
   "to": "צ'אנג מאי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 40,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-koh-samui",
   "from": "בנגקוק",
   "to": "קו סמוי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 120,
+   "mode": "כרטיס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-koh-tao",
   "from": "בנגקוק",
   "to": "קו טאו",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 120,
+   "mode": "כרטיס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-phuket",
   "from": "בנגקוק",
   "to": "פוקט",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 120,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-krabi",
   "from": "בנגקוק",
   "to": "קראבי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 110,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "koh-samui-koh-phangan",
   "from": "קו סמוי",
   "to": "קופנגן",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 30,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "koh-phangan-koh-tao",
   "from": "קופנגן",
   "to": "קו טאו",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 60,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "chiang-mai-pai",
   "from": "צ'אנג מאי",
   "to": "פאי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 40,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-ayutthaya",
   "from": "בנגקוק",
   "to": "איות'איה",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 25,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-kanchanaburi",
   "from": "בנגקוק",
   "to": "קנצ'נבורי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "chiang-mai-chiang-rai",
   "from": "צ'אנג מאי",
   "to": "צ'אנג ראי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 50,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "phuket-koh-phi-phi",
   "from": "פוקט",
   "to": "קו פי פי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 60,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "krabi-koh-lanta",
   "from": "קראבי",
   "to": "קו לנטה",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 60,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-koh-chang",
   "from": "בנגקוק",
   "to": "קו צ'אנג",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 90,
+   "mode": "כרטיס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-pattaya",
   "from": "בנגקוק",
   "to": "פטאיה",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-hua-hin",
   "from": "בנגקוק",
   "to": "הואה הין",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 30,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "phuket-krabi",
   "from": "פוקט",
   "to": "קראבי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 35,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "krabi-koh-phi-phi",
   "from": "קראבי",
   "to": "קו פי פי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 60,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "koh-samui-koh-tao",
   "from": "קו סמוי",
   "to": "קו טאו",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 60,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "phuket-koh-lanta",
   "from": "פוקט",
   "to": "קו לנטה",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 100,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-koh-samet",
   "from": "בנגקוק",
   "to": "קו סאמט",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "koh-lanta-koh-lipe",
   "from": "קו לנטה",
   "to": "קו ליפה",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 190,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangkok-chiang-rai",
   "from": "בנגקוק",
   "to": "צ'אנג ראי",
-  "country": "th"
+  "country": "th",
+  "price": {
+   "from": 110,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hanoi-sapa",
   "from": "האנוי",
   "to": "סאפה",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hanoi-ha-long",
   "from": "האנוי",
   "to": "הא לונג",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hanoi-da-nang",
   "from": "האנוי",
   "to": "דה נאנג",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 100,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "da-nang-hoi-an",
   "from": "דה נאנג",
   "to": "הוי אן",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "ho-chi-minh-da-lat",
   "from": "הו צ'י מין",
   "to": "דה לאט",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 70,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "ho-chi-minh-mui-ne",
   "from": "הו צ'י מין",
   "to": "מוי נה",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hue-hoi-an",
   "from": "הואה",
   "to": "הוי אן",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 30,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hanoi-ninh-binh",
   "from": "האנוי",
   "to": "נין בין",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 35,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hanoi-hue",
   "from": "האנוי",
   "to": "הואה",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 90,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hoi-an-nha-trang",
   "from": "הוי אן",
   "to": "נה טראנג",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 70,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "nha-trang-da-lat",
   "from": "נה טראנג",
   "to": "דאלאת",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 45,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hanoi-ha-giang",
   "from": "האנוי",
   "to": "הא ג'יאנג",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "da-lat-mui-ne",
   "from": "דאלאת",
   "to": "מוי נה",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "hanoi-cat-ba",
   "from": "האנוי",
   "to": "קאט בה",
-  "country": "vn"
+  "country": "vn",
+  "price": {
+   "from": 45,
+   "mode": "כרטיס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "phnom-penh-siem-reap",
   "from": "פנום פן",
   "to": "סיאם ריפ",
-  "country": "kh"
+  "country": "kh",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "ho-chi-minh-phnom-penh",
   "from": "הו צ'י מין",
   "to": "פנום פן",
-  "country": "kh"
+  "country": "kh",
+  "price": {
+   "from": 100,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "phnom-penh-kampot",
   "from": "פנום פן",
   "to": "קמפוט",
-  "country": "kh"
+  "country": "kh",
+  "price": {
+   "from": 30,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "phnom-penh-koh-rong",
   "from": "פנום פן",
   "to": "קו רונג",
-  "country": "kh"
+  "country": "kh",
+  "price": {
+   "from": 130,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "vientiane-luang-prabang",
   "from": "ויינטיאן",
   "to": "לואנג פרבנג",
-  "country": "la"
+  "country": "la",
+  "price": {
+   "from": 100,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "luang-prabang-vang-vieng",
   "from": "לואנג פרבנג",
   "to": "ואנג ויינג",
-  "country": "la"
+  "country": "la",
+  "price": {
+   "from": 70,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "vang-vieng-vientiane",
   "from": "ואנג ויינג",
   "to": "וינטיאן",
-  "country": "la"
+  "country": "la",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kuala-lumpur-penang",
   "from": "קואלה לומפור",
   "to": "פננג",
-  "country": "my"
+  "country": "my",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kuala-lumpur-singapore",
   "from": "קואלה לומפור",
   "to": "סינגפור",
-  "country": "my"
+  "country": "my",
+  "price": {
+   "from": 80,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kuala-lumpur-cameron-highlands",
   "from": "קואלה לומפור",
   "to": "קמרון היילנדס",
-  "country": "my"
+  "country": "my",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "puerto-princesa-el-nido",
   "from": "פוארטו פרינססה",
   "to": "אל נידו",
-  "country": "ph"
+  "country": "ph",
+  "price": {
+   "from": 45,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "el-nido-coron",
   "from": "אל נידו",
   "to": "קורון",
-  "country": "ph"
+  "country": "ph",
+  "price": {
+   "from": 250,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "cebu-bohol",
   "from": "סבו",
   "to": "בוהול",
-  "country": "ph"
+  "country": "ph",
+  "price": {
+   "from": 35,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bali-gili-trawangan",
   "from": "באלי",
   "to": "גילי טרוואנגן",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 70,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bali-gili-air",
   "from": "באלי",
   "to": "גילי אייר",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 70,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bali-lombok",
   "from": "באלי",
   "to": "לומבוק",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 30,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "sanur-nusa-penida",
   "from": "סנור",
   "to": "נוסה פנידה",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 60,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "sanur-nusa-lembongan",
   "from": "סנור",
   "to": "נוסה לבונגן",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 45,
+   "mode": "מעבורת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "ubud-kuta",
   "from": "אובוד",
   "to": "קוטה",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "jakarta-yogyakarta",
   "from": "ג'קרטה",
   "to": "יוגיאקרטה",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "yogyakarta-surabaya",
   "from": "יוגיאקרטה",
   "to": "סורבאיה",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "yogyakarta-bromo",
   "from": "יוגיאקרטה",
   "to": "ברומו",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bromo-ijen",
@@ -369,336 +669,616 @@
   "slug": "ijen-bali",
   "from": "איג'ן",
   "to": "באלי",
-  "country": "id"
+  "country": "id",
+  "price": {
+   "from": 350,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-rishikesh",
   "from": "דלהי",
   "to": "רישיקש",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-manali",
   "from": "דלהי",
   "to": "מנאלי",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-agra",
   "from": "דלהי",
   "to": "אגרה",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-varanasi",
   "from": "דלהי",
   "to": "ורנאסי",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 40,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "mumbai-goa",
   "from": "מומבאי",
   "to": "גואה",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 35,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bangalore-goa",
   "from": "בנגלור",
   "to": "גואה",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "goa-hampi",
   "from": "גואה",
   "to": "המפי",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 80,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-dharamshala",
   "from": "דלהי",
   "to": "דרמסלה",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 35,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "manali-dharamshala",
   "from": "מנאלי",
   "to": "דרמסלה",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-jaipur",
   "from": "דלהי",
   "to": "ג'איפור",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "jaipur-udaipur",
   "from": "ג'איפור",
   "to": "אודייפור",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-amritsar",
   "from": "דלהי",
   "to": "אמריטסר",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-kasol",
   "from": "דלהי",
   "to": "קסול",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-pushkar",
   "from": "דלהי",
   "to": "פושקר",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 30,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-udaipur",
   "from": "דלהי",
   "to": "אודייפור",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 45,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "jaipur-jodhpur",
   "from": "ג'איפור",
   "to": "ג'ודפור",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "goa-gokarna",
   "from": "גואה",
   "to": "גוקרנה",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "delhi-haridwar",
   "from": "דלהי",
   "to": "הרידוואר",
-  "country": "in"
+  "country": "in",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kathmandu-pokhara",
   "from": "קטמנדו",
   "to": "פוקהרה",
-  "country": "np"
+  "country": "np",
+  "price": {
+   "from": 30,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kathmandu-chitwan",
   "from": "קטמנדו",
   "to": "צ'יטוואן",
-  "country": "np"
+  "country": "np",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "pokhara-chitwan",
   "from": "פוקהרה",
   "to": "צ'יטוואן",
-  "country": "np"
+  "country": "np",
+  "price": {
+   "from": 30,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kathmandu-lumbini",
   "from": "קטמנדו",
   "to": "לומביני",
-  "country": "np"
+  "country": "np",
+  "price": {
+   "from": 60,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "colombo-kandy",
   "from": "קולומבו",
   "to": "קאנדי",
-  "country": "lk"
+  "country": "lk",
+  "price": {
+   "from": 60,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kandy-ella",
   "from": "קאנדי",
   "to": "אלה",
-  "country": "lk"
+  "country": "lk",
+  "price": {
+   "from": 150,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "colombo-galle",
   "from": "קולומבו",
   "to": "גאלה",
-  "country": "lk"
+  "country": "lk",
+  "price": {
+   "from": 25,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "colombo-ella",
   "from": "קולומבו",
   "to": "אלה",
-  "country": "lk"
+  "country": "lk",
+  "price": {
+   "from": 90,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "colombo-sigiriya",
   "from": "קולומבו",
   "to": "סיגיריה",
-  "country": "lk"
+  "country": "lk",
+  "price": {
+   "from": 25,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "ella-mirissa",
   "from": "אלה",
   "to": "מיריסה",
-  "country": "lk"
+  "country": "lk",
+  "price": {
+   "from": 170,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "lima-cusco",
   "from": "לימה",
   "to": "קוסקו",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 160,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "cusco-puno",
   "from": "קוסקו",
   "to": "פונו",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 60,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "cusco-arequipa",
   "from": "קוסקו",
   "to": "ארקיפה",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 110,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "arequipa-puno",
   "from": "ארקיפה",
   "to": "פונו",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "lima-ica",
   "from": "לימה",
   "to": "איקה",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 80,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "lima-huaraz",
   "from": "לימה",
   "to": "ואראס",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 70,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "cusco-aguas-calientes",
   "from": "קוסקו",
   "to": "אגואס קליינטס",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 400,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "puno-la-paz",
   "from": "פונו",
   "to": "לה פס",
-  "country": "pe"
+  "country": "pe",
+  "price": {
+   "from": 130,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "la-paz-uyuni",
   "from": "לה פס",
   "to": "אויוני",
-  "country": "bo"
+  "country": "bo",
+  "price": {
+   "from": 110,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bogota-medellin",
   "from": "בוגוטה",
   "to": "מדיין",
-  "country": "co"
+  "country": "co",
+  "price": {
+   "from": 140,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "medellin-guatape",
   "from": "מדיין",
   "to": "גואטפה",
-  "country": "co"
+  "country": "co",
+  "price": {
+   "from": 35,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "medellin-salento",
   "from": "מדיין",
   "to": "סלנטו",
-  "country": "co"
+  "country": "co",
+  "price": {
+   "from": 130,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "buenos-aires-iguazu",
   "from": "בואנוס איירס",
   "to": "איגואסו",
-  "country": "ar"
+  "country": "ar",
+  "price": {
+   "from": 400,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "santiago-mendoza",
   "from": "סנטיאגו",
   "to": "מנדוסה",
-  "country": "cl"
+  "country": "cl",
+  "price": {
+   "from": 160,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "rio-de-janeiro-sao-paulo",
   "from": "ריו דה ז'ניירו",
   "to": "סאו פאולו",
-  "country": "br"
+  "country": "br",
+  "price": {
+   "from": 90,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "tbilisi-batumi",
   "from": "טביליסי",
   "to": "בטומי",
-  "country": "ge"
+  "country": "ge",
+  "price": {
+   "from": 70,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "tbilisi-kazbegi",
   "from": "טביליסי",
   "to": "קזבגי",
-  "country": "ge"
+  "country": "ge",
+  "price": {
+   "from": 300,
+   "mode": "ואן",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "thessaloniki-athens",
   "from": "סלוניקי",
   "to": "אתונה",
-  "country": "gr"
+  "country": "gr",
+  "price": {
+   "from": 250,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "rome-florence",
   "from": "רומא",
   "to": "פירנצה",
-  "country": "it"
+  "country": "it",
+  "price": {
+   "from": 40,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "rome-naples",
   "from": "רומא",
   "to": "נאפולי",
-  "country": "it"
+  "country": "it",
+  "price": {
+   "from": 30,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "milan-venice",
   "from": "מילאנו",
   "to": "ונציה",
-  "country": "it"
+  "country": "it",
+  "price": {
+   "from": 25,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "prague-vienna",
   "from": "פראג",
   "to": "וינה",
-  "country": "cz"
+  "country": "cz",
+  "price": {
+   "from": 60,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "prague-budapest",
   "from": "פראג",
   "to": "בודפשט",
-  "country": "cz"
+  "country": "cz",
+  "price": {
+   "from": 130,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "vienna-budapest",
   "from": "וינה",
   "to": "בודפשט",
-  "country": "at"
+  "country": "at",
+  "price": {
+   "from": 60,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "bucharest-brasov",
   "from": "בוקרשט",
   "to": "בראשוב",
-  "country": "ro"
+  "country": "ro",
+  "price": {
+   "from": 30,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "kotor-dubrovnik",
   "from": "קוטור",
   "to": "דוברובניק",
-  "country": "me"
+  "country": "me",
+  "price": {
+   "from": 140,
+   "mode": "אוטובוס",
+   "checked": "2026-12-02"
+  }
  },
  {
   "slug": "sofia-plovdiv",
   "from": "סופיה",
   "to": "פלובדיב",
-  "country": "bg"
+  "country": "bg",
+  "price": {
+   "from": 35,
+   "mode": "רכבת",
+   "checked": "2026-12-02"
+  }
  }
 ]

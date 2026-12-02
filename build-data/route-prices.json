@@ -1,0 +1,2346 @@
+{
+ "routes": {
+  "arequipa-puno": {
+   "from": 40,
+   "price": 38,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 38,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bali-gili-air": {
+   "from": 70,
+   "price": 65,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 65,
+     "from": 70,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bali-gili-trawangan": {
+   "from": 70,
+   "price": 65,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 65,
+     "from": 70,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bali-lombok": {
+   "from": 30,
+   "price": 25,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 78,
+     "from": 90,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangalore-goa": {
+   "from": 25,
+   "price": 24,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 33,
+     "from": 35,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-ayutthaya": {
+   "from": 25,
+   "price": 20,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 23,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-chiang-mai": {
+   "from": 40,
+   "price": 36,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 36,
+     "from": 40,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 94,
+     "from": 100,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-chiang-rai": {
+   "from": 110,
+   "price": 103,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 103,
+     "from": 110,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-hua-hin": {
+   "from": 30,
+   "price": 28,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 28,
+     "from": 30,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 32,
+     "from": 35,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 36,
+     "from": 40,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-kanchanaburi": {
+   "from": 25,
+   "price": 21,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 47,
+     "from": 50,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-koh-chang": {
+   "from": 90,
+   "price": 78,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 78,
+     "from": 90,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-koh-phangan": {
+   "from": 130,
+   "price": 120,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 120,
+     "from": 130,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 151,
+     "from": 160,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-koh-samet": {
+   "from": 45,
+   "price": 43,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 43,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "ferry": {
+     "price": 50,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-koh-samui": {
+   "from": 120,
+   "price": 110,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 110,
+     "from": 120,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 156,
+     "from": 170,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-koh-tao": {
+   "from": 120,
+   "price": 107,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 107,
+     "from": 120,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 127,
+     "from": 140,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-krabi": {
+   "from": 110,
+   "price": 106,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 106,
+     "from": 110,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 110,
+     "from": 120,
+     "date": "2026-12-06"
+    },
+    "ferry": {
+     "price": 116,
+     "from": 120,
+     "date": "2026-12-14"
+    },
+    "van": {
+     "price": 120,
+     "from": 130,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-pattaya": {
+   "from": 25,
+   "price": 20,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bangkok-phuket": {
+   "from": 120,
+   "price": 114,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 114,
+     "from": 120,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 211,
+     "from": 250,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bogota-medellin": {
+   "from": 140,
+   "price": 133,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 133,
+     "from": 140,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bromo-ijen": {
+   "none": true,
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "bucharest-brasov": {
+   "from": 30,
+   "price": 25,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "buenos-aires-iguazu": {
+   "from": 400,
+   "price": 368,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 368,
+     "from": 400,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "cebu-bohol": {
+   "from": 35,
+   "price": 30,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 30,
+     "from": 35,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "chiang-mai-chiang-rai": {
+   "from": 50,
+   "price": 47,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 47,
+     "from": 50,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "chiang-mai-pai": {
+   "from": 40,
+   "price": 38,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 38,
+     "from": 40,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 42,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "colombo-ella": {
+   "from": 90,
+   "price": 82,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 82,
+     "from": 90,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "colombo-galle": {
+   "from": 25,
+   "price": 21,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 49,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "colombo-kandy": {
+   "from": 60,
+   "price": 49,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 49,
+     "from": 60,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 97,
+     "from": 100,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 123,
+     "from": 130,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "colombo-sigiriya": {
+   "from": 25,
+   "price": 23,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 23,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 185,
+     "from": 200,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "cusco-aguas-calientes": {
+   "from": 400,
+   "price": 348,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 348,
+     "from": 400,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "cusco-arequipa": {
+   "from": 110,
+   "price": 103,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 103,
+     "from": 110,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "cusco-puno": {
+   "from": 60,
+   "price": 52,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 52,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "da-lat-mui-ne": {
+   "from": 40,
+   "price": 38,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 38,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "da-nang-hoi-an": {
+   "from": 25,
+   "price": 20,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 23,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-agra": {
+   "from": 25,
+   "price": 20,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-amritsar": {
+   "from": 25,
+   "price": 23,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 23,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-dharamshala": {
+   "from": 35,
+   "price": 32,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 32,
+     "from": 35,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-haridwar": {
+   "from": 25,
+   "price": 20,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-jaipur": {
+   "from": 25,
+   "price": 20,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-kasol": {
+   "from": 40,
+   "price": 34,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 34,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-manali": {
+   "from": 25,
+   "price": 24,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-pushkar": {
+   "from": 30,
+   "price": 28,
+   "mode": "train",
+   "modes": {
+    "bus": {
+     "price": 37,
+     "from": 40,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 28,
+     "from": 30,
+     "date": "2026-12-27"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-rishikesh": {
+   "from": 25,
+   "price": 20,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 20,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-27"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-udaipur": {
+   "from": 45,
+   "price": 39,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 39,
+     "from": 45,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "delhi-varanasi": {
+   "from": 40,
+   "price": 34,
+   "mode": "train",
+   "modes": {
+    "bus": {
+     "price": 42,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 34,
+     "from": 40,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "el-nido-coron": {
+   "from": 250,
+   "price": 202,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 202,
+     "from": 250,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "ella-mirissa": {
+   "from": 170,
+   "price": 163,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 163,
+     "from": 170,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "goa-gokarna": {
+   "from": 25,
+   "price": 21,
+   "mode": "train",
+   "modes": {
+    "bus": {
+     "price": 26,
+     "from": 30,
+     "date": "2026-12-14"
+    },
+    "train": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "goa-hampi": {
+   "from": 80,
+   "price": 75,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 75,
+     "from": 80,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hanoi-cat-ba": {
+   "from": 45,
+   "price": 39,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 39,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 47,
+     "from": 50,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hanoi-da-nang": {
+   "from": 100,
+   "price": 93,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 93,
+     "from": 100,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 106,
+     "from": 110,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hanoi-ha-giang": {
+   "from": 45,
+   "price": 43,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 43,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 58,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hanoi-ha-long": {
+   "from": 40,
+   "price": 37,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 37,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hanoi-hue": {
+   "from": 90,
+   "price": 82,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 82,
+     "from": 90,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 94,
+     "from": 100,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hanoi-ninh-binh": {
+   "from": 35,
+   "price": 30,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 30,
+     "from": 35,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 32,
+     "from": 35,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 30,
+     "from": 35,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hanoi-sapa": {
+   "from": 45,
+   "price": 41,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 41,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "ho-chi-minh-da-lat": {
+   "from": 70,
+   "price": 67,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 67,
+     "from": 70,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "ho-chi-minh-mui-ne": {
+   "from": 40,
+   "price": 37,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 37,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "ho-chi-minh-phnom-penh": {
+   "from": 100,
+   "price": 91,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 91,
+     "from": 100,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 142,
+     "from": 150,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hoi-an-nha-trang": {
+   "from": 70,
+   "price": 67,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 67,
+     "from": 70,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 81,
+     "from": 90,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "hue-hoi-an": {
+   "from": 30,
+   "price": 28,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 28,
+     "from": 30,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 37,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "ijen-bali": {
+   "from": 350,
+   "price": 305,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 305,
+     "from": 350,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "jaipur-jodhpur": {
+   "from": 25,
+   "price": 21,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "jaipur-udaipur": {
+   "from": 25,
+   "price": 24,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-27"
+    },
+    "bus": {
+     "price": 29,
+     "from": 30,
+     "date": "2026-12-27"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "jakarta-yogyakarta": {
+   "from": 45,
+   "price": 42,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 42,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kandy-ella": {
+   "from": 150,
+   "price": 145,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 145,
+     "from": 150,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kathmandu-chitwan": {
+   "from": 25,
+   "price": 21,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 21,
+     "from": 25,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kathmandu-lumbini": {
+   "from": 60,
+   "price": 51,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 51,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kathmandu-pokhara": {
+   "from": 30,
+   "price": 25,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "koh-lanta-koh-lipe": {
+   "from": 190,
+   "price": 181,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 181,
+     "from": 190,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "koh-phangan-koh-tao": {
+   "from": 60,
+   "price": 56,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 56,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "koh-samui-koh-phangan": {
+   "from": 30,
+   "price": 25,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "koh-samui-koh-tao": {
+   "from": 60,
+   "price": 56,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 56,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kotor-dubrovnik": {
+   "from": 140,
+   "price": 133,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 133,
+     "from": 140,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "krabi-koh-lanta": {
+   "from": 60,
+   "price": 49,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 49,
+     "from": 60,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 52,
+     "from": 60,
+     "date": "2026-12-06"
+    },
+    "ferry": {
+     "price": 60,
+     "from": 70,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "krabi-koh-phi-phi": {
+   "from": 60,
+   "price": 54,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 54,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kuala-lumpur-cameron-highlands": {
+   "from": 25,
+   "price": 23,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 23,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 717,
+     "from": 750,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kuala-lumpur-penang": {
+   "from": 45,
+   "price": 41,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 41,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "kuala-lumpur-singapore": {
+   "from": 80,
+   "price": 68,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 68,
+     "from": 80,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "la-paz-uyuni": {
+   "from": 110,
+   "price": 98,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 98,
+     "from": 110,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "lima-cusco": {
+   "from": 160,
+   "price": 155,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 155,
+     "from": 160,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "lima-huaraz": {
+   "from": 70,
+   "price": 63,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 63,
+     "from": 70,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "lima-ica": {
+   "from": 80,
+   "price": 77,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 77,
+     "from": 80,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "luang-prabang-vang-vieng": {
+   "from": 70,
+   "price": 63,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 63,
+     "from": 70,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 67,
+     "from": 70,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 97,
+     "from": 100,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "manali-dharamshala": {
+   "from": 40,
+   "price": 34,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 34,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "medellin-guatape": {
+   "from": 35,
+   "price": 32,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 32,
+     "from": 35,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 691,
+     "from": 750,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "medellin-salento": {
+   "from": 130,
+   "price": 124,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 124,
+     "from": 130,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "milan-venice": {
+   "from": 25,
+   "price": 24,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-27"
+    },
+    "train": {
+     "price": 127,
+     "from": 140,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "mumbai-goa": {
+   "from": 35,
+   "price": 32,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 32,
+     "from": 35,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "nha-trang-da-lat": {
+   "from": 45,
+   "price": 42,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 42,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 42,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "phnom-penh-kampot": {
+   "from": 30,
+   "price": 26,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 26,
+     "from": 30,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 41,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "phnom-penh-koh-rong": {
+   "from": 130,
+   "price": 121,
+   "mode": "bus",
+   "modes": {
+    "ferry": {
+     "price": 123,
+     "from": 130,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 121,
+     "from": 130,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "phnom-penh-siem-reap": {
+   "from": 45,
+   "price": 41,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 41,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 43,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "phuket-koh-lanta": {
+   "from": 100,
+   "price": 90,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 90,
+     "from": 100,
+     "date": "2026-12-06"
+    },
+    "ferry": {
+     "price": 98,
+     "from": 110,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "phuket-koh-phi-phi": {
+   "from": 60,
+   "price": 56,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 56,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "phuket-krabi": {
+   "from": 35,
+   "price": 33,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 33,
+     "from": 35,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 46,
+     "from": 50,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "pokhara-chitwan": {
+   "from": 30,
+   "price": 25,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "prague-budapest": {
+   "from": 130,
+   "price": 124,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 124,
+     "from": 130,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 130,
+     "from": 140,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "prague-vienna": {
+   "from": 60,
+   "price": 55,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 55,
+     "from": 60,
+     "date": "2026-12-14"
+    },
+    "train": {
+     "price": 60,
+     "from": 70,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "puerto-princesa-el-nido": {
+   "from": 45,
+   "price": 43,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 43,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 43,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "puno-la-paz": {
+   "from": 130,
+   "price": 117,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 117,
+     "from": 130,
+     "date": "2026-12-14"
+    },
+    "van": {
+     "price": 660,
+     "from": 700,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "rio-de-janeiro-sao-paulo": {
+   "from": 90,
+   "price": 80,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 80,
+     "from": 90,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "rome-florence": {
+   "from": 40,
+   "price": 37,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 37,
+     "from": 40,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 121,
+     "from": 130,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "rome-naples": {
+   "from": 30,
+   "price": 25,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-14"
+    },
+    "train": {
+     "price": 116,
+     "from": 120,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "santiago-mendoza": {
+   "from": 160,
+   "price": 151,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 151,
+     "from": 160,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "sanur-nusa-lembongan": {
+   "from": 45,
+   "price": 41,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 41,
+     "from": 45,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "sanur-nusa-penida": {
+   "from": 60,
+   "price": 50,
+   "mode": "ferry",
+   "modes": {
+    "ferry": {
+     "price": 50,
+     "from": 60,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "sofia-plovdiv": {
+   "from": 35,
+   "price": 30,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 30,
+     "from": 35,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 47,
+     "from": 50,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "tbilisi-batumi": {
+   "from": 70,
+   "price": 65,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 65,
+     "from": 70,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 71,
+     "from": 80,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "tbilisi-kazbegi": {
+   "from": 300,
+   "price": 286,
+   "mode": "van",
+   "modes": {
+    "van": {
+     "price": 286,
+     "from": 300,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 758,
+     "from": 800,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "thessaloniki-athens": {
+   "from": 250,
+   "price": 218,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 218,
+     "from": 250,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 242,
+     "from": 250,
+     "date": "2026-12-06"
+    },
+    "ferry": {
+     "price": 459,
+     "from": 500,
+     "date": "2026-12-27"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "ubud-kuta": {
+   "from": 25,
+   "price": 24,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 26,
+     "from": 30,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "vang-vieng-vientiane": {
+   "from": 45,
+   "price": 41,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 41,
+     "from": 45,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 45,
+     "from": 50,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 60,
+     "from": 70,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "vienna-budapest": {
+   "from": 60,
+   "price": 55,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 55,
+     "from": 60,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 64,
+     "from": 70,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "vientiane-luang-prabang": {
+   "from": 100,
+   "price": 94,
+   "mode": "train",
+   "modes": {
+    "train": {
+     "price": 94,
+     "from": 100,
+     "date": "2026-12-06"
+    },
+    "van": {
+     "price": 112,
+     "from": 120,
+     "date": "2026-12-06"
+    },
+    "bus": {
+     "price": 132,
+     "from": 140,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "yogyakarta-bromo": {
+   "from": 40,
+   "price": 38,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 38,
+     "from": 40,
+     "date": "2026-12-06"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  },
+  "yogyakarta-surabaya": {
+   "from": 25,
+   "price": 24,
+   "mode": "bus",
+   "modes": {
+    "bus": {
+     "price": 24,
+     "from": 25,
+     "date": "2026-12-06"
+    },
+    "train": {
+     "price": 25,
+     "from": 30,
+     "date": "2026-12-14"
+    }
+   },
+   "checked": "2026-12-02",
+   "window": [
+    "2026-12-06",
+    "2026-12-27"
+   ]
+  }
+ },
+ "_": "Route page starting prices, written by scripts/route-prices.mjs; build-routes.mjs reads them. from = the shekel figure the page shows (rounded up); price = the cheapest customer price found, one adult; checked = the day of the reading; window = the first and last date sampled.",
+ "updatedAt": "2026-12-02T02:57:24.305Z"
+}

@@ -144,6 +144,8 @@ async function readRoute(slug, rate) {
   const notes = [];
   for (const date of dates) {
     const s = await call("search_trips", { from, to, from_country: fromCC, to_country: toCC, date, seats: 1, currency: "THB", lang: "en", sort: "cheapest", limit: 100 });
+    // "no_trips" is an answer (the places resolved and nothing is on sale that day), not a failed search.
+    if (s.reason_code === "no_trips") { searched++; notes.push(`${date}: nothing on sale`); continue; }
     if (s.status !== "ok") { notes.push(`${date}: ${s.reason_code ?? s.status} ${String(s.message ?? "").slice(0, 80)}`); continue; }
     searched++;
     if (searched === 1) notes.push(`${s.resolved_from?.name ?? "?"} -> ${s.resolved_to?.name ?? "?"}`);
