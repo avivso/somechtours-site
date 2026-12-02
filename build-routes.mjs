@@ -10,9 +10,11 @@
 // describes how the journey is really made, including the options we do not sell, and is honest about
 // which parts we handle.
 //
-// NO PRICES ANYWHERE, by Aviv's instruction. Durations, modes, stations, piers and departure patterns
-// are stable facts; prices are not, and a stale number on a static page would also contradict the bot,
-// which is the same failure that cost a day of work inside the product.
+// PRICES ONLY FROM A REAL READING (Aviv 2.12.2026, Search Console: "do all the search console suggestions"). Until
+// then: no prices at all, because a stale number on a static page contradicts the bot. Now each page may carry ONE
+// starting price, "מ-₪X", in its title, description and short-answer box, and only from build-data/route-prices.json, which
+// scripts/route-prices.mjs writes from a real fare search priced exactly as the bot prices it, rounded UP, with the day
+// it was read and the dates searched printed beside it. A route with no reading shows no number anywhere.
 //
 // Every route below was checked against our ground supplier's live inventory before being written (all 27 candidates
 // had real service) and then RESEARCHED for the real-world picture, because inventory tells you what
@@ -2760,30 +2762,50 @@ for (const r of ROUTES) {
 // Computed from the routes themselves rather than hand-listed, so adding a route wires it in and
 // removing one (as Malaysia just was) cannot leave a dead link behind.
 // THE SHORT ANSWER ON TOP (Aviv, 2026-10-16: "all the questions people actually ask; reach the top"). Search Console
-// shows these pages at position 6-20 for the exact question; the page now answers it in its first lines: every way,
-// how long, and from what price. Times and prices are the Ground desk's live search of the full result pool for ONE
-// date (route-facts.md, Thursday 29.10.2026, one adult, our selling price), so a price is always "from about", with the
-// date said. A figure the search could not stand behind (a polluted duration, a class not on sale) is not printed.
-// REFRESH MONTHLY (Aviv, 2026-10-16: option A): rerun Ground's route-facts search, update QUICK and QUICK_DATE.
-const QUICK_DATE = "29.10.2026";
+// shows these pages at position 6-20 for the exact question; the page now answers it in its first lines: every way and
+// how long. Times are the Ground desk's live search of 29.10.2026 (route-facts.md). The per-way prices of that one date
+// are gone (2.12): the box now ends with the one starting price of the real reading (PRICES below), so a page never
+// shows two prices that disagree.
 const QUICK = {
-  "hanoi-sapa": [["אוטובוס שינה", "בערך 5 עד 7 שעות", "מכ-₪40, רוב הכרטיסים ₪60 עד ₪120"], ["ואן לימוזין", "בערך 5 עד 6 שעות", "מכ-₪70"], ["רכבת לילה ללאו קאי", "כ-8 שעות ברכבת, ועוד כשעה לסאפה", "מכ-₪130"]],
-  "bangkok-chiang-mai": [["אוטובוס, רוב הקווים בלילה", "בערך 9 עד 12 שעות", "מכ-₪85"], ["רכבת, כולל רכבת לילה", "בערך 11 עד 13 שעות", "מכ-₪60"], ["טיסה", "כשעה ורבע באוויר", "לפי התאריך"]],
-  "delhi-dharamshala": [["אוטובוס לילה, לרוב סמי סליפר", "בערך 10 עד 14 שעות", "מכ-₪40, רוב הכרטיסים סביב ₪85"], ["טיסה לגאגאל", "בערך שעה וחצי באוויר", "לפי התאריך"]],
-  "delhi-manali": [["אוטובוס, רוב הקווים בלילה", "בערך 10 עד 16 שעות", "מכ-₪30, רוב הכרטיסים סביב ₪70"]],
-  "chiang-mai-pai": [["ואן", "בערך 3 עד 4 שעות, בדרך הררית מפותלת", "מכ-₪35"]],
-  "bangkok-koh-phangan": [["אוטובוס ומעבורת, כרטיס אחד", "בערך 11 עד 14 שעות", "מכ-₪120"], ["רכבת לילה ומעבורת", "בערך 14 עד 17 שעות", "מכ-₪140"]],
-  "bangkok-koh-tao": [["אוטובוס וקטמרן מהיר, כרטיס אחד", "בערך 9 עד 12 שעות", "מכ-₪100"], ["רכבת לילה ומעבורת", "בערך 15 עד 19 שעות", "מכ-₪190"]],
-  "koh-samui-koh-phangan": [["מעבורת או ספידבוט", "בין 20 דקות לשעה וחצי", "מכ-₪25"]],
-  "delhi-agra": [["רכבת", "בערך שעתיים עד 4.5 שעות, לפי סוג הרכבת", "מכ-₪20"], ["אוטובוס", "בערך 3 עד 5 שעות בכביש", "מכ-₪20"]],
+  "hanoi-sapa": [["אוטובוס שינה", "בערך 5 עד 7 שעות"], ["ואן לימוזין", "בערך 5 עד 6 שעות"], ["רכבת לילה ללאו קאי", "כ-8 שעות ברכבת, ועוד כשעה לסאפה"]],
+  "bangkok-chiang-mai": [["אוטובוס, רוב הקווים בלילה", "בערך 9 עד 12 שעות"], ["רכבת, כולל רכבת לילה", "בערך 11 עד 13 שעות"], ["טיסה", "כשעה ורבע באוויר"]],
+  "delhi-dharamshala": [["אוטובוס לילה, לרוב סמי סליפר", "בערך 10 עד 14 שעות"], ["טיסה לגאגאל", "בערך שעה וחצי באוויר"]],
+  "delhi-manali": [["אוטובוס, רוב הקווים בלילה", "בערך 10 עד 16 שעות"]],
+  "chiang-mai-pai": [["ואן", "בערך 3 עד 4 שעות, בדרך הררית מפותלת"]],
+  "bangkok-koh-phangan": [["אוטובוס ומעבורת, כרטיס אחד", "בערך 11 עד 14 שעות"], ["רכבת לילה ומעבורת", "בערך 14 עד 17 שעות"]],
+  "bangkok-koh-tao": [["אוטובוס וקטמרן מהיר, כרטיס אחד", "בערך 9 עד 12 שעות"], ["רכבת לילה ומעבורת", "בערך 15 עד 19 שעות"]],
+  "koh-samui-koh-phangan": [["מעבורת או ספידבוט", "בין 20 דקות לשעה וחצי"]],
+  "delhi-agra": [["רכבת", "בערך שעתיים עד 4.5 שעות, לפי סוג הרכבת"], ["אוטובוס", "בערך 3 עד 5 שעות בכביש"]],
 };
+
+// THE STARTING PRICE (Aviv 2.12, Search Console: titles that say why to pick us, with a true "from" price).
+// build-data/route-prices.json is written by scripts/route-prices.mjs (see there for how a price is made and when it changes).
+// from = the rounded-up shekel figure shown; mode = the kind of transport that had it; checked = the day of the reading;
+// window = the first and last travel date searched.
+const PRICES = existsSync("build-data/route-prices.json") ? JSON.parse(readFileSync("build-data/route-prices.json", "utf8")).routes ?? {} : {};
+const priceOf = (r) => { const p = PRICES[r.slug]; return p && !p.none && Number.isInteger(p.from) && p.from > 0 && p.checked && p.window ? p : undefined; };
+// A journey wholly at sea says "מעבורת"; a ferry ticket that starts on land (bus or train and boat) says "כרטיס".
+const SEA = new Set(["koh-samui-koh-phangan", "koh-phangan-koh-tao", "koh-samui-koh-tao", "phuket-koh-phi-phi", "krabi-koh-phi-phi", "koh-lanta-koh-lipe",
+  "sanur-nusa-penida", "sanur-nusa-lembongan", "bali-gili-trawangan", "bali-gili-air", "bali-lombok", "el-nido-coron", "cebu-bohol", "phuket-koh-lanta"]);
+const MODE_HE = { train: "רכבת", bus: "אוטובוס", van: "ואן", ferry: "כרטיס" };
+const modeHe = (r, p) => (p.mode === "ferry" && SEA.has(r.slug) ? "מעבורת" : MODE_HE[p.mode] ?? "כרטיס");
+const heDay = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}.${m}.${y}`; };
+const heShort = (iso) => { const [, m, d] = iso.split("-").map(Number); return `${d}.${m}`; };
+const fromHe = (r) => { const p = priceOf(r); return p ? `${modeHe(r, p)} מ-₪${p.from}` : ""; };
+const priceNote = (p) => `בבדיקה מ-${heDay(p.checked)} מצאנו כרטיס לנוסע אחד ב-₪${p.from} או פחות, לנסיעות בין ${heShort(p.window[0])} ל-${heShort(p.window[1])}. בתאריך שלכם המחיר יכול להיות אחר`;
 const quickHtml = (r) => {
-  const q = QUICK[r.slug];
-  if (!q) return "";
-  return `<section class="quick" aria-label="בקצרה"><h2>בקצרה</h2><dl>${q.map(([m, t, p]) => `<div><dt>${esc(m)}</dt><dd>${esc(t)}</dd><dd class="p">${esc(p)}</dd></div>`).join("")}</dl><p class="qn">המחירים להמחשה בלבד: מחיר לנוסע לפי חיפוש לתאריך ${QUICK_DATE}, ובתאריכים אחרים ובעונה הוא משתנה. למחיר העדכני ביותר, <a href="${waLink(`${FROM_SITE} מ${r.he.from} ל${r.he.to}`)}">כתבו לנו בוואטסאפ</a>.</p></section>`;
+  const q = QUICK[r.slug] ?? [];
+  const p = priceOf(r);
+  if (!q.length && !p) return "";
+  const rows = [...q.map(([m, t]) => `<div><dt>${esc(m)}</dt><dd>${esc(t)}</dd></div>`),
+    ...(p ? [`<div><dt>מחיר</dt><dd class="p">${esc(fromHe(r))} לנוסע, מחיר סופי בשקלים</dd></div>`] : [])];
+  // Short, and a footnote rather than a paragraph: the same words on 117 pages are boilerplate, not content (check-routes
+  // measures duplicate content over the pages' paragraphs).
+  const note = p ? `<div class="qn">נבדק ב-${heDay(p.checked)} לנסיעות בין ${heShort(p.window[0])} ל-${heShort(p.window[1])}. <a href="${waLink(`${FROM_SITE} מ${r.he.from} ל${r.he.to}`)}">מחיר לתאריך שלכם</a></div>` : "";
+  return `<section class="quick" aria-label="בקצרה"><h2>בקצרה</h2><dl>${rows.join("")}</dl>${note}</section>`;
 };
 const QUICK_CSS = "<style>.quick{border:2px solid #cfe9d8;background:#f4fbf6;border-radius:18px;padding:16px 18px;margin:18px 0}.quick h2{margin:0 0 8px;font-size:18px}.quick dl{margin:0}.quick dl>div{padding:8px 0;border-top:1px solid #dcefe2}.quick dl>div:first-child{border-top:0}.quick dt{font-weight:700}.quick dd{margin:0;color:#2b2f2d}.quick dd.p{color:#0b7a45;font-weight:600}.quick .qn{margin:8px 0 0;font-size:13px;color:#5d6560}</style>";
-const quickAnswer = (r) => QUICK[r.slug] ? QUICK[r.slug].map(([m, t, p]) => `${m}: ${t}, ${p}`).join(". ") + `. המחירים להמחשה בלבד, לפי חיפוש לתאריך ${QUICK_DATE}. למחיר העדכני ביותר כתבו לנו בוואטסאפ.` : "";
+const quickAnswer = (r) => { const p = priceOf(r); return [...(QUICK[r.slug] ?? []).map(([m, t]) => `${m}: ${t}`), ...(p ? [`${fromHe(r)} לנוסע, מחיר סופי בשקלים. ${priceNote(p)}`] : [])].join(". ") + "."; };
 
 const COUNTRY = {
   "bangkok-koh-phangan": "th", "bangkok-chiang-mai": "th", "bangkok-koh-samui": "th",
@@ -2824,8 +2846,30 @@ function relatedTo(r) {
     // Deterministic: score, then slug. A build that reorders links on every run churns the diff and
     // tells a crawler the page changed when it did not.
     .sort((a, b) => b.score - a.score || a.o.slug.localeCompare(b.o.slug))
-    .slice(0, 4)
+    .slice(0, 6)
     .map((x) => x.o);
+}
+
+// THE WAY OUT OF A ROUTE PAGE (Search Console 2.12: 72 pages "discovered, not indexed"; the country pages and the flight
+// pages had almost no links in). Every route page links its country's page (or its country's part of the routes index),
+// the WhatsApp travel-agent page where one exists, the flights from Tel Aviv into that country, and the sleeper explainer
+// when the page talks about night buses or trains. Six close routes above instead of four, for the same reason.
+const HUB = { th: ["/thailand/", "תחבורה בתאילנד: כל המסלולים"], vn: ["/vietnam/", "תחבורה בווייטנאם: כל המסלולים"] };
+const AGENT = { th: ["/thailand/travel-agent/", "סוכן נסיעות לתאילנד בוואטסאפ"], vn: ["/vietnam/travel-agent/", "סוכן נסיעות לווייטנאם בוואטסאפ"] };
+const COUNTRY_FLIGHTS = {
+  th: [["bangkok", "בנגקוק"], ["phuket", "פוקט"], ["koh-samui", "קוסמוי"]], vn: [["hanoi", "האנוי"], ["ho-chi-minh", "הו צ'י מין"]],
+  in: [["delhi", "דלהי"], ["goa", "גואה"]], np: [["kathmandu", "קטמנדו"]], pe: [["lima", "לימה"]], ge: [["tbilisi", "טביליסי"]], gr: [["athens", "אתונה"]],
+  it: [["rome", "רומא"]], cz: [["prague", "פראג"]], at: [["vienna", "וינה"]], ro: [["bucharest", "בוקרשט"]],
+};
+const NIGHT = /סליפר|רכבת לילה|רכבת הלילה|רכבות הלילה|אוטובוס לילה|אוטובוסי לילה|אוטובוס הלילה/;
+function moreLinks(r) {
+  const c = COUNTRY[r.slug];
+  return [
+    HUB[c] ?? [`/routes/#${c}`, `כל המסלולים ב${COUNTRY_HE[c]}`],
+    ...(AGENT[c] ? [AGENT[c]] : []),
+    ...(COUNTRY_FLIGHTS[c] ?? []).map(([f, he]) => [`/flights/tel-aviv-${f}/`, `טיסה מתל אביב ל${he}`]),
+    ...(NIGHT.test(JSON.stringify([r.lede, r.ways, r.know])) ? [["/sleeper/", "מה זה סליפר?"]] : []),
+  ];
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -2849,26 +2893,47 @@ const webpage = (r) => ({
 const INTL_FLIGHT_PAGES = ["bangkok", "phuket", "koh-samui", "hanoi", "ho-chi-minh", "delhi", "goa", "kathmandu", "tbilisi", "athens", "budapest", "prague", "rome", "london", "new-york", "vienna", "bucharest", "barcelona", "paris", "lima"];
 const FLIGHT_PAGES = ["hanoi-da-nang", "bangkok-chiang-mai", "delhi-dharamshala", "lima-cusco"];
 const SEO = {
-  "hanoi-sapa": { title: "אוטובוס מהאנוי לסאפה: סליפר, ואן או רכבת, זמנים והזמנה", h1: "איך מגיעים מהאנוי לסאפה: אוטובוס סליפר, ואן או רכבת" },
-  "hanoi-da-nang": { title: "מהאנוי לדה נאנג: טיסה או רכבת, כמה זמן והזמנה בוואטסאפ", h1: "איך מגיעים מהאנוי לדה נאנג: טיסה או רכבת לילה" },
-  "delhi-manali": { title: "אוטובוס מדלהי למנאלי: כמה זמן, סוגי האוטובוסים והזמנה", h1: "איך מגיעים מדלהי למנאלי: אוטובוס לילה, כמה זמן ומה כדאי לדעת" },
-  "lima-cusco": { title: "מלימה לקוסקו: אוטובוס או טיסה, כמה זמן והזמנה בוואטסאפ", h1: "איך מגיעים מלימה לקוסקו: אוטובוס או טיסה" },
-  "chiang-mai-pai": { title: "ואן מצ'אנג מאי לפאי: כמה זמן, הדרך והזמנה בוואטסאפ", h1: "איך מגיעים מצ'אנג מאי לפאי: ואן בדרך ההררית" },
-  "da-nang-hoi-an": { title: "מדה נאנג להוי אן: כמה זמן, איך מגיעים והזמנה", h1: "איך מגיעים מדה נאנג להוי אן" },
-  "delhi-agra": { title: "רכבת מדלהי לאגרה: כמה זמן, אוטובוס והזמנה בוואטסאפ", h1: "איך מגיעים מדלהי לאגרה: רכבת מהירה או אוטובוס" },
-  "bangkok-chiang-mai": { title: "מבנגקוק לצ'אנג מאי: רכבת לילה, אוטובוס או טיסה", h1: "איך מגיעים מבנגקוק לצ'אנג מאי: רכבת לילה, אוטובוס או טיסה" },
-  "delhi-dharamshala": { title: "מדלהי לדרמסלה: אוטובוס לילה או טיסה, כמה זמן והזמנה", h1: "איך מגיעים מדלהי לדרמסלה: אוטובוס לילה או טיסה" },
+  "bangkok-koh-phangan": { pt: "מבנגקוק לקופנגן {p}: רכבת או אוטובוס ומעבורת" },
+  "bangkok-krabi": { pt: "איך מגיעים מבנגקוק לקראבי: כרטיס {p}, מחיר סופי" },
+  "bangkok-koh-tao": { pt: "איך מגיעים מבנגקוק לקו טאו: כרטיס {p}, מחיר סופי" },
+  "hanoi-sapa": { pt: "מהאנוי לסאפה {p}: סליפר, ואן או רכבת, כמה זמן", title: "אוטובוס מהאנוי לסאפה: סליפר, ואן או רכבת, זמנים והזמנה", h1: "איך מגיעים מהאנוי לסאפה: אוטובוס סליפר, ואן או רכבת" },
+  "hanoi-da-nang": { pt: "מהאנוי לדה נאנג {p}: רכבת לילה, אוטובוס, וגם טיסה", title: "מהאנוי לדה נאנג: טיסה או רכבת, כמה זמן והזמנה בוואטסאפ", h1: "איך מגיעים מהאנוי לדה נאנג: טיסה או רכבת לילה" },
+  "delhi-manali": { pt: "מדלהי למנאלי {p}: אוטובוס לילה, כמה זמן", title: "אוטובוס מדלהי למנאלי: כמה זמן, סוגי האוטובוסים והזמנה", h1: "איך מגיעים מדלהי למנאלי: אוטובוס לילה, כמה זמן ומה כדאי לדעת" },
+  "lima-cusco": { pt: "מלימה לקוסקו {p}: אוטובוס או טיסה, כמה זמן", title: "מלימה לקוסקו: אוטובוס או טיסה, כמה זמן והזמנה בוואטסאפ", h1: "איך מגיעים מלימה לקוסקו: אוטובוס או טיסה" },
+  "chiang-mai-pai": { pt: "איך מגיעים מצ'אנג מאי לפאי: כרטיס {p}, מחיר סופי", title: "ואן מצ'אנג מאי לפאי: כמה זמן, הדרך והזמנה בוואטסאפ", h1: "איך מגיעים מצ'אנג מאי לפאי: ואן בדרך ההררית" },
+  "da-nang-hoi-an": { pt: "מדה נאנג להוי אן {p}: כמה זמן ואיך מגיעים", title: "מדה נאנג להוי אן: כמה זמן, איך מגיעים והזמנה", h1: "איך מגיעים מדה נאנג להוי אן" },
+  "delhi-agra": { pt: "מדלהי לאגרה {p}: רכבת או אוטובוס, כמה זמן", title: "רכבת מדלהי לאגרה: כמה זמן, אוטובוס והזמנה בוואטסאפ", h1: "איך מגיעים מדלהי לאגרה: רכבת מהירה או אוטובוס" },
+  "bangkok-chiang-mai": { pt: "מבנגקוק לצ'אנג מאי {p}: רכבת לילה, אוטובוס או טיסה", title: "מבנגקוק לצ'אנג מאי: רכבת לילה, אוטובוס או טיסה", h1: "איך מגיעים מבנגקוק לצ'אנג מאי: רכבת לילה, אוטובוס או טיסה" },
+  "delhi-dharamshala": { pt: "מדלהי לדרמסלה {p}: אוטובוס לילה או טיסה", title: "מדלהי לדרמסלה: אוטובוס לילה או טיסה, כמה זמן והזמנה", h1: "איך מגיעים מדלהי לדרמסלה: אוטובוס לילה או טיסה" },
 };
 // Bing's site scan (14.11) flags a title over 70 characters. The page title is this plus " | סוכן הטיול" (13), so a long
 // pair of place names gets the shorter tail.
-const seoTitle = (r) => SEO[r.slug]?.title ?? (`${r.title}: כמה זמן והזמנה בוואטסאפ`.length + 13 > 70 ? `${r.title}: זמנים והזמנה` : `${r.title}: כמה זמן והזמנה בוואטסאפ`);
+// WORTH CLICKING (Aviv 2.12, Search Console: hundreds of impressions at position 6-9 and 1-2% clicks): with a reading, the
+// title carries the starting price and the reason to pick us, "מחיר סופי". SEO[slug].pt is a page's own title with the
+// price, {p} standing for "מ-₪40"; every other page gets "<title>: כרטיס מ-₪40, מחיר סופי" when it fits. The title says
+// "כרטיס", never the kind of transport, so it cannot read as the price of a flight or of a better class.
+const fits = (t) => t.length + 13 <= 70;
+const seoTitle = (r) => {
+  const p = priceOf(r);
+  if (p) {
+    const from = `מ-₪${p.from}`;
+    const own = SEO[r.slug]?.pt?.replace("{p}", from);
+    for (const t of [own, `${r.title}: כרטיס ${from}, מחיר סופי`, `${r.title}: כרטיס ${from}`]) if (t && fits(t)) return t;
+  }
+  return SEO[r.slug]?.title ?? (fits(`${r.title}: כמה זמן והזמנה בוואטסאפ`) ? `${r.title}: כמה זמן והזמנה בוואטסאפ` : `${r.title}: זמנים והזמנה`);
+};
 const seoH1 = (r) => SEO[r.slug]?.h1 ?? r.title;
-const seoDesc = (r) => `${r.desc} מזמינים בוואטסאפ, במחיר סופי בשקלים.`;
+// The description opens with what a searcher decides on: the price, that it is final, and that booking is one WhatsApp
+// chat in Hebrew; the route's own facts follow.
+const seoDesc = (r) => fromHe(r)
+  ? `${fromHe(r)} לנוסע, מחיר סופי בשקלים. כותבים לנו בוואטסאפ תאריך ומקבלים שעות ומחיר, והכרטיס מגיע לצ'אט. ${r.desc}`
+  : `${r.desc} מזמינים בוואטסאפ, במחיר סופי בשקלים.`;
 // THE SHORT Q&A UNDER THE ANSWER (GEO, Aviv 26.10): three questions an answer engine can lift whole, the same ones the
 // FAQPage block carries.
 const shortQa = (r) => [
   [`כמה זמן לוקח מ${r.he.from} ל${r.he.to}?`, `${journeyTime(r)} בדרך היבשתית, לפי האפשרות שבוחרים.`],
   [`אפשר לטוס מ${r.he.from} ל${r.he.to}?`, r.air.no ? `${r.air.t}.` : `כן, יש טיסה: ${r.air.t}. את הטיסה אפשר להזמין אצלנו בצ׳אט.`],
+  ...(priceOf(r) ? [[`כמה עולה כרטיס מ${r.he.from} ל${r.he.to}?`, `${fromHe(r)} לנוסע, מחיר סופי בשקלים. ${priceNote(priceOf(r))}, ולכן כדאי לבדוק איתנו את התאריך שלכם.`]] : []),
   [`איך מזמינים כרטיס מ${r.he.from} ל${r.he.to}?`, "כותבים לנו בוואטסאפ את התאריך וכמה נוסעים, מקבלים את האפשרויות עם שעות ומחיר סופי בשקלים, משלמים בקישור מאובטח והכרטיס מגיע לאותה שיחה."],
 ];
 const WA_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#wa-ic"/></svg>`;
@@ -2890,7 +2955,7 @@ const page = (r) => {
     mainEntity: [
       { "@type": "Question", name: r.title + "?", acceptedAnswer: { "@type": "Answer", text: r.lede } },
       ...shortQa(r).filter(([q]) => !q.startsWith("אפשר לטוס")).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-      ...(QUICK[r.slug] ? [{ "@type": "Question", name: `כמה זמן ובכמה מ${r.he.from} ל${r.he.to}?`, acceptedAnswer: { "@type": "Answer", text: quickAnswer(r) } }] : []),
+      ...(QUICK[r.slug] ? [{ "@type": "Question", name: `${priceOf(r) ? "כמה זמן ובכמה" : "כמה זמן"} מ${r.he.from} ל${r.he.to}?`, acceptedAnswer: { "@type": "Answer", text: quickAnswer(r) } }] : []),
       ...r.ways.map((w) => ({ "@type": "Question", name: `${w.h} מ${r.he.from} ל${r.he.to} - כמה זמן וממה זה מורכב?`,
         acceptedAnswer: { "@type": "Answer", text: `${w.t}. ${w.p}` } })),
       { "@type": "Question", name: `האם אפשר לטוס מ${r.he.from} ל${r.he.to}?`,
@@ -2913,7 +2978,7 @@ const page = (r) => {
 <meta property="og:type" content="article"><meta property="og:site_name" content="סוכן הטיול">
 <meta property="og:title" content="${esc(seoH1(r))}"><meta property="og:description" content="${esc(seoDesc(r))}">
 <meta property="og:url" content="${url}"><meta property="og:locale" content="he_IL">
-${QUICK[r.slug] ? QUICK_CSS + "\n" : ""}<link rel="icon" href="/favicon.ico" sizes="any">
+${quickHtml(r) ? QUICK_CSS + "\n" : ""}<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/brand/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/brand/icon-180.png" sizes="180x180">
 <link rel="preload" href="/brand/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
@@ -2930,13 +2995,15 @@ ${QUICK[r.slug] ? QUICK_CSS + "\n" : ""}<link rel="icon" href="/favicon.ico" siz
 <div class="upd">עודכן לאחרונה: ${BUILD_DATE.split("-").reverse().join(".")}</div>
 ${idWarn(COUNTRY[r.slug])}<p class="lede">${esc(r.lede)}</p>
 <div class="topcta"><a class="cta" href="${waLink(`${FROM_SITE} מ${r.he.from} ל${r.he.to}`)}">${WA_SVG}לבדוק מחיר ושעות בוואטסאפ</a></div>
-${QUICK[r.slug] ? quickHtml(r) + "\n" : ""}<dl class="qa" aria-label="שאלות קצרות">${shortQa(r).map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl>
+${quickHtml(r) ? quickHtml(r) + "\n" : ""}<dl class="qa" aria-label="שאלות קצרות">${shortQa(r).map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl>
 ${r.ways.map((w) => `<div class="way"><h2>${esc(w.h)}</h2><p class="dur">${esc(w.t)}</p><p>${esc(w.p)}</p></div>`).join("\n")}
 <div class="air${r.air.no ? " none" : ""}"><h2>מה עם טיסה?</h2><p class="dur">${esc(r.air.t)}</p><p>${esc(r.air.p)}</p>${FLIGHT_PAGES.includes(r.slug) ? `<p><a href="/flights/${r.slug}/">כל מה שצריך לדעת על הטיסה מ${esc(r.he.from)} ל${esc(r.he.to)}</a></p>` : ""}</div>
 <h2 class="sec">מה שכדאי לדעת</h2>
 <ul class="know">${r.know.map((k) => `<li>${esc(k)}</li>`).join("")}</ul>
 ${(() => { const n = relatedTo(r); return n.length ? `<h2 class="sec">קווים קרובים</h2>
 <ul class="near">${n.map((o) => `<li><a href="/routes/${o.slug}/">מ${esc(o.he.from)} ל${esc(o.he.to)}</a></li>`).join("")}</ul>` : ""; })()}
+<h2 class="sec">עוד באתר</h2>
+<ul class="near">${moreLinks(r).map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>
 <div class="ask">
   <p>רוצים לראות מה יוצא בפועל בתאריך שלכם? כתבו לנו ונשלח לכם את האפשרויות עם שעות ומחיר סופי.</p>
   <a class="cta" href="${waLink(`${FROM_SITE} מ${r.he.from} ל${r.he.to}`)}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.86 9.86 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.13c-.24.68-1.2 1.25-1.96 1.41-.52.11-1.2.2-3.5-.75-2.94-1.22-4.83-4.2-4.98-4.4-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.7.8.61.39.7 1.33 2.44 1.45 2.61.12.18.2.39.04.62-.15.24-.23.38-.45.59-.22.2-.36.36-.52.58-.15.2-.31.42-.13.73.18.31.8 1.32 1.72 2.14 1.18 1.05 2.17 1.38 2.48 1.53.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.68-.15.28.1 1.76.83 2.06.98.31.15.51.22.58.35.08.12.08.7-.16 1.38Z"/></svg>לבדוק את הקו הזה בוואטסאפ</a>
@@ -3083,8 +3150,8 @@ const indexPage = () => `<!doctype html><html lang="he" dir="rtl"><head>
 <h1>מסלולים</h1>
 <p class="lede tight">איך מגיעים בפועל מעיר לעיר: כל האפשרויות, כמה זמן כל אחת לוקחת, ומה שכדאי לדעת לפני שקונים כרטיס.</p>
 <p class="hint">לחצו על קו כדי לפתוח את המדריך המלא שלו. ליד כל קו מופיע זמן הנסיעה באוטובוס, ברכבת או במעבורת, וכשיש טיסה, גם זמן הטיסה.</p>
-${GROUPS.map((g) => `<h2 class="grp">${g.name}<span>${g.routes.length === 1 ? "קו אחד" : `${g.routes.length} קווים`}</span></h2>
-${idWarn(g.c)}<ul class="routes">
+${GROUPS.map((g) => `<h2 class="grp" id="${g.c}">${g.name}<span>${g.routes.length === 1 ? "קו אחד" : `${g.routes.length} קווים`}</span></h2>
+${HUB[g.c] ? `<p class="hint"><a href="${HUB[g.c][0]}">${esc(HUB[g.c][1])}</a> · <a href="${AGENT[g.c][0]}">${esc(AGENT[g.c][1])}</a></p>\n` : ""}${idWarn(g.c)}<ul class="routes">
 ${g.routes.map(card).join("\n")}
 </ul>`).join("\n")}
 <p class="legal"><a href="/faq/">שאלות ותשובות</a> · <a href="/">לעמוד הבית</a></p>
@@ -3128,44 +3195,12 @@ for (const r of ROUTES) {
   writePage(`routes/${r.slug}/index.html`, page(r), `https://somechtours.com/routes/${r.slug}/`);
 }
 
-// The sitemap is rebuilt rather than appended to, so a removed route cannot linger in it. A url keeps the lastmod it
-// already had unless its page changed in this build (above); a new url, or one with none, gets today.
-const today = new Date().toISOString().slice(0, 10);
-// Pages this builder does not make, listed as they were added by hand (no date: they are not generated, so a build
-// cannot know when they changed).
-const BARE_URLS = ["https://somechtours.com/passenger-rights/", "https://somechtours.com/cancel/"];
-const oldMod = new Map([...(existsSync("sitemap.xml") ? readFileSync("sitemap.xml", "utf8") : "").matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
-const urls = [
-  // THE BRAND'S IMAGES, NAMED FOR GOOGLE IMAGES (Aviv, 2026-10-16: old logos still showed there). The same URLs now hold
-  // the approved logo, so listing them asks Google to fetch the new pictures.
-  { loc: "https://somechtours.com/", pri: "1.0", freq: "weekly", images: ["https://somechtours.com/brand/icon-512.png", "https://somechtours.com/brand/hiker.png"] },
-  // What the service is (hand-written page, Aviv 2026-11-13: "מה זה סוכן הטיול" should find us).
-  { loc: "https://somechtours.com/about/", pri: "0.9", freq: "monthly" },
-  { loc: "https://somechtours.com/faq/", pri: "0.8", freq: "monthly" },
-  { loc: "https://somechtours.com/routes/", pri: "0.8", freq: "weekly" },
-  ...ROUTES.map((r) => ({ loc: `https://somechtours.com/routes/${r.slug}/`, pri: "0.7", freq: "monthly" })),
-  // The flight and country pages (build-pages.mjs, Aviv 2026-10-16).
-  { loc: "https://somechtours.com/flights/", pri: "0.8", freq: "monthly" },
-  ...FLIGHT_PAGES.map((f) => ({ loc: `https://somechtours.com/flights/${f}/`, pri: "0.7", freq: "monthly" })),
-  // Flights from Tel Aviv (build-pages.mjs INTL, seo/flights 30.10).
-  ...INTL_FLIGHT_PAGES.map((f) => ({ loc: `https://somechtours.com/flights/tel-aviv-${f}/`, pri: "0.7", freq: "monthly" })),
-  { loc: "https://somechtours.com/thailand/", pri: "0.7", freq: "monthly" },
-  { loc: "https://somechtours.com/vietnam/", pri: "0.7", freq: "monthly" },
-  { loc: "https://somechtours.com/sleeper/", pri: "0.6", freq: "monthly" },
-  { loc: "https://somechtours.com/terms/", pri: "0.3", freq: "monthly" },
-  { loc: "https://somechtours.com/privacy/", pri: "0.3", freq: "monthly" },
-];
-writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${urls.map((u) => `  <url>
-    <loc>${u.loc}</loc>
-    <lastmod>${changedUrls.has(u.loc) ? today : oldMod.get(u.loc) ?? today}</lastmod>
-    <changefreq>${u.freq}</changefreq>
-    <priority>${u.pri}</priority>${(u.images ?? []).map((i) => `\n    <image:image><image:loc>${i}</image:loc></image:image>`).join("")}
-  </url>`).join("\n")}
-${BARE_URLS.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}
-</urlset>
-`);
+// THE SITEMAP is build-sitemap.mjs's job now (2.12): it runs after every builder, lists every page that can be indexed,
+// and dates each from git, so a page another builder changed is not left with an old lastmod.
+// The routes by country, for build-pages.mjs (country pages, travel-agent pages): one list, never typed twice.
+mkdirSync("build-data", { recursive: true });
+writeFileSync("build-data/route-index.json", JSON.stringify(ORDERED.map((r) => ({ slug: r.slug, from: r.he.from, to: r.he.to, country: COUNTRY[r.slug],
+  ...(priceOf(r) ? { price: { from: priceOf(r).from, mode: modeHe(r, priceOf(r)), checked: priceOf(r).checked } } : {}) })), null, 1) + "\n");
 
 // A ROUTE WE CANNOT SELL MUST NOT HAVE A PAGE.
 //
@@ -3188,5 +3223,5 @@ for (const dir of readdirSync("routes", { withFileTypes: true })) {
   console.log(`  removed /routes/${dir.name}/, no longer in ROUTES`);
 }
 
-console.log(`built ${ROUTES.length} route pages + index + sitemap (${urls.length} urls)`);
+console.log(`built ${ROUTES.length} route pages + index; ${Object.keys(PRICES).length} price readings, ${ROUTES.filter(priceOf).length} pages with a price`);
 for (const r of ROUTES) console.log(`  /routes/${r.slug}/  ${r.he.from} → ${r.he.to}`);

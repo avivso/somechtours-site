@@ -1,0 +1,704 @@
+[
+ {
+  "slug": "bangkok-koh-phangan",
+  "from": "בנגקוק",
+  "to": "קופנגן",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-chiang-mai",
+  "from": "בנגקוק",
+  "to": "צ'אנג מאי",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-koh-samui",
+  "from": "בנגקוק",
+  "to": "קו סמוי",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-koh-tao",
+  "from": "בנגקוק",
+  "to": "קו טאו",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-phuket",
+  "from": "בנגקוק",
+  "to": "פוקט",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-krabi",
+  "from": "בנגקוק",
+  "to": "קראבי",
+  "country": "th"
+ },
+ {
+  "slug": "koh-samui-koh-phangan",
+  "from": "קו סמוי",
+  "to": "קופנגן",
+  "country": "th"
+ },
+ {
+  "slug": "koh-phangan-koh-tao",
+  "from": "קופנגן",
+  "to": "קו טאו",
+  "country": "th"
+ },
+ {
+  "slug": "chiang-mai-pai",
+  "from": "צ'אנג מאי",
+  "to": "פאי",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-ayutthaya",
+  "from": "בנגקוק",
+  "to": "איות'איה",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-kanchanaburi",
+  "from": "בנגקוק",
+  "to": "קנצ'נבורי",
+  "country": "th"
+ },
+ {
+  "slug": "chiang-mai-chiang-rai",
+  "from": "צ'אנג מאי",
+  "to": "צ'אנג ראי",
+  "country": "th"
+ },
+ {
+  "slug": "phuket-koh-phi-phi",
+  "from": "פוקט",
+  "to": "קו פי פי",
+  "country": "th"
+ },
+ {
+  "slug": "krabi-koh-lanta",
+  "from": "קראבי",
+  "to": "קו לנטה",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-koh-chang",
+  "from": "בנגקוק",
+  "to": "קו צ'אנג",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-pattaya",
+  "from": "בנגקוק",
+  "to": "פטאיה",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-hua-hin",
+  "from": "בנגקוק",
+  "to": "הואה הין",
+  "country": "th"
+ },
+ {
+  "slug": "phuket-krabi",
+  "from": "פוקט",
+  "to": "קראבי",
+  "country": "th"
+ },
+ {
+  "slug": "krabi-koh-phi-phi",
+  "from": "קראבי",
+  "to": "קו פי פי",
+  "country": "th"
+ },
+ {
+  "slug": "koh-samui-koh-tao",
+  "from": "קו סמוי",
+  "to": "קו טאו",
+  "country": "th"
+ },
+ {
+  "slug": "phuket-koh-lanta",
+  "from": "פוקט",
+  "to": "קו לנטה",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-koh-samet",
+  "from": "בנגקוק",
+  "to": "קו סאמט",
+  "country": "th"
+ },
+ {
+  "slug": "koh-lanta-koh-lipe",
+  "from": "קו לנטה",
+  "to": "קו ליפה",
+  "country": "th"
+ },
+ {
+  "slug": "bangkok-chiang-rai",
+  "from": "בנגקוק",
+  "to": "צ'אנג ראי",
+  "country": "th"
+ },
+ {
+  "slug": "hanoi-sapa",
+  "from": "האנוי",
+  "to": "סאפה",
+  "country": "vn"
+ },
+ {
+  "slug": "hanoi-ha-long",
+  "from": "האנוי",
+  "to": "הא לונג",
+  "country": "vn"
+ },
+ {
+  "slug": "hanoi-da-nang",
+  "from": "האנוי",
+  "to": "דה נאנג",
+  "country": "vn"
+ },
+ {
+  "slug": "da-nang-hoi-an",
+  "from": "דה נאנג",
+  "to": "הוי אן",
+  "country": "vn"
+ },
+ {
+  "slug": "ho-chi-minh-da-lat",
+  "from": "הו צ'י מין",
+  "to": "דה לאט",
+  "country": "vn"
+ },
+ {
+  "slug": "ho-chi-minh-mui-ne",
+  "from": "הו צ'י מין",
+  "to": "מוי נה",
+  "country": "vn"
+ },
+ {
+  "slug": "hue-hoi-an",
+  "from": "הואה",
+  "to": "הוי אן",
+  "country": "vn"
+ },
+ {
+  "slug": "hanoi-ninh-binh",
+  "from": "האנוי",
+  "to": "נין בין",
+  "country": "vn"
+ },
+ {
+  "slug": "hanoi-hue",
+  "from": "האנוי",
+  "to": "הואה",
+  "country": "vn"
+ },
+ {
+  "slug": "hoi-an-nha-trang",
+  "from": "הוי אן",
+  "to": "נה טראנג",
+  "country": "vn"
+ },
+ {
+  "slug": "nha-trang-da-lat",
+  "from": "נה טראנג",
+  "to": "דאלאת",
+  "country": "vn"
+ },
+ {
+  "slug": "hanoi-ha-giang",
+  "from": "האנוי",
+  "to": "הא ג'יאנג",
+  "country": "vn"
+ },
+ {
+  "slug": "da-lat-mui-ne",
+  "from": "דאלאת",
+  "to": "מוי נה",
+  "country": "vn"
+ },
+ {
+  "slug": "hanoi-cat-ba",
+  "from": "האנוי",
+  "to": "קאט בה",
+  "country": "vn"
+ },
+ {
+  "slug": "phnom-penh-siem-reap",
+  "from": "פנום פן",
+  "to": "סיאם ריפ",
+  "country": "kh"
+ },
+ {
+  "slug": "ho-chi-minh-phnom-penh",
+  "from": "הו צ'י מין",
+  "to": "פנום פן",
+  "country": "kh"
+ },
+ {
+  "slug": "phnom-penh-kampot",
+  "from": "פנום פן",
+  "to": "קמפוט",
+  "country": "kh"
+ },
+ {
+  "slug": "phnom-penh-koh-rong",
+  "from": "פנום פן",
+  "to": "קו רונג",
+  "country": "kh"
+ },
+ {
+  "slug": "vientiane-luang-prabang",
+  "from": "ויינטיאן",
+  "to": "לואנג פרבנג",
+  "country": "la"
+ },
+ {
+  "slug": "luang-prabang-vang-vieng",
+  "from": "לואנג פרבנג",
+  "to": "ואנג ויינג",
+  "country": "la"
+ },
+ {
+  "slug": "vang-vieng-vientiane",
+  "from": "ואנג ויינג",
+  "to": "וינטיאן",
+  "country": "la"
+ },
+ {
+  "slug": "kuala-lumpur-penang",
+  "from": "קואלה לומפור",
+  "to": "פננג",
+  "country": "my"
+ },
+ {
+  "slug": "kuala-lumpur-singapore",
+  "from": "קואלה לומפור",
+  "to": "סינגפור",
+  "country": "my"
+ },
+ {
+  "slug": "kuala-lumpur-cameron-highlands",
+  "from": "קואלה לומפור",
+  "to": "קמרון היילנדס",
+  "country": "my"
+ },
+ {
+  "slug": "puerto-princesa-el-nido",
+  "from": "פוארטו פרינססה",
+  "to": "אל נידו",
+  "country": "ph"
+ },
+ {
+  "slug": "el-nido-coron",
+  "from": "אל נידו",
+  "to": "קורון",
+  "country": "ph"
+ },
+ {
+  "slug": "cebu-bohol",
+  "from": "סבו",
+  "to": "בוהול",
+  "country": "ph"
+ },
+ {
+  "slug": "bali-gili-trawangan",
+  "from": "באלי",
+  "to": "גילי טרוואנגן",
+  "country": "id"
+ },
+ {
+  "slug": "bali-gili-air",
+  "from": "באלי",
+  "to": "גילי אייר",
+  "country": "id"
+ },
+ {
+  "slug": "bali-lombok",
+  "from": "באלי",
+  "to": "לומבוק",
+  "country": "id"
+ },
+ {
+  "slug": "sanur-nusa-penida",
+  "from": "סנור",
+  "to": "נוסה פנידה",
+  "country": "id"
+ },
+ {
+  "slug": "sanur-nusa-lembongan",
+  "from": "סנור",
+  "to": "נוסה לבונגן",
+  "country": "id"
+ },
+ {
+  "slug": "ubud-kuta",
+  "from": "אובוד",
+  "to": "קוטה",
+  "country": "id"
+ },
+ {
+  "slug": "jakarta-yogyakarta",
+  "from": "ג'קרטה",
+  "to": "יוגיאקרטה",
+  "country": "id"
+ },
+ {
+  "slug": "yogyakarta-surabaya",
+  "from": "יוגיאקרטה",
+  "to": "סורבאיה",
+  "country": "id"
+ },
+ {
+  "slug": "yogyakarta-bromo",
+  "from": "יוגיאקרטה",
+  "to": "ברומו",
+  "country": "id"
+ },
+ {
+  "slug": "bromo-ijen",
+  "from": "ברומו",
+  "to": "איג'ן",
+  "country": "id"
+ },
+ {
+  "slug": "ijen-bali",
+  "from": "איג'ן",
+  "to": "באלי",
+  "country": "id"
+ },
+ {
+  "slug": "delhi-rishikesh",
+  "from": "דלהי",
+  "to": "רישיקש",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-manali",
+  "from": "דלהי",
+  "to": "מנאלי",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-agra",
+  "from": "דלהי",
+  "to": "אגרה",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-varanasi",
+  "from": "דלהי",
+  "to": "ורנאסי",
+  "country": "in"
+ },
+ {
+  "slug": "mumbai-goa",
+  "from": "מומבאי",
+  "to": "גואה",
+  "country": "in"
+ },
+ {
+  "slug": "bangalore-goa",
+  "from": "בנגלור",
+  "to": "גואה",
+  "country": "in"
+ },
+ {
+  "slug": "goa-hampi",
+  "from": "גואה",
+  "to": "המפי",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-dharamshala",
+  "from": "דלהי",
+  "to": "דרמסלה",
+  "country": "in"
+ },
+ {
+  "slug": "manali-dharamshala",
+  "from": "מנאלי",
+  "to": "דרמסלה",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-jaipur",
+  "from": "דלהי",
+  "to": "ג'איפור",
+  "country": "in"
+ },
+ {
+  "slug": "jaipur-udaipur",
+  "from": "ג'איפור",
+  "to": "אודייפור",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-amritsar",
+  "from": "דלהי",
+  "to": "אמריטסר",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-kasol",
+  "from": "דלהי",
+  "to": "קסול",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-pushkar",
+  "from": "דלהי",
+  "to": "פושקר",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-udaipur",
+  "from": "דלהי",
+  "to": "אודייפור",
+  "country": "in"
+ },
+ {
+  "slug": "jaipur-jodhpur",
+  "from": "ג'איפור",
+  "to": "ג'ודפור",
+  "country": "in"
+ },
+ {
+  "slug": "goa-gokarna",
+  "from": "גואה",
+  "to": "גוקרנה",
+  "country": "in"
+ },
+ {
+  "slug": "delhi-haridwar",
+  "from": "דלהי",
+  "to": "הרידוואר",
+  "country": "in"
+ },
+ {
+  "slug": "kathmandu-pokhara",
+  "from": "קטמנדו",
+  "to": "פוקהרה",
+  "country": "np"
+ },
+ {
+  "slug": "kathmandu-chitwan",
+  "from": "קטמנדו",
+  "to": "צ'יטוואן",
+  "country": "np"
+ },
+ {
+  "slug": "pokhara-chitwan",
+  "from": "פוקהרה",
+  "to": "צ'יטוואן",
+  "country": "np"
+ },
+ {
+  "slug": "kathmandu-lumbini",
+  "from": "קטמנדו",
+  "to": "לומביני",
+  "country": "np"
+ },
+ {
+  "slug": "colombo-kandy",
+  "from": "קולומבו",
+  "to": "קאנדי",
+  "country": "lk"
+ },
+ {
+  "slug": "kandy-ella",
+  "from": "קאנדי",
+  "to": "אלה",
+  "country": "lk"
+ },
+ {
+  "slug": "colombo-galle",
+  "from": "קולומבו",
+  "to": "גאלה",
+  "country": "lk"
+ },
+ {
+  "slug": "colombo-ella",
+  "from": "קולומבו",
+  "to": "אלה",
+  "country": "lk"
+ },
+ {
+  "slug": "colombo-sigiriya",
+  "from": "קולומבו",
+  "to": "סיגיריה",
+  "country": "lk"
+ },
+ {
+  "slug": "ella-mirissa",
+  "from": "אלה",
+  "to": "מיריסה",
+  "country": "lk"
+ },
+ {
+  "slug": "lima-cusco",
+  "from": "לימה",
+  "to": "קוסקו",
+  "country": "pe"
+ },
+ {
+  "slug": "cusco-puno",
+  "from": "קוסקו",
+  "to": "פונו",
+  "country": "pe"
+ },
+ {
+  "slug": "cusco-arequipa",
+  "from": "קוסקו",
+  "to": "ארקיפה",
+  "country": "pe"
+ },
+ {
+  "slug": "arequipa-puno",
+  "from": "ארקיפה",
+  "to": "פונו",
+  "country": "pe"
+ },
+ {
+  "slug": "lima-ica",
+  "from": "לימה",
+  "to": "איקה",
+  "country": "pe"
+ },
+ {
+  "slug": "lima-huaraz",
+  "from": "לימה",
+  "to": "ואראס",
+  "country": "pe"
+ },
+ {
+  "slug": "cusco-aguas-calientes",
+  "from": "קוסקו",
+  "to": "אגואס קליינטס",
+  "country": "pe"
+ },
+ {
+  "slug": "puno-la-paz",
+  "from": "פונו",
+  "to": "לה פס",
+  "country": "pe"
+ },
+ {
+  "slug": "la-paz-uyuni",
+  "from": "לה פס",
+  "to": "אויוני",
+  "country": "bo"
+ },
+ {
+  "slug": "bogota-medellin",
+  "from": "בוגוטה",
+  "to": "מדיין",
+  "country": "co"
+ },
+ {
+  "slug": "medellin-guatape",
+  "from": "מדיין",
+  "to": "גואטפה",
+  "country": "co"
+ },
+ {
+  "slug": "medellin-salento",
+  "from": "מדיין",
+  "to": "סלנטו",
+  "country": "co"
+ },
+ {
+  "slug": "buenos-aires-iguazu",
+  "from": "בואנוס איירס",
+  "to": "איגואסו",
+  "country": "ar"
+ },
+ {
+  "slug": "santiago-mendoza",
+  "from": "סנטיאגו",
+  "to": "מנדוסה",
+  "country": "cl"
+ },
+ {
+  "slug": "rio-de-janeiro-sao-paulo",
+  "from": "ריו דה ז'ניירו",
+  "to": "סאו פאולו",
+  "country": "br"
+ },
+ {
+  "slug": "tbilisi-batumi",
+  "from": "טביליסי",
+  "to": "בטומי",
+  "country": "ge"
+ },
+ {
+  "slug": "tbilisi-kazbegi",
+  "from": "טביליסי",
+  "to": "קזבגי",
+  "country": "ge"
+ },
+ {
+  "slug": "thessaloniki-athens",
+  "from": "סלוניקי",
+  "to": "אתונה",
+  "country": "gr"
+ },
+ {
+  "slug": "rome-florence",
+  "from": "רומא",
+  "to": "פירנצה",
+  "country": "it"
+ },
+ {
+  "slug": "rome-naples",
+  "from": "רומא",
+  "to": "נאפולי",
+  "country": "it"
+ },
+ {
+  "slug": "milan-venice",
+  "from": "מילאנו",
+  "to": "ונציה",
+  "country": "it"
+ },
+ {
+  "slug": "prague-vienna",
+  "from": "פראג",
+  "to": "וינה",
+  "country": "cz"
+ },
+ {
+  "slug": "prague-budapest",
+  "from": "פראג",
+  "to": "בודפשט",
+  "country": "cz"
+ },
+ {
+  "slug": "vienna-budapest",
+  "from": "וינה",
+  "to": "בודפשט",
+  "country": "at"
+ },
+ {
+  "slug": "bucharest-brasov",
+  "from": "בוקרשט",
+  "to": "בראשוב",
+  "country": "ro"
+ },
+ {
+  "slug": "kotor-dubrovnik",
+  "from": "קוטור",
+  "to": "דוברובניק",
+  "country": "me"
+ },
+ {
+  "slug": "sofia-plovdiv",
+  "from": "סופיה",
+  "to": "פלובדיב",
+  "country": "bg"
+ }
+]

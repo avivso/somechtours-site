@@ -126,3 +126,19 @@ footer .flogo img{width:44px!important;height:44px!important}
 /* clickable text: a green underline grows in on hover, so it reads as a link */
 p a,li a,dd a,.qa a,footer a,.crumb a,.back{background:linear-gradient(var(--green,#25D366),var(--green,#25D366)) no-repeat 100% 100%/0 1.5px;text-decoration:none;transition:background-size .35s cubic-bezier(.2,.8,.2,1),color .25s}
 p a:hover,li a:hover,dd a:hover,.qa a:hover,footer a:hover,.crumb a:hover,.back:hover{background-size:100% 1.5px;color:var(--deep,#0E7A41);text-decoration:none}
+
+/* PHONES (Aviv 29.11: "every page on the phone should be optimized for mobile use"): no table runs off the screen. A wide
+   table becomes one card per row, each answer under its own heading; a narrow one simply fits. */
+@media (max-width:640px){
+  .tablewrap{overflow:visible;margin:0;padding:0}
+  table{min-width:0}
+  table.cards,table.cards tbody,table.cards tr,table.cards td{display:block;width:auto}
+  table.cards{background:none}
+  table.cards tr:first-child{display:none}
+  table.cards tr{border:1px solid var(--line);border-radius:14px;margin:0 0 12px;background:var(--paper);overflow:hidden}
+  table.cards td{border:0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:10px 14px}
+  table.cards td:first-child{display:block;border-top:0;background:var(--wall);font-weight:700}
+  table.cards td[data-label]::before{content:attr(data-label);flex:0 0 46%;font-weight:600;color:var(--ink);opacity:.72}
+  table.cards td.yes,table.cards td{text-align:left}
+  table.cards td[data-label]::before{text-align:right}
+}

@@ -9,18 +9,30 @@ const bodies = new Map();
 // today's markup. Every page must point at the CSS that is actually sitting next to it.
 const cssV = createHash("sha256").update(readFileSync("routes/route.css", "utf8")).digest("hex").slice(0, 10);
 const cssHref = `/routes/route.css?v=${cssV}`;
+// THE ONE PRICE A PAGE MAY SHOW (2.12): its starting price from build-data/route-prices.json, nothing else.
+const PRICES = existsSync("build-data/route-prices.json") ? JSON.parse(readFileSync("build-data/route-prices.json", "utf8")).routes ?? {} : {};
+const heDay = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}.${m}.${y}`; };
 
 for (const slug of slugs) {
   const h = readFileSync(`routes/${slug}/index.html`, "utf8");
   if (/[—–]/.test(h)) fail(`${slug}: em/en dash`);
-  // NO PRICES, except in the "בקצרה" box (Aviv, 2026-10-16, option A): there a price must come with its search date,
-  // "להמחשה בלבד" and the WhatsApp link for the current price. Anywhere else a stale number would contradict the bot.
-  const quick = (h.match(/<section class="quick"[\s\S]*?<\/section>/) ?? [""])[0];
-  if (quick && /₪/.test(quick) && !(/להמחשה בלבד/.test(quick) && /לפי חיפוש לתאריך \d{1,2}\.\d{1,2}\.\d{4}/.test(quick) && /href="https:\/\/wa\.me\//.test(quick)))
-    fail(`${slug}: a price box without its date, "להמחשה בלבד" and the WhatsApp link`);
-  const hNoQuick = h.replace(quick, "").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, (m) => m.replace(/מכ-₪\d+[^".]*/g, ""));
-  if (/[₪$€£฿]|\bILS\b|\bTHB\b|\d[\d,.]*\s*(שקל|שקלים|בהט)|(שקל|שקלים|בהט)\s*\d/.test(hNoQuick))
-    fail(`${slug}: looks like a price`);
+  // NO PRICE BUT THE READING (Aviv 2.12; before that, 16.10 option A and none at all). A page whose route has a reading in
+  // build-data/route-prices.json may show exactly that "from" figure, in the title, the description, the short-answer box and
+  // its questions, and the box must say the day it was checked and link WhatsApp for the real price. Every other
+  // number with a currency is a stale or invented price.
+  {
+    const p = PRICES[slug];
+    const from = p && !p.none ? p.from : undefined;
+    const quick = (h.match(/<section class="quick"[\s\S]*?<\/section>/) ?? [""])[0];
+    for (const m of h.matchAll(/₪\s?([\d,]+)/g)) if (Number(m[1].replace(/,/g, "")) !== from) fail(`${slug}: price ₪${m[1]} is not this route's reading (${from ?? "none"})`);
+    const hNoShekel = h.replace(/₪\s?[\d,]+/g, "");
+    if (/[$€£฿]|\bILS\b|\bTHB\b|\d[\d,.]*\s*(שקל|שקלים|בהט)|(שקל|שקלים|בהט)\s*\d/.test(hNoShekel)) fail(`${slug}: looks like a price`);
+    if (from) {
+      if (!h.includes(`<title>`) || !/<title>[^<]*₪/.test(h)) fail(`${slug}: has a reading but the title shows no price`);
+      if (!quick.includes(`נבדק ב-${heDay(p.checked)}`)) fail(`${slug}: the price box does not say the day of the reading`);
+      if (!/href="https:\/\/wa\.me\//.test(quick)) fail(`${slug}: the price box has no WhatsApp link`);
+    } else if (/₪/.test(h)) fail(`${slug}: a price with no reading`);
+  }
   if (!h.includes(cssHref)) fail(`${slug}: stylesheet link is not stamped with the current CSS hash`);
   if (!h.includes("wa.me/972559171333")) fail(`${slug}: no WhatsApp CTA`);
   // ...AND IT ARRIVES WITH THE MESSAGE ALREADY WRITTEN, naming THIS route.
@@ -128,9 +140,9 @@ if (worst > 0.30) fail(`pages too similar: ${pair}`);
   }
   for (const slug of slugs) if (!linked.has(slug)) fail(`index: ${slug} is not listed`);
   // Every card sits inside a country heading, and every heading has cards.
-  const groups = [...h.matchAll(/<h2 class="grp">([^<]+)<span>/g)].map((m) => m[1]);
+  const groups = [...h.matchAll(/<h2 class="grp"[^>]*>([^<]+)<span>/g)].map((m) => m[1]);
   if (!groups.length) fail("index: routes are not grouped by country");
-  const ungrouped = h.split(/<h2 class="grp">/)[0];
+  const ungrouped = h.split(/<h2 class="grp"[^>]*>/)[0];
   if (/<li><a href="\/routes\//.test(ungrouped)) fail("index: a card sits above the first country heading");
   console.log(`  index: ${cards.length} cards in ${groups.length} countries (${groups.join(", ")})`);
 }

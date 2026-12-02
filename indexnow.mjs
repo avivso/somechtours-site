@@ -10,6 +10,7 @@
 // is no account, no token and no dashboard.
 //
 //   node indexnow.mjs           submit every url in sitemap.xml
+//   node indexnow.mjs --changed submit only the urls whose sitemap lastmod is today (the day of the push, once it is live)
 //   node indexnow.mjs <url>...  submit only these
 //
 // Run it after a deploy that changed page content. Submitting unchanged pages repeatedly is the one
@@ -32,9 +33,11 @@ if (served !== key) {
   process.exit(1);
 }
 
-const urls = process.argv.length > 2
-  ? process.argv.slice(2)
-  : [...readFileSync("sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const today = new Date().toISOString().slice(0, 10);
+const sitemap = [...readFileSync("sitemap.xml", "utf8").matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
+const urls = process.argv[2] === "--changed"
+  ? sitemap.filter((m) => m[2] === today).map((m) => m[1])
+  : process.argv.length > 2 ? process.argv.slice(2) : sitemap.map((m) => m[1]);
 
 if (!urls.length) { console.error("nothing to submit"); process.exit(1); }
 for (const u of urls) {

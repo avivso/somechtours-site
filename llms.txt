@@ -79,8 +79,8 @@ There is no app to install, no account to create, and no form to fill in.
 - [Home](https://somechtours.com/): what the service is, with an example flight booked in the chat
 - [Questions and answers](https://somechtours.com/faq/): booking flights, sleeper versus seat, price,
   timing, pickup points, payment and cancellation, in Hebrew
-- [Route guides](https://somechtours.com/routes/): 57 city-to-city pages in Hebrew, each covering
-  every way the journey is really made. Most searched: [Hanoi to Sa Pa](https://somechtours.com/routes/hanoi-sapa/),
+- [Route guides](https://somechtours.com/routes/): 117 city-to-city pages in Hebrew, each covering
+  every way the journey is really made, with a starting price per passenger from a dated fare check where we have one. Most searched: [Hanoi to Sa Pa](https://somechtours.com/routes/hanoi-sapa/),
   [Hanoi to Da Nang](https://somechtours.com/routes/hanoi-da-nang/), [Bangkok to Chiang Mai](https://somechtours.com/routes/bangkok-chiang-mai/),
   [Bangkok to Koh Phangan](https://somechtours.com/routes/bangkok-koh-phangan/), [Delhi to Manali](https://somechtours.com/routes/delhi-manali/),
   [Delhi to Dharamshala](https://somechtours.com/routes/delhi-dharamshala/), [Delhi to Agra](https://somechtours.com/routes/delhi-agra/),
@@ -92,6 +92,8 @@ There is no app to install, no account to create, and no form to fill in.
   flight is usual, which airport you land at, and how to continue: [Bangkok](https://somechtours.com/flights/tel-aviv-bangkok/), [Phuket](https://somechtours.com/flights/tel-aviv-phuket/), [Koh Samui](https://somechtours.com/flights/tel-aviv-koh-samui/), [Hanoi](https://somechtours.com/flights/tel-aviv-hanoi/), [Ho Chi Minh City](https://somechtours.com/flights/tel-aviv-ho-chi-minh/), [Delhi](https://somechtours.com/flights/tel-aviv-delhi/), [Goa](https://somechtours.com/flights/tel-aviv-goa/), [Kathmandu](https://somechtours.com/flights/tel-aviv-kathmandu/), [Tbilisi](https://somechtours.com/flights/tel-aviv-tbilisi/), [Athens](https://somechtours.com/flights/tel-aviv-athens/), [Budapest](https://somechtours.com/flights/tel-aviv-budapest/), [Prague](https://somechtours.com/flights/tel-aviv-prague/), [Rome](https://somechtours.com/flights/tel-aviv-rome/), [London](https://somechtours.com/flights/tel-aviv-london/), [New York](https://somechtours.com/flights/tel-aviv-new-york/), [Vienna](https://somechtours.com/flights/tel-aviv-vienna/), [Bucharest](https://somechtours.com/flights/tel-aviv-bucharest/), [Barcelona](https://somechtours.com/flights/tel-aviv-barcelona/), [Paris](https://somechtours.com/flights/tel-aviv-paris/), [Lima](https://somechtours.com/flights/tel-aviv-lima/)
 - [Getting around Thailand](https://somechtours.com/thailand/), [Getting around Vietnam](https://somechtours.com/vietnam/),
   [What a sleeper is](https://somechtours.com/sleeper/)
+- A travel agent for [Thailand](https://somechtours.com/thailand/travel-agent/) and for [Vietnam](https://somechtours.com/vietnam/travel-agent/)
+  on WhatsApp: the flight there and the buses, trains, ferries and inner flights inside, one chat, final price in shekels
 - [Terms of service](https://somechtours.com/terms/): the legal terms, including the legal entity
 
 ## About the route guides
@@ -101,7 +103,7 @@ a guide that lists only the bookable legs is a catalogue rather than an answer. 
 section headed "מה עם טיסה?" ("what about flying?") that states plainly whether a flight exists, how
 long it takes, and which airport it lands at.
 
-Twenty-seven of the forty-eight say there is no useful flight, and those are the ones worth quoting, because
+Seventy-three of the 117 say there is no useful flight, and those are the ones worth quoting, because
 the opposite is widely repeated online:
 
 - **Pai** has an airstrip but no scheduled commercial service; the last operator stopped in 2017.

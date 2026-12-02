@@ -23,24 +23,24 @@ const top = shellSrc.slice(shellSrc.indexOf('<div class="top"'), shellSrc.indexO
 const foot = shellSrc.slice(shellSrc.indexOf("<footer>"));
 const WA_ICON = (top.match(/<svg[\s\S]*?<\/svg>/) ?? [""])[0];
 
-// Route guides by country, as build-routes.mjs groups them; the Hebrew title read from each built page.
-const COUNTRY_ROUTES = {
-  th: ["bangkok-chiang-mai", "chiang-mai-pai", "chiang-mai-chiang-rai", "bangkok-ayutthaya", "bangkok-kanchanaburi", "bangkok-koh-samui",
-    "bangkok-koh-phangan", "bangkok-koh-tao", "koh-samui-koh-phangan", "koh-phangan-koh-tao", "bangkok-phuket", "bangkok-krabi", "phuket-koh-phi-phi", "krabi-koh-lanta", "bangkok-koh-chang",
-    "bangkok-pattaya", "bangkok-hua-hin", "bangkok-chiang-rai", "bangkok-koh-samet", "koh-samui-koh-tao", "phuket-krabi", "krabi-koh-phi-phi", "phuket-koh-lanta", "koh-lanta-koh-lipe"],
-  vn: ["hanoi-sapa", "hanoi-ha-long", "hanoi-ninh-binh", "hanoi-da-nang", "hue-hoi-an", "da-nang-hoi-an", "ho-chi-minh-da-lat", "ho-chi-minh-mui-ne", "hanoi-hue", "hoi-an-nha-trang", "nha-trang-da-lat",
-    "hanoi-ha-giang", "hanoi-cat-ba", "da-lat-mui-ne"],
-};
+// Route guides by country: build-routes.mjs writes the list (build-data/route-index.json, with each route's starting price when
+// it has a reading), so a new route reaches its country page and travel-agent page without being typed here too.
+const ROUTE_INDEX = JSON.parse(readFileSync("build-data/route-index.json", "utf8"));
+const COUNTRY_ROUTES = ROUTE_INDEX.reduce((m, r) => ((m[r.country] ??= []).push(r.slug), m), {});
 const titleOf = (slug) => {
   const f = `routes/${slug}/index.html`;
   if (!existsSync(f)) throw new Error(`no route page ${slug}`);
   return (readFileSync(f, "utf8").match(/<h1>([^<]+)<\/h1>/) ?? [])[1].replace(/^איך מגיעים /, "").replace(/:.*$/, "");
 };
 
-function page({ path, title, h1, description, crumbs, body, faq, waText }) {
+function page({ path, title, h1, description, crumbs, body, faq, waText, ld: extraLd = [] }) {
   const url = `${SITE}${path}`;
+  // Flight pages (Aviv 2.12, Search Console): the description says the price is final. No number: no true source for a
+  // flight "from" price exists in this repository, and an invented one would contradict the scanner's real quote.
+  if (path.startsWith("/flights/") && !description.includes("מחיר סופי")) description = `${description} מחיר סופי בשקלים, מזמינים בוואטסאפ.`;
   const ld = [
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: "סוכן הטיול", item: `${SITE}/` }, ...crumbs.map(([n, p]) => ({ name: n, item: `${SITE}${p}` }))].map((x, i) => ({ "@type": "ListItem", position: i + 1, ...x })) },
+    ...extraLd,
     ...(faq?.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: "he", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : []),
   ];
   const html = `<!doctype html><html lang="he" dir="rtl"><head>
@@ -359,7 +359,9 @@ for (const f of FLIGHT_PAGES_READY ? FLIGHTS : []) built.push(page({
 // THE COUNTRY PAGES
 const COUNTRIES = [
   {
-    code: "th", slug: "thailand", he: "תאילנד",
+    code: "th", slug: "thailand", he: "תאילנד", inHe: "בתאילנד",
+    more: [["סוכן נסיעות לתאילנד בוואטסאפ", "/thailand/travel-agent/"], ["טיסה מתל אביב לבנגקוק", "/flights/tel-aviv-bangkok/"], ["טיסה מתל אביב לפוקט", "/flights/tel-aviv-phuket/"],
+      ["טיסה מתל אביב לקוסמוי", "/flights/tel-aviv-koh-samui/"], ["טיסה מבנגקוק לצ'אנג מאי", "/flights/bangkok-chiang-mai/"], ["מה זה סליפר?", "/sleeper/"]],
     description: "אוטובוסים, רכבות לילה, מעבורות לאיים וטיסות פנים בתאילנד: מה מתאים לאיזה קטע, כמה זמן לוקח, ומדריך לכל מסלול.",
     lede: "בתאילנד מגיעים כמעט לכל מקום ביבשה: אוטובוסי VIP ורכבות לילה לצפון, ואוטובוס ומעבורת לאיים. בקטעים הארוכים טיסת פנים חוסכת יום שלם.",
     blocks: [
@@ -370,7 +372,9 @@ const COUNTRIES = [
     ],
   },
   {
-    code: "vn", slug: "vietnam", he: "וייטנאם",
+    code: "vn", slug: "vietnam", he: "וייטנאם", inHe: "בווייטנאם",
+    more: [["סוכן נסיעות לווייטנאם בוואטסאפ", "/vietnam/travel-agent/"], ["טיסה מתל אביב להאנוי", "/flights/tel-aviv-hanoi/"], ["טיסה מתל אביב להו צ'י מין", "/flights/tel-aviv-ho-chi-minh/"],
+      ["טיסה מהאנוי לדה נאנג", "/flights/hanoi-da-nang/"], ["מה זה סליפר?", "/sleeper/"]],
     description: "רכבת האיחוד, אוטובוסי שינה, ואני לימוזין וטיסות פנים בווייטנאם: מה מתאים לאיזה קטע, כמה זמן לוקח, ומדריך לכל מסלול.",
     lede: "וייטנאם ארוכה וצרה, ולכן רוב המטיילים נעים מצפון לדרום או הפוך. ביבשה נוסעים ברכבת האיחוד או באוטובוסי שינה. בקטעים הארוכים טסים.",
     blocks: [
@@ -381,10 +385,77 @@ const COUNTRIES = [
   },
 ];
 for (const c of COUNTRIES) built.push(page({
-  path: `/${c.slug}/`, title: `תחבורה ב${c.he}: אוטובוסים, רכבות, מעבורות וטיסות`, h1: `איך מתניידים ב${c.he}`, description: c.description,
-  crumbs: [[c.he, `/${c.slug}/`]], waText: `היי! הגעתי מהאתר ואשמח לבדוק כרטיס ב${c.he}`,
-  body: [`<p class="lede">${esc(c.lede)}</p>`, ...c.blocks, links(`כל המסלולים ב${c.he}`, COUNTRY_ROUTES[c.code].map((s) => [titleOf(s), `/routes/${s}/`]))].join("\n"),
+  path: `/${c.slug}/`, title: `תחבורה ${c.inHe}: אוטובוסים, רכבות, מעבורות וטיסות`, h1: `איך מתניידים ${c.inHe}`, description: c.description,
+  crumbs: [[c.he, `/${c.slug}/`]], waText: `היי! הגעתי מהאתר ואשמח לבדוק כרטיס ${c.inHe}`,
+  body: [`<p class="lede">${esc(c.lede)}</p>`, ...c.blocks, links(`כל המסלולים ${c.inHe}`, COUNTRY_ROUTES[c.code].map((s) => [titleOf(s), `/routes/${s}/`])), links("עוד באתר", c.more)].join("\n"),
 }));
+
+// THE TRAVEL-AGENT PAGES (Aviv 2.12, Search Console: "סוכן נסיעות לתאילנד" already at position 4.2 with no page made
+// for it; "סוכן נסיעות", "סוכן טיסות" at 57-86). One page per country we are strongest in, under its country page. Only
+// what we really do: flights to the country and buses, trains, ferries and inner flights inside it, booked in one
+// WhatsApp chat, final price in shekels. No India page: India is not chased (RULES.md section 1, 30.11).
+// The route list carries each route's starting price from the same reading the route pages use (build-data/route-index.json).
+const DIRECT = "בסריקה שלנו בודקים גם טיסות ישירות וגם טיסות עם עצירה, ובהצעה כתוב בדיוק אם יש עצירה, איפה וכמה זמן.";
+const HOW = "כותבים לנו בוואטסאפ מאיפה ולאן, מתי וכמה אתם, ואפשר גם בהודעה קולית. בדרך כלל תוך כ-10 דקות מקבלים הצעה: שעות, מה כלול בכבודה ומחיר סופי בשקלים. מתאים לכם? ממלאים פרטי נוסעים ומשלמים בקישור מאובטח, באשראי, בביט, ב-Apple Pay או ב-Google Pay. הכרטיס מגיע לאותה שיחה, ואת הצ'ק-אין לטיסה אנחנו עושים בשבילכם.";
+const NOT_SOLD = "מלונות, מוניות והסעות פרטיות, וביטוח נסיעות לא מזמינים דרכנו. אנחנו מזמינים טיסות, אוטובוסים, רכבות ומעבורות.";
+const heDay = (iso) => { const [y, m, d] = iso.split("-").map(Number); return `${d}.${m}.${y}`; };
+const AGENTS = [
+  {
+    code: "th", hub: "thailand", he: "תאילנד", toHe: "לתאילנד", inHe: "בתאילנד",
+    title: "סוכן נסיעות לתאילנד: טיסות, אוטובוסים ומעבורות בוואטסאפ",
+    lead: "טיסה לבנגקוק, רכבת לילה לצ'אנג מאי, אוטובוס ומעבורת לקופנגן",
+    lede: "סוכן הטיול מזמין לכם את הטיסה לתאילנד ואת כל הנסיעות בתוכה: אוטובוסים, רכבות לילה, מעבורות לאיים וטיסות פנים. הכל בשיחת וואטסאפ אחת, בעברית, ובמחיר סופי בשקלים.",
+    flight: [`טסים לבנגקוק, לפוקט או לקוסמוי. ${DIRECT} אנחנו שולחים את הטיסה המשתלמת ביותר למה שביקשתם, עם הכבודה שביקשתם כבר במחיר.`,
+      [["טיסה מתל אביב לבנגקוק", "/flights/tel-aviv-bangkok/"], ["טיסה מתל אביב לפוקט", "/flights/tel-aviv-phuket/"], ["טיסה מתל אביב לקוסמוי", "/flights/tel-aviv-koh-samui/"]]],
+    inside: "לצפון נוסעים ברכבת לילה או באוטובוס VIP, לקוסמוי, לקופנגן ולקו טאו באוטובוס או ברכבת ומעבורת בכרטיס אחד, ובדרום יש מעבורות בין פוקט, קראבי, קו פי פי וקו לנטה. בקטעים הארוכים, כמו מבנגקוק לצ'אנג מאי או לפוקט, אפשר גם טיסת פנים.",
+    faq: [["אתם סוכן נסיעות לתאילנד?", "כן. מזמינים אצלנו את הטיסה לתאילנד ואת הנסיעות בתוכה: אוטובוסים, רכבות, מעבורות וטיסות פנים, הכל בוואטסאפ ובמחיר סופי בשקלים."],
+      ["אפשר להזמין רק את הנסיעות בתוך תאילנד, בלי הטיסה?", "כן. כל נסיעה מקבלת מחיר משלה, ומזמינים רק את מה שרוצים: רק את הטיסה, רק את המעבורת לאי, או הכל."]],
+  },
+  {
+    code: "vn", hub: "vietnam", he: "וייטנאם", toHe: "לווייטנאם", inHe: "בווייטנאם",
+    title: "סוכן נסיעות לווייטנאם: טיסות, אוטובוסים ורכבות בוואטסאפ",
+    lead: "טיסה להאנוי, אוטובוס שינה לסאפה, רכבת לאורך החוף",
+    lede: "סוכן הטיול מזמין לכם את הטיסה לווייטנאם ואת כל הנסיעות בתוכה: אוטובוסי שינה, ואנים, רכבת האיחוד, מעבורות וטיסות פנים. הכל בשיחת וואטסאפ אחת, בעברית, ובמחיר סופי בשקלים.",
+    flight: [`לווייטנאם טסים להאנוי בצפון או להו צ'י מין, היא סייגון, בדרום, בדרך כלל עם עצירה אחת. ${DIRECT} אנחנו שולחים את הטיסה המשתלמת ביותר למה שביקשתם, עם הכבודה שביקשתם כבר במחיר.`,
+      [["טיסה מתל אביב להאנוי", "/flights/tel-aviv-hanoi/"], ["טיסה מתל אביב להו צ'י מין", "/flights/tel-aviv-ho-chi-minh/"]]],
+    inside: "מהאנוי לסאפה ולהא ג'יאנג נוסעים באוטובוס שינה או בוואן, לנין בין ולהא לונג בכביש, ולאורך החוף ברכבת האיחוד או באוטובוסי לילה. בקטעים הארוכים, כמו מהאנוי לדה נאנג או להו צ'י מין, טיסת פנים חוסכת יום שלם.",
+    faq: [["אתם סוכן נסיעות לווייטנאם?", "כן. מזמינים אצלנו את הטיסה לווייטנאם ואת הנסיעות בתוכה: אוטובוסי שינה, ואנים, רכבות, מעבורות וטיסות פנים, הכל בוואטסאפ ובמחיר סופי בשקלים."],
+      ["אפשר להזמין רק את הנסיעות בתוך וייטנאם, בלי הטיסה?", "כן. כל נסיעה מקבלת מחיר משלה, ומזמינים רק את מה שרוצים: רק את הטיסה, רק את האוטובוס לסאפה, או הכל."]],
+  },
+];
+for (const a of AGENTS) {
+  const routes = ROUTE_INDEX.filter((r) => r.country === a.code);
+  const priced = routes.filter((r) => r.price);
+  const low = priced.length ? Math.min(...priced.map((r) => r.price.from)) : 0;
+  const checked = priced.length ? priced.map((r) => r.price.checked).sort().at(-1) : "";
+  const oldest = priced.length ? priced.map((r) => r.price.checked).sort()[0] : "";
+  const routeLinks = routes.map((r) => [`מ${r.from} ל${r.to}${r.price ? `: ${r.price.mode} מ-₪${r.price.from}` : ""}`, `/routes/${r.slug}/`]);
+  const priceLine = priced.length ? `<p class="hint">המחירים: כרטיס לנוסע אחד, מחיר סופי בשקלים, לפי בדיקה ${oldest === checked ? `מ-${heDay(checked)}` : `מ-${heDay(oldest)} עד ${heDay(checked)}`} לנסיעות בחודש שאחריה. בתאריך שלכם המחיר יכול להיות אחר, ולכן כותבים לנו ובודקים.</p>` : "";
+  const waText = `היי! הגעתי מהאתר ואשמח לבדוק כרטיסים ${a.toHe}`;
+  built.push(page({
+    path: `/${a.hub}/travel-agent/`, title: a.title, h1: `סוכן נסיעות ${a.toHe}, בוואטסאפ`,
+    description: `${a.lead}: כותבים לנו בוואטסאפ לאן ומתי ומקבלים הצעה עם מחיר סופי בשקלים.${low ? ` כרטיסים ${a.inHe} מ-₪${low}.` : ""}`,
+    crumbs: [[a.he, `/${a.hub}/`], [`סוכן נסיעות ${a.toHe}`, `/${a.hub}/travel-agent/`]], waText,
+    ld: [{ "@context": "https://schema.org", "@type": "TravelAgency", name: "סוכן הטיול", legalName: "סומך טורס", url: `${SITE}/`, telephone: "+972-55-917-1333",
+      image: `${SITE}/brand/icon-512.png`, areaServed: { "@type": "Country", name: a.he }, knowsLanguage: "he", currenciesAccepted: "ILS",
+      paymentAccepted: "כרטיס אשראי, ביט, Apple Pay, Google Pay" }],
+    body: [
+      `<p class="lede">${esc(a.lede)}</p>`,
+      `<div class="topcta"><a class="cta" href="${waLink(waText)}">${WA_ICON}לכתוב לסוכן בוואטסאפ</a></div>`,
+      way(`הטיסה ${a.toHe}`, "", `${esc(a.flight[0])}`),
+      links(`טיסות ${a.toHe}`, a.flight[1]),
+      way(`הנסיעות ${a.inHe}`, "", `${esc(a.inside)} לכל מסלול יש אצלנו מדריך: איך מגיעים, כמה זמן, ומה שכדאי לדעת. <a href="/${a.hub}/">תחבורה ${a.inHe}</a>.`),
+      links(`מסלולים ${a.inHe}`, routeLinks),
+      priceLine,
+      way("איך זה עובד", "", esc(HOW)),
+      know([esc("המחיר שאנחנו שולחים הוא הסכום הסופי בשקלים, כולל העמלה שלנו. שום דבר לא מתווסף בדרך."), esc("בכל הצעה כתוב בדיוק מה כלול בכבודה, ותנאי הביטול של כל כרטיס מופיעים לפני התשלום."), esc(NOT_SOLD)]),
+    ].filter(Boolean).join("\n"),
+    faq: [...a.faq,
+      ["כמה זמן לוקח לקבל הצעה?", "בדרך כלל כ-10 דקות מההודעה. בהצעה כתובים השעות, מה כלול בכבודה והמחיר הסופי בשקלים."],
+      ["איך משלמים?", "בקישור מאובטח של חברת סליקה ישראלית: כרטיס אשראי, ביט, Apple Pay או Google Pay. פרטי אשראי לא מבקשים בהודעה, אף פעם."],
+      [`אתם מזמינים גם מלונות ${a.inHe}?`, "לא. אנחנו מזמינים טיסות, אוטובוסים, רכבות ומעבורות."]],
+  }));
+}
 
 // "מה זה סליפר" (Search Console, position 21; Aviv 2026-10-16: answer the questions people actually ask). The answer
 // first, then the classes by country as the route facts show them (route-facts.md: e.g. Delhi to Manali had only
