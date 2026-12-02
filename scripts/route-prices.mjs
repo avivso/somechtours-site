@@ -44,11 +44,14 @@
 // days after, lands within 15% of the waiting one, the move is real and is written ("seen twice"). --accept writes it
 // at once. A held route's date stays old, so the site check fails 25 days after its last good reading: look before then.
 //
+// A route counts as FAILED (not read) when a search or checkout call itself failed three times: a missing answer is
+// not "nothing on sale".
+//
 // The last lines printed: "calls ..; failed N (..)", "held N (..)", "changed N; confirmed M; lost L". The weekly job
 // (scripts/weekly-refresh.sh) rebuilds and pushes when a route was changed or confirmed and none failed.
 //
 // Calls: per route one search per sampled date plus one checkout price per kind of transport found (about 1.5), so a
-// full run of 117 routes is about 117 x 3 + 175 = 530 calls, one at a time, PACE_MS apart: about 15 minutes.
+// full run of 117 routes is about 117 x 3 + 175 = 530 calls, one at a time, PACE_MS apart: 15 to 40 minutes.
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 
 const args = process.argv.slice(2);
@@ -77,7 +80,7 @@ const isoDay = (d) => d.toISOString().slice(0, 10);
 const plusDays = (n) => { const d = new Date(); d.setUTCDate(d.getUTCDate() + n); return isoDay(d); };
 
 // ---------------------------------------------------------------------------------------------------------- the source
-let calls = 0;
+let calls = 0, retried = 0, callsFailed = 0;
 let rpcId = 0;
 async function call(tool, a) {
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -98,7 +101,8 @@ async function call(tool, a) {
       if (env.error) throw new Error(env.error.message ?? "rpc error");
       return env.result?.structuredContent ?? {};
     } catch (e) {
-      if (attempt === 2) return { status: "error", reason_code: "call_failed", message: String(e.message ?? e) };
+      if (attempt === 2) { callsFailed++; return { status: "error", reason_code: "call_failed", message: String(e.message ?? e) }; }
+      retried++;
     }
   }
 }
@@ -147,12 +151,15 @@ export function roundUp(n) {
   return Math.ceil(x / step) * step;
 }
 
+// The checkout total of one candidate: { net } when it has one, {} when the source answered that it has none (gone, not
+// priced), { unread } when the call itself failed three times. The last is not an answer: see readRoute.
 async function checkoutNet(tripRef) {
   const p = await call("get_price", { trip_ref: tripRef, seats: 1, currency: "THB", lang: "en" });
-  if (p.status !== "ok" || !(p.total?.amount > 0) || String(p.total.currency).toUpperCase() !== "THB") return undefined;
+  if (p.reason_code === "call_failed") return { unread: p.message };
+  if (p.status !== "ok" || !(p.total?.amount > 0) || String(p.total.currency).toUpperCase() !== "THB") return {};
   const ins = (p.breakdown ?? []).filter((b) => /insurance/i.test(b.key ?? "")).reduce((s, b) => s + (b.amount?.amount ?? 0), 0);
   const net = p.total.amount - ins;
-  return net > 0 ? net : undefined;
+  return net > 0 ? { net } : {};
 }
 
 async function readRoute(slug, rate) {
@@ -160,11 +167,16 @@ async function readRoute(slug, rate) {
   const dates = DATES.map(plusDays);
   const best = {}; // kind -> up to 3 cheapest candidates across the dates
   let searched = 0;
-  const notes = [];
+  const notes = [], unread = [];
   for (const date of dates) {
     const s = await call("search_trips", { from, to, from_country: fromCC, to_country: toCC, date, seats: 1, currency: "THB", lang: "en", sort: "cheapest", limit: 100 });
     // "no_trips" is an answer (the places resolved and nothing is on sale that day), not a failed search.
     if (s.reason_code === "no_trips") { searched++; notes.push(`${date}: nothing on sale`); continue; }
+    // A CALL THAT FAILED IS NOT AN ANSWER (2.12.2026). A date we could not search, or a candidate whose checkout we
+    // could not read, may have held the cheapest ticket: a reading without it could show a price that is too high, or
+    // drop a kind of transport that is still on sale. So the route counts as not read (it keeps its entry and date,
+    // and the weekly job tries it again and pushes nothing if it fails twice).
+    if (s.reason_code === "call_failed") { unread.push(`${date}: the search call failed (${String(s.message ?? "").slice(0, 60)})`); continue; }
     if (s.status !== "ok") { notes.push(`${date}: ${s.reason_code ?? s.status} ${String(s.message ?? "").slice(0, 80)}`); continue; }
     searched++;
     if (searched === 1) notes.push(`${s.resolved_from?.name ?? "?"} -> ${s.resolved_to?.name ?? "?"}`);
@@ -173,12 +185,13 @@ async function readRoute(slug, rate) {
       (best[k] ??= []).push({ ref: r.trip_ref, thb: r.price_per_adult.amount, date });
     }
   }
-  if (!searched) return { failed: true, notes };
+  if (unread.length || !searched) return { failed: true, notes: [...unread, ...notes] };
   const modes = {};
   for (const [k, list] of Object.entries(best)) {
     list.sort((a, b) => a.thb - b.thb);
     for (const c of list.slice(0, 3)) {
-      const net = await checkoutNet(c.ref);
+      const { net, unread: why } = await checkoutNet(c.ref);
+      if (why) return { failed: true, notes: [`${k} ${c.date}: the checkout call failed (${String(why).slice(0, 60)})`, ...notes] };
       if (net === undefined) continue;
       const price = customerIls(net, rate);
       modes[k] = { price, from: roundUp(price), date: c.date };
@@ -268,7 +281,7 @@ store.routes = Object.fromEntries(Object.entries(store.routes).sort(([a], [b]) =
 const dry = flag("--dry");
 if (!dry && (changed.length || confirmed.length)) { mkdirSync("build-data", { recursive: true }); writeFileSync(OUT, JSON.stringify(store, null, 1) + "\n"); }
 if (!dry && HELD_FILE) writeFileSync(HELD_FILE, JSON.stringify(waiting, null, 1) + "\n");
-if (opt("--summary")) writeFileSync(opt("--summary"), JSON.stringify({ at: new Date().toISOString(), dry, routes: slugs.length, calls, failed, held, changed, confirmed: confirmed.length, lost }, null, 1) + "\n");
-console.log(`calls ${calls}; failed ${failed.length}${failed.length ? ` (${failed.join(", ")})` : ""}`);
+if (opt("--summary")) writeFileSync(opt("--summary"), JSON.stringify({ at: new Date().toISOString(), dry, routes: slugs.length, calls, retried, callsFailed, failed, held, changed, confirmed: confirmed.length, lost }, null, 1) + "\n");
+console.log(`calls ${calls} (${retried} tried again, ${callsFailed} gave up); failed ${failed.length}${failed.length ? ` (${failed.join(", ")})` : ""}`);
 console.log(`held ${held.length}${held.length ? ` (${held.map((h) => h.slug).join(", ")})` : ""}`);
 console.log(`changed ${dry ? 0 : changed.length}; confirmed ${dry ? 0 : confirmed.length}; lost ${lost.length}${dry ? `  (dry run: ${changed.length} would change, ${confirmed.length} would be confirmed)` : ""}`);
