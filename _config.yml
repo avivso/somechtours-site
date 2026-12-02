@@ -10,3 +10,8 @@ exclude:
   - check-routes.mjs
   - indexnow.mjs
   - FLIGHTS-SEO-REVIEW.md
+  - build-sitemap.mjs
+  # The price reader and the builders' own data (2.12): tools, not pages. (data/ is the bot's name and stays
+  # ignored by git, see .gitignore; build-data/ is committed on purpose and holds only what the pages show.)
+  - scripts
+  - build-data
