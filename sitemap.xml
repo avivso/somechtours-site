@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://somechtours.com/about/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://somechtours.com/cancel/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://somechtours.com/cookies/</loc>
@@ -118,7 +118,7 @@
   </url>
   <url>
     <loc>https://somechtours.com/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <image:image><image:loc>https://somechtours.com/brand/icon-512.png</image:loc></image:image>
     <image:image><image:loc>https://somechtours.com/brand/hiker.png</image:loc></image:image>
   </url>
@@ -128,7 +128,7 @@
   </url>
   <url>
     <loc>https://somechtours.com/privacy/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://somechtours.com/routes/arequipa-puno/</loc>
@@ -328,7 +328,7 @@
   </url>
   <url>
     <loc>https://somechtours.com/routes/hanoi-cat-ba/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://somechtours.com/routes/hanoi-da-nang/</loc>
@@ -608,7 +608,7 @@
   </url>
   <url>
     <loc>https://somechtours.com/terms/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://somechtours.com/thailand/</loc>
@@ -616,7 +616,7 @@
   </url>
   <url>
     <loc>https://somechtours.com/thailand/travel-agent/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://somechtours.com/vietnam/</loc>
@@ -624,6 +624,6 @@
   </url>
   <url>
     <loc>https://somechtours.com/vietnam/travel-agent/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
 </urlset>

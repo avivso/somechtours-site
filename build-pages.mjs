@@ -438,6 +438,9 @@ for (const a of AGENTS) {
     crumbs: [[a.he, `/${a.hub}/`], [`סוכן נסיעות ${a.toHe}`, `/${a.hub}/travel-agent/`]], waText,
     ld: [{ "@context": "https://schema.org", "@type": "TravelAgency", name: "סוכן הטיול", legalName: "סומך טורס", url: `${SITE}/`, telephone: "+972-55-917-1333",
       image: `${SITE}/brand/icon-512.png`, areaServed: { "@type": "Country", name: a.he }, knowsLanguage: "he", currenciesAccepted: "ILS",
+      // What is sold, said plainly for search engines (Bing's answer said hotels and packages, OPEN 29, 5.12).
+      description: `טיסות, וכרטיסי אוטובוס, רכבת ומעבורת ${a.inHe}, בוואטסאפ, במחיר סופי בשקלים. לא מוכרים מלונות, חבילות נופש או טיולים מאורגנים.`,
+      makesOffer: [{ "@type": "Offer", itemOffered: { "@type": "Service", name: "הזמנת טיסות" } }, { "@type": "Offer", itemOffered: { "@type": "Service", name: "הזמנת כרטיסי אוטובוס, רכבת ומעבורת" } }],
       paymentAccepted: "כרטיס אשראי, ביט, Apple Pay, Google Pay" }],
     body: [
       `<p class="lede">${esc(a.lede)}</p>`,
