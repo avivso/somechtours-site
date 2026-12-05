@@ -83,6 +83,7 @@ Pages are generated, so change the builder, not the page:
 
     node build-routes.mjs && node build-pages.mjs && node build-sitemap.mjs && node check-site.mjs
 
-`build-go.mjs` writes the referral pages. `index.html` and the legal pages are written by hand. The computer layout
+`build-go.mjs` writes the referral pages. `build-moved.mjs` writes the small pages that send an old address on to its new one (noindex,
+out of the sitemap; its head lists which old addresses stay a 404 on purpose). `index.html` and the legal pages are written by hand. The computer layout
 of `index.html` is frozen: any visible change to it is shown to the owner before it goes live. Phones (up to 820px)
 see only the chat page inside it.
