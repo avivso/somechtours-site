@@ -69,6 +69,8 @@ copy and expects each to be caught. Run it after changing `check-site.mjs`.
 4. **Wording.** No long dash (use a colon or rewrite), never "ספרו לנו", the shekel sign before the amount (₪12,000),
    no supplier or seller name anywhere, no AI company's name in text a customer reads. The names are stored as
    fingerprints; add one with `node check-site.mjs --hash NAME`.
+   The business address is written one way, as on the exempt-dealer certificate at street level (owner, 8.12.2026):
+   "סוקולוב 3, ירושלים" / "Sokolov 3, Jerusalem". No apartment number, no other street, no other punctuation.
 5. **Page basics.** `lang="he"` and `dir="rtl"`, a title on every page, no two indexable pages with one title, and
    structured data that parses.
 

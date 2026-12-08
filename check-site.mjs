@@ -25,7 +25,9 @@
 //      price really found, and read at most PRICE_MAX_AGE_DAYS days ago by its own "checked" date.
 //   4. Wording (RULES.md sections 6 and 11). A long dash, "ספרו לנו", the shekel sign after the amount, anywhere in a
 //      served page, script, stylesheet or text file; the name of the ground supplier or of a seller anywhere in them;
-//      the name of an AI company in text a customer can read.
+//      the name of an AI company in text a customer can read. The business address (owner, 8.12.2026): it is written
+//      one way, BUSINESS_ADDRESS below, the exempt-dealer certificate's address at street level; another street, the
+//      old address, an apartment number or our street spelled any other way fails, and the terms page must carry it.
 //   5. Page basics. A page that lost lang="he" or dir="rtl", has no title, shares its title with another page Google
 //      may index, or carries structured data (JSON-LD) that does not parse.
 // Last, it runs check-routes.mjs (the older, deeper check of the route pages) and passes on what that finds.
@@ -58,6 +60,17 @@ const MUST_EXIST = ["index.html", "404.html", "robots.txt", "sitemap.xml", "bran
   "privacy/index.html", "cancel/index.html", "cookies/index.html", "passenger-rights/index.html"];
 // Every page Google may index links these two.
 const MUST_LINK = ["/terms/", "/privacy/"];
+// The one way the business address is written (owner, 8.12.2026: "every place that our address is written is the same
+// as on the business certification"; street level in anything public, no apartment number). The bot holds the same
+// two strings in src/shared/legal-lines.ts and has its own test for them.
+const BUSINESS_ADDRESS = ["סוקולוב 3, ירושלים", "Sokolov 3, Jerusalem"];
+const ADDRESS_SIGNS = [
+  [/סוקולוב|sokolo[vw]/gi, `our street written another way than "${BUSINESS_ADDRESS[0]}"`],
+  [/קדימה\s*\d|k[ae]d[ie]ma\s*\d|\d\s*k[ae]d[ie]ma/gi, "the old business address"],
+  [/[\u0590-\u05FF"׳']+\s+\d+[^\n<]{0,24}ירושלים/g, `a street address in Jerusalem that is not "${BUSINESS_ADDRESS[0]}"`],
+  [/\d+\s+[A-Za-z.']+(\s+(street|st\.?|road|rd\.?))?,?\s+Jerusalem|(?<![\/\w])[A-Za-z.']+\s+\d+,?\s+Jerusalem/gi, `a street address in Jerusalem that is not "${BUSINESS_ADDRESS[1]}"`],
+  [/דירה\s*\d|\bapt\.?\s*\d|\bapartment\s*\d|"streetAddress"/gi, "an apartment number or a street address field (the address is street level, written one way)"],
+];
 // FORBIDDEN COMPANY NAMES are kept as fingerprints, never in clear: this repository is public and the list of who we
 // buy from is a trade secret (check-routes.mjs builds the one supplier name from character codes for the same reason).
 // A word on a page is fingerprinted and looked up here. To add a name: node check-site.mjs --hash NAME, paste the line.
@@ -521,12 +534,16 @@ export async function checkSite(root, opts = {}) {
     once(/[\u2012-\u2015]/g, "a long dash (use a colon or rewrite)");
     once(/ספרו\s+לנו/g, 'the words "ספרו לנו"');
     once(/\d[\d,.]*\s?₪(?!\s?\d)/g, "the shekel sign after the amount (write ₪12,000)");
+    // the business address: the approved spelling is taken out (same length, so the line numbers hold), the rest is a fault
+    const noAddr = BUSINESS_ADDRESS.reduce((x, a) => x.split(a).join(" ".repeat(a.length)), t);
+    for (const [re, msg] of ADDRESS_SIGNS) { const m = new RegExp(re.source, re.flags).exec(noAddr); if (m) fail(`${f}:${lineAt(t, m.index)}: ${msg} near ${JSON.stringify(t.slice(Math.max(0, m.index - 20), m.index + 40).replace(/\s+/g, " "))}`); }
     // company names: the supplier and the sellers anywhere in the file (embedded pictures and fonts aside)
     const plain = t.replace(/data:[a-z0-9/+.-]+;base64,[A-Za-z0-9+/=]+/g, blank);
     const sup = SUPPLIER_RE.exec(plain);
     if (sup) fail(`${f}:${lineAt(t, sup.index)}: names the ground supplier`);
     if (f !== "robots.txt") for (const [w, at] of findNames(plain, TRADE_NAMES)) fail(`${f}:${lineAt(t, at)}: names a supplier or seller ("${w}")`);
   }
+  if (has("terms/index.html") && !read("terms/index.html").includes(`מרחוב ${BUSINESS_ADDRESS[0]}, ישראל`)) fail(`terms/index.html: the dealer's details lost the business address "${BUSINESS_ADDRESS[0]}"`);
   for (const p of pages) {
     for (const [w, at] of findNames(p.markup, AI_NAMES)) fail(`${p.file}:${lineAt(p.markup, at)}: names an AI company or model in text a customer reads ("${w}")`);
     for (const s of p.ld) for (const [w] of findNames(s.body, AI_NAMES)) fail(`${p.file}:${lineAt(p.html, s.at)}: names an AI company or model in the structured data ("${w}")`);
@@ -618,6 +635,12 @@ async function selfTest(root) {
       ["4 a seller's name in a comment", () => edit("flights/index.html", (t) => afterBody(t, `<!-- from ${["Sky", "scanner"].join("")} -->`)), /flights\/index\.html:\d+: names a supplier or seller/],
       ["4 an AI company's name", () => edit("about/index.html", (t) => afterBody(t, `<p>הסוכן פועל על ${["Gem", "ini"].join("")}</p>`)), /about\/index\.html:\d+: names an AI company or model/],
       ["4 the shekel sign after the amount", () => edit("about/index.html", (t) => afterBody(t, "<p>כרטיס ב-130 ₪</p>")), /about\/index\.html:\d+: the shekel sign after the amount/],
+      ["4 the old business address", () => edit("about/index.html", (t) => afterBody(t, "<p>סומך טורס, קדימה 17, ירושלים</p>")), /about\/index\.html:\d+: the old business address/],
+      ["4 another street as the business address", () => edit("terms/index.html", (t) => t.replace("מרחוב סוקולוב 3, ירושלים", "מרחוב הרצל 5, ירושלים")), /terms\/index\.html:\d+: a street address in Jerusalem that is not/],
+      ["4 the address without its comma", () => edit("terms/index.html", (t) => t.replace("סוקולוב 3, ירושלים", "סוקולוב 3 ירושלים")), /terms\/index\.html:\d+: our street written another way/],
+      ["4 an apartment number in the address", () => edit("terms/index.html", (t) => t.replace("סוקולוב 3, ירושלים", "סוקולוב 3 דירה 23, ירושלים")), /terms\/index\.html:\d+: an apartment number/],
+      ["4 an English address that is not ours", () => edit("index.html", (t) => t.replace('"addressLocality": "Jerusalem"', '"streetAddress": "3 Sokolov Street", "addressLocality": "Jerusalem"')), /^index\.html:\d+: our street written another way/],
+      ["4 the terms page lost the address", () => edit("terms/index.html", (t) => t.replace("מרחוב סוקולוב 3, ירושלים, ישראל", "ישראל")), /terms\/index\.html: the dealer's details lost the business address/],
       // 5. page basics
       ["5 a page lost dir=rtl", () => edit(R, (t) => t.replace(' dir="rtl"', "")), /bangkok-chiang-mai\/index\.html: the page lost dir="rtl"/],
       ["5 a page lost lang=he", () => edit("index.html", (t) => t.replace(/(<html[^>]*) lang="he"/, '$1 lang="en"')), /^index\.html: the page lost lang="he"/],
