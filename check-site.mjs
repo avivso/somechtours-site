@@ -576,7 +576,7 @@ async function selfTest(root) {
   const tmp = mkdtempSync(join(tmpdir(), "site-check-"));
   let bad = 0;
   try {
-    cpSync(root, tmp, { recursive: true, filter: (src) => !/(^|\/)(\.git|node_modules|\.claude)(\/|$)/.test(src.slice(root.length)) && !src.slice(root.length).startsWith("/journey/frames/") });
+    cpSync(root, tmp, { recursive: true, filter: (src) => !/(^|\/)(\.git|node_modules|\.claude)(\/|$)/.test(src.slice(root.length)) });
     const prices = JSON.parse(readFileSync(join(tmp, "build-data/route-prices.json"), "utf8"));
     // "today" is the day of the newest reading, so the self-test does not start failing when the real prices age.
     const today = Object.values(prices.routes).map((e) => e.checked).sort().at(-1);

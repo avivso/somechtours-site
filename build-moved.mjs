@@ -10,7 +10,7 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
 
 const MOVED = [
   ["preview-chat", "/"],     // the phone chat preview of 29.11 became the home page on phones the same day
-  ["journey", "/"],          // the film was the front door in August; it lives on the home page
+  ["journey", "/"],          // the front door in August
   ["opali", "/opli/"],       // the referral link was renamed (30.8)
   ["go/opali", "/opli/"],    // its first address (29.8)
   ["privacy.html", "/privacy/"], // the July site's privacy page

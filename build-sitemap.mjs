@@ -22,7 +22,7 @@ const git = (...a) => execFileSync("git", a, { encoding: "utf8" }).trim();
 const pages = [];
 const walk = (dir) => {
   for (const e of readdirSync(dir || ".", { withFileTypes: true })) {
-    if (e.name.startsWith(".") || e.name === "node_modules" || e.name === "frames") continue;
+    if (e.name.startsWith(".") || e.name === "node_modules") continue;
     const p = dir ? `${dir}/${e.name}` : e.name;
     if (e.isDirectory()) walk(p);
     else if (e.name === "index.html") pages.push(p);
