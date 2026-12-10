@@ -3,6 +3,14 @@
 This repository is the public site somechtours.com. **It is public, and so is every file in it** (see `.gitignore`):
 no secrets, no customer data, no supplier or seller names, not even in a comment.
 
+## The working rules
+
+The ten working rules Aviv approved on 9.12.2026 are at the top of `../CLAUDE.md` (the project folder on the Mac) and
+bind every change here: change it where it is born, removed means a search finds nothing, ended means removed at that
+moment, every switch has an owner and an end date, one decision one place, tests check facts, a builder owns a part,
+only Main writes RULES.md, data goes to Aviv as charts in percent, each push says what it removed. They are written
+once, there; this is a pointer, not a copy.
+
 ## A push to `main` goes live only after its check passed (since 2.12.2026)
 
 GitHub runs `node check-site.mjs` on every push to `main` and publishes only when it passed
