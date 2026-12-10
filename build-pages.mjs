@@ -61,7 +61,7 @@ ${body}
 ${faq?.length ? `<h2 class="sec">שאלות נפוצות</h2>\n<ul class="know">${faq.map(([q, a]) => `<li><b>${esc(q)}</b><br>${esc(a)}</li>`).join("")}</ul>` : ""}
 <div class="ask">
   <p>רוצים לראות מה יוצא בפועל בתאריך שלכם? כתבו לנו ונשלח לכם את האפשרויות עם שעות ומחיר סופי.</p>
-  <a class="cta" href="${waLink(waText)}">${WA_ICON}לבדוק בוואטסאפ</a>
+  <a class="cta" href="${waLink(waText)}">${WA_ICON}שלחו לי הודעה</a>
 </div>
 </div>
 ${foot}`;
@@ -444,7 +444,7 @@ for (const a of AGENTS) {
       paymentAccepted: "כרטיס אשראי, ביט, Apple Pay, Google Pay" }],
     body: [
       `<p class="lede">${esc(a.lede)}</p>`,
-      `<div class="topcta"><a class="cta" href="${waLink(waText)}">${WA_ICON}לכתוב לסוכן בוואטסאפ</a></div>`,
+      `<div class="topcta"><a class="cta" href="${waLink(waText)}">${WA_ICON}שלחו לי הודעה</a></div>`,
       way(`הטיסה ${a.toHe}`, "", `${esc(a.flight[0])}`),
       links(`טיסות ${a.toHe}`, a.flight[1]),
       way(`הנסיעות ${a.inHe}`, "", `${esc(a.inside)} לכל מסלול יש אצלנו מדריך: איך מגיעים, כמה זמן, ומה שכדאי לדעת. <a href="/${a.hub}/">תחבורה ${a.inHe}</a>.`),

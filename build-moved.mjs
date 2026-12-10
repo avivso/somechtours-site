@@ -28,7 +28,7 @@ const page = (to) => `<!doctype html>${MARKER}<html lang="he" dir="rtl"><head>
 <script defer src="/brand/track.js?v=5"></script>
 </head><body style="font-family:system-ui,Arial,sans-serif;text-align:center;padding:40px 18px">
 <p>העמוד עבר: <a href="${to}">להמשך</a></p>
-<p><a href="${WA}">לכתוב לסוכן בוואטסאפ</a></p>
+<p><a href="${WA}">שלחו לי הודעה</a></p>
 </body></html>
 `;
 
