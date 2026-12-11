@@ -958,22 +958,21 @@ body{background:transparent!important;font-family:-apple-system,BlinkMacSystemFo
 // THE BOX (Aviv, 2026-10-15: the ad sends people here). What they wrote is reworded into a natural first WhatsApp line by
 // the bot's server (Aviv 25.11: "a casual, hey, can i check x"; admin.somechtours.com/site/opening, every fact kept).
 // WhatsApp's window opens inside the tap (no popup blocker objects) and gets the line when it comes; after 1.8 s, or if the
-// server fails, the old rule goes: a place alone gets the request around it, anything else as written (Aviv, 2026-10-30;
-// "זה מטורף!" -> "זה מטורף! אשמח להזמין כרטיס", 15.11); an empty box sends the site's general opening line (2026-11-14).
+// server fails, what they wrote goes as written and the bot reads it; an empty box sends the site's general opening line
+// (2026-11-14).
 // The lead is counted once, as stOpenWa counts it.
 function stAsk(f){var d=(f.q.value||"").trim().replace(/\s+/g," ").slice(0,300);
-  var asks=/כרטיס|להזמין|הזמנה|טיסה|טיסות|לטוס|אוטובוס|רכבת|מעבורת|ואן|הסעה|flight|bus|train|ferry|ticket/i.test(d);
-  var old=!d?"היי! הגעתי מהאתר ואשמח לבדוק כרטיס":asks?d:d+(/[.!?…]$/.test(d)?" ":", ")+"אשמח להזמין כרטיס";
+  var plain=d||"היי! הגעתי מהאתר ואשמח לבדוק כרטיס";
   var w=null;try{w=window.open("about:blank","_blank")}catch(e){}
   var sent=false;
   function go(t){if(sent)return;sent=true;var url="https://wa.me/972559171333?text="+encodeURIComponent(t);
     if(window.stLead)stLead("home-box");
     if(w&&!w.closed){try{w.opener=null;w.location.replace(url)}catch(e){location.href=url}}else location.href=url;}
-  if(!d){go(old);return false;}
-  var timer=setTimeout(function(){go(old)},1800);
+  if(!d){go(plain);return false;}
+  var timer=setTimeout(function(){go(plain)},1800);
   try{fetch("https://admin.somechtours.com/site/opening",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({q:d})})
-    .then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(timer);go(j&&typeof j.text==="string"&&j.text?j.text:old)})
-    .catch(function(){clearTimeout(timer);go(old)});}catch(e){clearTimeout(timer);go(old)}
+    .then(function(r){return r.ok?r.json():null}).then(function(j){clearTimeout(timer);go(j&&typeof j.text==="string"&&j.text?j.text:plain)})
+    .catch(function(){clearTimeout(timer);go(plain)});}catch(e){clearTimeout(timer);go(plain)}
   return false;}
 </script>
 <div class="cx">

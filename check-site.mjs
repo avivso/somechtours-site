@@ -378,9 +378,9 @@ export async function checkSite(root, opts = {}) {
         const typed = "אתונה ב-9.12";
         const cases = [
           ["an empty box", await ask(""), (r) => r.text.trim().length > 0],
-          ["a typed request while our server does not answer", await ask(typed), (r) => r.text.includes(typed)],
+          ["a typed request while our server does not answer", await ask(typed), (r) => r.text === typed],
           ["a typed request the server reworded", await ask(typed, { server: "היי, אפשר לבדוק טיסה לאתונה ב-9.12?" }), (r) => r.text === "היי, אפשר לבדוק טיסה לאתונה ב-9.12?"],
-          ["a typed request when the browser blocks the new tab", await ask(typed, { popup: false }), (r) => r.text.includes(typed)],
+          ["a typed request when the browser blocks the new tab", await ask(typed, { popup: false }), (r) => r.text === typed],
         ];
         for (const [name, r, good] of cases) {
           if (!r.ok) fail(`index.html: the chat box does not open the bot's WhatsApp for ${name} (it opened ${r.u ? JSON.stringify(r.u.slice(0, 60)) : "nothing"})`);
