@@ -2799,7 +2799,7 @@ const quickHtml = (r) => {
   if (!q.length && !p) return "";
   const rows = [...q.map(([m, t]) => `<div><dt>${esc(m)}</dt><dd>${esc(t)}</dd></div>`),
     ...(p ? [`<div><dt>מחיר</dt><dd class="p">${esc(fromHe(r))} לנוסע, מחיר סופי בשקלים</dd></div>`] : [])];
-  // Short, and a footnote rather than a paragraph: the same words on 117 pages are boilerplate, not content (check-routes
+  // Short, and a footnote rather than a paragraph: the same words on 117 pages are boilerplate, not content (check-site.mjs
   // measures duplicate content over the pages' paragraphs).
   const note = p ? `<div class="qn">נבדק ב-${heDay(p.checked)} לנסיעות בין ${heShort(p.window[0])} ל-${heShort(p.window[1])}. <a href="${waLink(`${FROM_SITE} מ${r.he.from} ל${r.he.to}`)}">מחיר לתאריך שלכם</a></div>` : "";
   return `<section class="quick" aria-label="בקצרה"><h2>בקצרה</h2><dl>${rows.join("")}</dl>${note}</section>`;

@@ -7,7 +7,6 @@ exclude:
   - build-go.mjs
   - build-pages.mjs
   - build-routes.mjs
-  - check-routes.mjs
   - indexnow.mjs
   - FLIGHTS-SEO-REVIEW.md
   - build-sitemap.mjs

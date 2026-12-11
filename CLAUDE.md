@@ -81,8 +81,9 @@ copy and expects each to be caught. Run it after changing `check-site.mjs`.
    "סוקולוב 3, ירושלים" / "Sokolov 3, Jerusalem". No apartment number, no other street, no other punctuation.
 5. **Page basics.** `lang="he"` and `dir="rtl"`, a title on every page, no two indexable pages with one title, and
    structured data that parses.
-
-Then it runs `check-routes.mjs`, the older and deeper check of the route pages.
+6. **Route pages, deeper.** The stylesheet link carries the current hash of `routes/route.css`; the price box says the
+   day of the reading; the WhatsApp message names the page's route; no Latin letter inside a Hebrew word; the flight
+   section and its approved line; no two route pages too alike; `routes/index.html` lists every route page once.
 
 It cannot see how a page looks, whether a real phone opens the WhatsApp app, or whether a price is still true today.
 A visible change still needs eyes on a real phone and a real computer.

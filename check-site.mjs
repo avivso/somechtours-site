@@ -30,7 +30,11 @@
 //      old address, an apartment number or our street spelled any other way fails, and the terms page must carry it.
 //   5. Page basics. A page that lost lang="he" or dir="rtl", has no title, shares its title with another page Google
 //      may index, or carries structured data (JSON-LD) that does not parse.
-// Last, it runs check-routes.mjs (the older, deeper check of the route pages) and passes on what that finds.
+//   6. Route pages, deeper. A stylesheet link not stamped with the current hash of routes/route.css; another currency
+//      or shekels in words; a price box that does not say the day of the reading or has no WhatsApp link; a WhatsApp
+//      message that does not name the page's route; a Latin letter inside a Hebrew word; a missing flight section,
+//      flight question or approved flight line; two route pages too alike; a route list (routes/index.html) that misses
+//      a route page, lists one twice, shows a price, or breaks its card and country-heading shape.
 //
 // WHAT IT CANNOT SEE: how a page looks (the frozen desktop layout, the G2 corners), whether a real phone's tap opens the
 // WhatsApp app, pages on other hosts (the payment and passenger pages are on the bot's server), outside links, and
@@ -38,7 +42,6 @@
 import { readFileSync, readdirSync, existsSync, mkdtempSync, cpSync, rmSync, writeFileSync, realpathSync } from "node:fs";
 import { join, dirname, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import vm from "node:vm";
@@ -72,7 +75,7 @@ const ADDRESS_SIGNS = [
   [/דירה\s*\d|\bapt\.?\s*\d|\bapartment\s*\d|"streetAddress"/gi, "an apartment number or a street address field (the address is street level, written one way)"],
 ];
 // FORBIDDEN COMPANY NAMES are kept as fingerprints, never in clear: this repository is public and the list of who we
-// buy from is a trade secret (check-routes.mjs builds the one supplier name from character codes for the same reason).
+// buy from is a trade secret (the one supplier name below is built from character codes for the same reason).
 // A word on a page is fingerprinted and looked up here. To add a name: node check-site.mjs --hash NAME, paste the line.
 const hashName = (s) => createHash("sha256").update("somechtours-site-check:" + s.toLowerCase()).digest("hex").slice(0, 16);
 // The ground supplier, the sellers and the flight sources (RULES.md sections 4, 5 and 6): nowhere in a served file.
@@ -84,7 +87,7 @@ const TRADE_NAMES = new Set(["ed20116ff53726e9", "118345281ff77279", "da9ad17177
 // AI companies and their models: never in text a customer reads (RULES.md section 6, 23.11).
 const AI_NAMES = new Set(["35a2c5351063abc1", "8f9b7235e4716377", "ee9bc3839ae94b63", "b5982521e21ee4cd", "f5440ffe2f158366",
   "a1aa354d435ad827", "461be0b16cff9a54", "6ee0251cd776711c", "70e62986599a847f", "58d8169b97be86f4", "a12dc2685982f3fd"]);
-const SUPPLIER_RE = new RegExp(String.fromCharCode(49, 50, 103, 111), "i"); // as in check-routes.mjs: also inside a longer word
+const SUPPLIER_RE = new RegExp(String.fromCharCode(49, 50, 103, 111), "i"); // also inside a longer word
 
 // ------------------------------------------------------------------------------------------------------- small helpers
 const lineAt = (text, i) => text.slice(0, i).split("\n").length;
@@ -461,6 +464,7 @@ export async function checkSite(root, opts = {}) {
 
   // -------------------------------------------------------------------------------------------------- 3. prices
   const routePages = pages.filter((p) => /^routes\/[^/]+\/index\.html$/.test(p.file));
+  let DATA_ROUTES = {};
   if (routePages.length) {
     let DATA = {};
     if (!has("build-data/route-prices.json")) fail("build-data/route-prices.json: the price file is missing");
@@ -496,6 +500,7 @@ export async function checkSite(root, opts = {}) {
     }
     stats.priced = priced;
     stats.oldest = oldest;
+    DATA_ROUTES = DATA;
     for (const p of routePages) {
       const slug = p.file.split("/")[1];
       if (!(slug in DATA)) { fail(`${p.file}: the route has no entry in build-data/route-prices.json`); continue; }
@@ -550,19 +555,86 @@ export async function checkSite(root, opts = {}) {
   }
   for (const f of servedList.filter((p) => p.endsWith(".txt") && p !== "robots.txt")) for (const [w, at] of findNames(read(f), AI_NAMES)) fail(`${f}:${lineAt(read(f), at)}: names an AI company or model ("${w}")`);
 
-  // ------------------------------------------------------------------------- last: the route pages' own deep check
-  if (opts.routes !== false && has("check-routes.mjs")) {
-    const r = spawnSync(process.execPath, ["check-routes.mjs"], { cwd: root, encoding: "utf8" });
-    if (r.status !== 0) {
-      const lines = (r.stdout ?? "").split("\n").filter((l) => /^\s*FAIL /.test(l)).map((l) => l.trim().replace(/^FAIL /, ""));
-      // the same fault on many route pages (a stale stylesheet stamp hits all of them) is one line, not 117
-      const groups = new Map();
-      for (const l of lines) { const m = /^([a-z0-9-]+): (.*)$/.exec(l); const key = m ? m[2] : l; groups.set(key, [...(groups.get(key) ?? []), m ? m[1] : ""]); }
-      for (const [msg, who] of groups) {
-        if (who.length <= 3) for (const w of who) fail(`check-routes.mjs: ${w ? w + ": " : ""}${msg}`);
-        else fail(`check-routes.mjs: ${msg}: on ${who.length} route pages (${who.slice(0, 3).join(", ")} and ${who.length - 3} more)`);
+  // ------------------------------------------------------------------------------------- 6. the route pages, deeper
+  const routeIndex = pages.find((p) => p.file === "routes/index.html");
+  if (routePages.length) {
+    // 6a. The stylesheet address carries a hash of routes/route.css, so a cache cannot serve yesterday's layout with
+    // today's markup (Aviv hit that on 29.8: new HTML, cached CSS). Every page that loads it points at the file as it is.
+    const cssHref = has("routes/route.css") ? `/routes/route.css?v=${createHash("sha256").update(read("routes/route.css")).digest("hex").slice(0, 10)}` : null;
+    if (!cssHref) fail("routes/route.css: the route pages' stylesheet is missing (node build-routes.mjs writes it)");
+    for (const p of pages) {
+      const links = p.tags.filter((t) => t.name === "link" && /^\/routes\/route\.css(\?|$)/.test(t.attrs.href ?? ""));
+      if (cssHref && links.some((t) => t.attrs.href !== cssHref)) fail(`${p.file}: the stylesheet link is not stamped with the current hash of routes/route.css (run node build-routes.mjs)`);
+      if (cssHref && !links.length && (routePages.includes(p) || p === routeIndex)) fail(`${p.file}: the page does not load ${cssHref}`);
+    }
+    const looksLikePrice = /[$€£฿]|\bILS\b|\bTHB\b|\d[\d,.]*\s*(שקל|שקלים|בהט)|(שקל|שקלים|בהט)\s*\d/;
+    // A Latin letter welded to a Hebrew one is always a typo (a careless edit once ate a letter mid-word: "קרונג תep").
+    const latinInHebrew = (p) => { const m = /[\u0590-\u05FF][A-Za-z]|[A-Za-z][\u0590-\u05FF]/.exec(p.markup); if (m) fail(`${p.file}:${lineAt(p.markup, m.index)}: a Latin letter inside a Hebrew word near ${JSON.stringify(p.markup.slice(Math.max(0, m.index - 25), m.index + 15))}`); };
+    const bodies = new Map();
+    for (const p of routePages) {
+      const slug = p.file.split("/")[1];
+      const h = p.html;
+      // 6b. No price but the reading: another currency, or a number in shekels written in words, is a stale or invented price.
+      if (looksLikePrice.test(h.replace(/₪\s?[\d,]+/g, ""))) fail(`${p.file}: something that looks like a price other than the reading (another currency, or shekels in words)`);
+      const e = DATA_ROUTES[slug];
+      if (e && !e.none) {
+        // the short-answer box says the day the price was read and links WhatsApp for the real price
+        const quick = (h.match(/<section class="quick"[\s\S]*?<\/section>/) ?? [""])[0];
+        if (!quick.includes(`נבדק ב-${heDay(e.checked)}`)) fail(`${p.file}: the price box does not say the day of the reading (נבדק ב-${heDay(e.checked)})`);
+        if (!/href="https:\/\/wa\.me\//.test(quick)) fail(`${p.file}: the price box has no WhatsApp link`);
       }
-      if (!lines.length) fail(`check-routes.mjs: stopped with an error: ${((r.stderr ?? "").trim().split("\n").find((l) => /Error/.test(l)) ?? "exit " + r.status).slice(0, 200)}`);
+      // 6c. The WhatsApp message arrives already naming THIS route (Aviv 29.8: every WhatsApp link has a prewritten
+      // message; on a route page that is the route). Compared with the breadcrumb, which is exactly the route's two places.
+      const link = /href="https:\/\/wa\.me\/\d+\?text=([^"]+)"/.exec(h);
+      const route = /"position":3,"name":"([^"]+)"/.exec(h)?.[1];
+      if (!route) fail(`${p.file}: the route cannot be read off the breadcrumb`);
+      else if (link) { let msg = ""; try { msg = decodeURIComponent(link[1]); } catch { /* reported in 1b */ } if (!msg.includes(route)) fail(`${p.file}: the WhatsApp message does not name the route "${route}" (${msg.slice(0, 60)})`); }
+      latinInHebrew(p);
+      // 6d. The flight part (Aviv 16.10: we sell flights in the chat at a final price): the section is there, the FAQ asks
+      // about it, a bookable flight carries the approved line and nothing says we do not sell it.
+      if (!h.includes("מה עם טיסה?")) fail(`${p.file}: no flight section ("מה עם טיסה?")`);
+      if (p.ld.length !== 3) fail(`${p.file}: ${p.ld.length} structured-data blocks, a route page has 3`);
+      let air;
+      try { air = JSON.parse(p.ld[0]?.body ?? "{}").mainEntity?.find((q) => q.name.startsWith("האם אפשר לטוס"))?.acceptedAnswer?.text; } catch { /* reported in 5 */ }
+      if (air === undefined) fail(`${p.file}: the FAQ has no flight question ("האם אפשר לטוס")`);
+      else {
+        if (/אנחנו לא מוכרים|לא מוכרים את הטיסה|הבוט לא מוכר טיסות/.test(air)) fail(`${p.file}: the flight answer still says we do not sell the flight`);
+        if (!air.includes("את הטיסה אפשר להזמין אצלנו בצ׳אט, במחיר סופי בשקלים") && !h.includes('class="air none"')) fail(`${p.file}: a bookable flight without the approved line "את הטיסה אפשר להזמין אצלנו בצ׳אט"`);
+      }
+      bodies.set(slug, (h.match(/<p[^>]*>(.*?)<\/p>/gs) || []).join(" ").replace(/<[^>]+>/g, " "));
+    }
+    // 6e. Near-identical pages are filtered by Google: no two route pages share more than 30% of their 7-word runs.
+    const runs = new Map([...bodies].map(([k, v]) => { const w = v.split(/\s+/).filter(Boolean); const set = new Set(); for (let i = 0; i + 7 <= w.length; i++) set.add(w.slice(i, i + 7).join(" ")); return [k, set]; }));
+    let worst = 0, pair = "";
+    for (const [a, sa] of runs) for (const [b, sb] of runs) {
+      if (a >= b || !sa.size || !sb.size) continue;
+      let inter = 0; for (const x of sa) if (sb.has(x)) inter++;
+      const j = inter / Math.min(sa.size, sb.size);
+      if (j > worst) { worst = j; pair = `${a} and ${b}`; }
+    }
+    if (worst > 0.30) fail(`routes: ${pair} are too alike (${(worst * 100).toFixed(1)}% of their 7-word runs are shared, at most 30%)`);
+    // 6f. The route list (routes/index.html): one card per route page, each with its name, a journey time in one shape
+    // and the arrow, every card under a country heading, and a line telling the reader the rows open a page (Aviv 29.8).
+    if (!routeIndex) fail("routes/index.html: the route list is missing");
+    else {
+      const h = routeIndex.markup;
+      if (looksLikePrice.test(h) || /₪/.test(h)) fail("routes/index.html: the route list shows a price");
+      latinInHebrew(routeIndex);
+      if (!/לחצו על קו/.test(h)) fail("routes/index.html: nothing tells the reader the rows open a page (לחצו על קו)");
+      const slugs = routePages.map((p) => p.file.split("/")[1]);
+      const cards = [...h.matchAll(/<li><a href="\/routes\/([a-z0-9-]+)\/">([\s\S]*?)<\/a><\/li>/g)];
+      if (cards.length !== slugs.length) fail(`routes/index.html: ${cards.length} cards for ${slugs.length} route pages`);
+      const listed = new Set();
+      for (const [, slug, inner] of cards) {
+        if (listed.has(slug)) fail(`routes/index.html: ${slug} is listed twice`);
+        listed.add(slug);
+        for (const cls of ["rt-name", "rt-time", "rt-go"]) if (!inner.includes(`class="${cls}"`)) fail(`routes/index.html: the ${slug} card has no ${cls}`);
+        const t = /<span class="rt-time">([^<]*)<\/span>/.exec(inner);
+        if (t && !/^(כ-\d+(\.5)? שעות|\d+(\.5)? עד \d+(\.5)? שעות|כ-\d+ דקות|\d+ עד \d+ דקות)$/.test(t[1])) fail(`routes/index.html: the ${slug} journey time is not in the list's shape: ${JSON.stringify(t[1])}`);
+      }
+      for (const slug of slugs) if (!listed.has(slug)) fail(`routes/index.html: ${slug} is not listed`);
+      if (!/<h2 class="grp"/.test(h)) fail("routes/index.html: the routes are not grouped by country");
+      if (/<li><a href="\/routes\//.test(h.split(/<h2 class="grp"[^>]*>/)[0])) fail("routes/index.html: a card sits above the first country heading");
     }
   }
 
@@ -580,7 +652,7 @@ async function selfTest(root) {
     const prices = JSON.parse(readFileSync(join(tmp, "build-data/route-prices.json"), "utf8"));
     // "today" is the day of the newest reading, so the self-test does not start failing when the real prices age.
     const today = Object.values(prices.routes).map((e) => e.checked).sort().at(-1);
-    const run = async (o = {}) => (await checkSite(tmp, { today, routes: false, ...o })).problems;
+    const run = async (o = {}) => (await checkSite(tmp, { today, ...o })).problems;
     const base = await run();
     const sup = String.fromCharCode(49, 50, 71, 111);
     const edit = (file, fn) => { const p = join(tmp, file); const before = readFileSync(p, "utf8"); const after = fn(before); if (after === before) throw new Error(`the planted fault changed nothing in ${file}`); writeFileSync(p, after); return () => writeFileSync(p, before); };
@@ -647,6 +719,15 @@ async function selfTest(root) {
       ["5 a page with no title", () => edit("faq/index.html", (t) => t.replace(/<title>[^<]*<\/title>/, "<title></title>")), /faq\/index\.html: the page has no title/],
       ["5 two pages with one title", () => { const t0 = /<title>[^<]*<\/title>/.exec(readFileSync(join(tmp, "faq/index.html"), "utf8"))[0]; return edit("about/index.html", (t) => t.replace(/<title>[^<]*<\/title>/, t0)); }, /the same title on 2 pages/],
       ["5 structured data that does not parse", () => edit(R, (t) => t.replace('<script type="application/ld+json">{', '<script type="application/ld+json">{,')), /bangkok-chiang-mai\/index\.html:\d+: the structured data \(JSON-LD\) does not parse/],
+      // 6. route pages, deeper
+      ["6 a stale stylesheet stamp", () => edit(R, (t) => t.replace(/route\.css\?v=[0-9a-f]+/, "route.css?v=0000000000")), /bangkok-chiang-mai\/index\.html: the stylesheet link is not stamped with the current hash/],
+      ["6 another currency on a route page", () => edit(R, (t) => afterBody(t, "<p>בערך 30$</p>")), /bangkok-chiang-mai\/index\.html: something that looks like a price/],
+      ["6 the price box lost its date", () => edit(R, (t) => t.replace(/נבדק ב-[\d.]+/, "נבדק")), /bangkok-chiang-mai\/index\.html: the price box does not say the day/],
+      ["6 the WhatsApp message does not name the route", () => edit(R, (t) => t.replace(/(href="https:\/\/wa\.me\/\d+\?text=)[^"]+"/, `$1${encodeURIComponent("היי")}"`)), /bangkok-chiang-mai\/index\.html: the WhatsApp message does not name the route/],
+      ["6 a Latin letter inside a Hebrew word", () => edit(R, (t) => afterBody(t, "<p>קרונג תep</p>")), /bangkok-chiang-mai\/index\.html:\d+: a Latin letter inside a Hebrew word/],
+      ["6 a bookable flight without the approved line", () => edit(R, (t) => t.split("את הטיסה אפשר להזמין אצלנו בצ׳אט, במחיר סופי בשקלים").join("את הטיסה")), /bangkok-chiang-mai\/index\.html: a bookable flight without the approved line/],
+      ["6 two route pages alike", () => edit("routes/bangkok-krabi/index.html", (t) => afterBody(t, (readFileSync(join(tmp, R), "utf8").match(/<p[^>]*>(.*?)<\/p>/gs) ?? []).join(""))), /bangkok-chiang-mai and bangkok-krabi are too alike|bangkok-krabi and bangkok-chiang-mai are too alike/],
+      ["6 the route list misses a route", () => edit("routes/index.html", (t) => t.replace(/<li><a href="\/routes\/bangkok-chiang-mai\/">[\s\S]*?<\/a><\/li>/, "")), /routes\/index\.html: bangkok-chiang-mai is not listed/],
     ];
     console.log(`self-test: a copy of the site with ${base.length} problem(s) before any fault is planted${base.length ? " (they are ignored below; run the plain check to see them)" : ""}`);
     for (const [name, plant, expect, o] of cases) {
