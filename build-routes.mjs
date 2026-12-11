@@ -24,7 +24,8 @@
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync, rmSync } from "node:fs";
 import { createHash } from "node:crypto";
 
-const WA_NUMBER = "972559171333";
+// The business's one phone number (the bot's WhatsApp), read from build-data/contact.json by every builder and the check.
+const WA_NUMBER = JSON.parse(readFileSync("build-data/contact.json", "utf8")).whatsapp;
 
 // EVERY LINK INTO WHATSAPP ARRIVES WITH THE MESSAGE ALREADY WRITTEN.
 //

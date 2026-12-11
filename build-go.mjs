@@ -24,7 +24,8 @@
 //   node build-go.mjs
 import { writeFileSync, mkdirSync, readFileSync, readdirSync, existsSync, rmSync } from "node:fs";
 
-const WA_NUMBER = "972559171333";
+// The business's one phone number (the bot's WhatsApp), read from build-data/contact.json by every builder and the check.
+const WA_NUMBER = JSON.parse(readFileSync("build-data/contact.json", "utf8")).whatsapp;
 
 // How a generated page identifies itself. The overwrite check below trusts THIS and nothing else,
 // so it can never mistake a real page for one of ours.

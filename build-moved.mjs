@@ -16,7 +16,9 @@ const MOVED = [
   ["privacy.html", "/privacy/"], // the July site's privacy page
 ];
 const MARKER = "<!--somechtours-moved-->";
-const WA = "https://wa.me/972559171333?text=" + encodeURIComponent("היי, אשמח להזמין כרטיס");
+// The business's one phone number (the bot's WhatsApp), read from build-data/contact.json by every builder and the check.
+const WA_NUMBER = JSON.parse(readFileSync("build-data/contact.json", "utf8")).whatsapp;
+const WA = `https://wa.me/${WA_NUMBER}?text=` + encodeURIComponent("היי, אשמח להזמין כרטיס");
 
 const page = (to) => `<!doctype html>${MARKER}<html lang="he" dir="rtl"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

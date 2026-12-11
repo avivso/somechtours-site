@@ -11,7 +11,7 @@
 //
 // WHAT FAILS
 //   1. WhatsApp. A page without the shared tap script (brand/track.js) or without a WhatsApp link; a WhatsApp link to a
-//      number that is not the bot's (WA_NUMBER in the three builders, which must agree) or with no ready message;
+//      number that is not the bot's (build-data/contact.json, which every builder reads) or with no ready message;
 //      brand/track.js or an inline script that no longer parses; a tap on a WhatsApp link that no longer opens it
 //      (track.js is run here against a pretend page); the phones' chat page (the ".cx" block of index.html) whose box
 //      no longer opens WhatsApp with what was typed.
@@ -224,16 +224,10 @@ export async function checkSite(root, opts = {}) {
   };
 
   // ---------------------------------------------------------------------------------------- 1a. the bot's number
-  const BUILDERS = ["build-routes.mjs", "build-pages.mjs", "build-go.mjs"];
-  const numbers = new Map();
-  for (const b of BUILDERS) {
-    if (!has(b)) continue;
-    const m = /const WA_NUMBER = "(\d+)"/.exec(read(b));
-    if (m) numbers.set(b, m[1]); else fail(`${b}: no WA_NUMBER line, so the bot's WhatsApp number cannot be read`);
-  }
-  const BOT = [...numbers.values()][0];
-  if (!BOT) fail("the bot's WhatsApp number was not found in any builder (const WA_NUMBER)");
-  else if (uniq([...numbers.values()]).length > 1) fail(`the builders disagree on the bot's WhatsApp number: ${[...numbers].map(([b, n]) => `${b} ${n}`).join(", ")}`);
+  // The one place it is written: build-data/contact.json, which every builder reads too.
+  let BOT;
+  try { BOT = JSON.parse(read("build-data/contact.json")).whatsapp; } catch (e) { fail(`build-data/contact.json: the bot's WhatsApp number cannot be read (${e.message})`); }
+  if (BOT !== undefined && !/^972\d{9}$/.test(BOT)) { fail(`build-data/contact.json: "whatsapp" is not a full Israeli mobile number written as 972XXXXXXXXX`); BOT = undefined; }
   const waLink = BOT ? new RegExp(`^https://wa\\.me/${BOT}(?=[?#]|$)`) : /^$/;
 
   // ------------------------------------------------------------------------------------------------- read the pages
@@ -667,7 +661,8 @@ async function selfTest(root) {
       ["1 a WhatsApp link to another number", () => edit("about/index.html", (t) => t.replace(/wa\.me\/\d+/, "wa.me/972500000000")), /about\/index\.html.*(not https:\/\/wa\.me|not the bot's)/],
       ["1 a WhatsApp link with no ready message", () => edit("about/index.html", (t) => t.replace(/(href="https:\/\/wa\.me\/\d+)\?text=[^"]*"/, '$1"')), /about\/index\.html.*no ready message/],
       ["1 a number written in a script", () => edit("index.html", (t) => t.replace(/"https:\/\/wa\.me\/\d+\?text="/, '"https://wa.me/972500000000?text="')), /index\.html.*(not the bot's|does not open the bot's WhatsApp)/],
-      ["1 the builders disagree on the number", () => edit("build-go.mjs", (t) => t.replace(/const WA_NUMBER = "\d+"/, 'const WA_NUMBER = "972500000000"')), /builders disagree/],
+      ["1 the number file names another number", () => edit("build-data/contact.json", (t) => t.replace(/"whatsapp": "\d+"/, '"whatsapp": "972500000000"')), /faq\/index\.html.*(not https:\/\/wa\.me\/972500000000|not the bot's)/],
+      ["1 the number file is unreadable", () => edit("build-data/contact.json", (t) => t.replace("{", "")), /build-data\/contact\.json: the bot's WhatsApp number cannot be read/],
       ["1 track.js with a typo", () => edit("brand/track.js", (t) => t.replace("window.stOpenWa = function (url, where) {", "window.stOpenWa = function (url, where) {{")), /brand\/track\.js: the script does not parse/],
       ["1 track.js no longer catches WhatsApp taps", () => edit("brand/track.js", (t) => t.replace('a[href*="wa.me/"]', 'a[href*="wa.mee/"]')), /track\.js: a tap on a WhatsApp link no longer opens WhatsApp/],
       ["1 track.js opens the wrong thing", () => edit("brand/track.js", (t) => t.replace("window.stOpenWa(a.href,", "window.stOpenWa(a.hreff,")), /track\.js: a tap on a WhatsApp link no longer opens WhatsApp/],

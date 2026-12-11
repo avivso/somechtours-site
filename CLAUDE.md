@@ -63,8 +63,7 @@ copy and expects each to be caught. Run it after changing `check-site.mjs`.
 ## What the check enforces
 
 1. **WhatsApp.** Every page loads `/brand/track.js` and has a WhatsApp link to the bot with a ready message. The
-   number is `WA_NUMBER` in `build-routes.mjs`, `build-pages.mjs` and `build-go.mjs`; they must agree and every link
-   must use it. `brand/track.js` handles every WhatsApp tap on the site: the check runs it and taps a pretend link. The
+   number is written once, in `build-data/contact.json`; every builder reads it and every link must use it. `brand/track.js` handles every WhatsApp tap on the site: the check runs it and taps a pretend link. The
    phones' chat page (the `.cx` block of `index.html`) must still send its box to WhatsApp.
 2. **Links.** No link, picture, script, stylesheet or font on our own site may lead to a missing file. The terms,
    privacy, cancellation, cookies and passenger-rights pages exist, and every indexable page links terms and privacy.

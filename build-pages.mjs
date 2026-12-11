@@ -12,7 +12,8 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 
 const SITE = "https://somechtours.com";
-const WA_NUMBER = "972559171333";
+// The business's one phone number (the bot's WhatsApp), read from build-data/contact.json by every builder and the check.
+const WA_NUMBER = JSON.parse(readFileSync("build-data/contact.json", "utf8")).whatsapp;
 const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -436,7 +437,7 @@ for (const a of AGENTS) {
     path: `/${a.hub}/travel-agent/`, title: a.title, h1: `סוכן נסיעות ${a.toHe}, בוואטסאפ`,
     description: `${a.lead}: כותבים לנו בוואטסאפ לאן ומתי ומקבלים הצעה עם מחיר סופי בשקלים.${low ? ` כרטיסים ${a.inHe} מ-₪${low}.` : ""}`,
     crumbs: [[a.he, `/${a.hub}/`], [`סוכן נסיעות ${a.toHe}`, `/${a.hub}/travel-agent/`]], waText,
-    ld: [{ "@context": "https://schema.org", "@type": "TravelAgency", name: "סוכן הטיול", legalName: "סומך טורס", url: `${SITE}/`, telephone: "+972-55-917-1333",
+    ld: [{ "@context": "https://schema.org", "@type": "TravelAgency", name: "סוכן הטיול", legalName: "סומך טורס", url: `${SITE}/`, telephone: WA_NUMBER.replace(/^(972)(\d\d)(\d{3})(\d{4})$/, "+$1-$2-$3-$4"),
       image: `${SITE}/brand/icon-512.png`, areaServed: { "@type": "Country", name: a.he }, knowsLanguage: "he", currenciesAccepted: "ILS",
       // What is sold, said plainly for search engines (Bing's answer said hotels and packages, OPEN 29, 5.12).
       description: `טיסות, וכרטיסי אוטובוס, רכבת ומעבורת ${a.inHe}, בוואטסאפ, במחיר סופי בשקלים. לא מוכרים מלונות, חבילות נופש או טיולים מאורגנים.`,
