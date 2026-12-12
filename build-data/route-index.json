@@ -94,7 +94,7 @@
   "country": "th",
   "price": {
    "from": 40,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -149,7 +149,7 @@
   "country": "th",
   "price": {
    "from": 60,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -193,7 +193,7 @@
   "country": "th",
   "price": {
    "from": 45,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -347,7 +347,7 @@
   "country": "vn",
   "price": {
    "from": 35,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -380,7 +380,7 @@
   "country": "vn",
   "price": {
    "from": 45,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -534,7 +534,7 @@
   "country": "ph",
   "price": {
    "from": 60,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -667,7 +667,7 @@
   "country": "id",
   "price": {
    "from": 350,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-07"
   }
  },
@@ -931,7 +931,7 @@
   "country": "lk",
   "price": {
    "from": 150,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -964,7 +964,7 @@
   "country": "lk",
   "price": {
    "from": 200,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -975,7 +975,7 @@
   "country": "lk",
   "price": {
    "from": 170,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
@@ -1162,7 +1162,7 @@
   "country": "ge",
   "price": {
    "from": 300,
-   "mode": "ואן",
+   "mode": "מיניוואן",
    "checked": "2026-12-06"
   }
  },
